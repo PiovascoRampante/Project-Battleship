@@ -9,6 +9,7 @@ class Ship {
 
 	hit() {
 		this.hitsTaken++;
+		this.isSunk()
 	}
 	isSunk() {
 		if (this.hitsTaken === this.length) {

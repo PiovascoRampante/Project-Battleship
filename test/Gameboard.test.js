@@ -1,55 +1,50 @@
 import { Gameboard } from "../Gameboard";
 import { Ship } from "../Ship";
 
-
 let gameboard;
 
 beforeEach(() => {
 	gameboard = new Gameboard();
 });
 
-test("method createTable", () => {
-	expect(Object.keys( Gameboard.createTable()).length).toBe(100);
-});
-
-test("table property", () => {
-	expect(gameboard.table).toEqual(Gameboard.createTable());
-});
-
-test("occupant property dei table's square  ", () => {
-	expect(gameboard.table.i10.occupant).toBeNull();
-});
-
-test("changeDirection method", ()=>{
-	let before = gameboard.direction
-	gameboard.changeDirection()
-	expect(gameboard.direction).not.toBe(before)
-})
-
-test("placeShip method,horizontal", () => {
-	gameboard.placeShips(5, "a1")
-	expect(gameboard.table.a1.occupant).toBeInstanceOf(Ship);
-	expect(gameboard.table.a2.occupant).toBeInstanceOf(Ship);
-	expect(gameboard.table.a3.occupant).toBeInstanceOf(Ship);
-	expect(gameboard.table.a4.occupant).toBeInstanceOf(Ship);
-	expect(gameboard.table.a5.occupant).toBeInstanceOf(Ship);
+test("changeDirection method", () => {
+	let before = gameboard.direction;
+	gameboard.changeDirection();
+	expect(gameboard.direction).not.toBe(before);
 });
 
 test("placeShip method,vertical", () => {
-	gameboard.changeDirection()
-	gameboard.placeShips(5, "a1")
-	expect(gameboard.table.a1.occupant).toBeInstanceOf(Ship);
-	expect(gameboard.table.b1.occupant).toBeInstanceOf(Ship);
-	expect(gameboard.table.c1.occupant).toBeInstanceOf(Ship);
-	expect(gameboard.table.d1.occupant).toBeInstanceOf(Ship);
-	expect(gameboard.table.e1.occupant).toBeInstanceOf(Ship);
+	gameboard.placeShips(5, ["a", 1]);
+	expect(gameboard.ships[0].location[0]).toEqual(["a", 1]);
+	expect(gameboard.ships[0].location[1]).toEqual(["a", 2]);
+	expect(gameboard.ships[0].location[2]).toEqual(["a", 3]);
+	expect(gameboard.ships[0].location[3]).toEqual(["a", 4]);
+	expect(gameboard.ships[0].location[4]).toEqual(["a", 5]);
 });
 
-//method receiveAttack controlla se chiamare hit o restituire miss
-// test("method receiveAttack", ()=>{
-// 	gameboard.placeShips(1, "a1")
-// 	expect(gameboard.receiveAttack("a1")).toBeInstanceOf(Ship)
-// 	expect(gameboard.table.a1.occupant.hitsTaken).toBe(1)
-// 	expect(gameboard.receiveAttack("e4")).toBe("miss")
-// 	expect(gameboard.table.a1.occupant.isSunk()).toBe(1)
-// })
+test("placeShip method,horizontal", () => {
+	gameboard.direction = "horizontal";
+	gameboard.placeShips(5, ["a", 1]);
+	expect(gameboard.ships[0].location[0]).toEqual(["a", 1]);
+	expect(gameboard.ships[0].location[1]).toEqual(["b", 1]);
+	expect(gameboard.ships[0].location[2]).toEqual(["c", 1]);
+	expect(gameboard.ships[0].location[3]).toEqual(["d", 1]);
+	expect(gameboard.ships[0].location[4]).toEqual(["e", 1]);
+});
+
+test("method receiveAttack", () => {
+	gameboard.placeShips(1, ["a", 1]);
+	gameboard.receiveAttack(["a", 2]);
+	gameboard.receiveAttack(["a", 1]);
+	expect(gameboard.ships[0].hitsTaken).toBe(1);
+	expect(gameboard.miss[0]).toEqual(["a", 2]);
+});
+
+test("method fleetDestroyed", () => {
+	gameboard.placeShips(4, ["a", 1]);
+	gameboard.receiveAttack(["a", 1]);
+	gameboard.receiveAttack(["a", 2]);
+	gameboard.receiveAttack(["a", 3]);
+	gameboard.receiveAttack(["a", 4]);
+	expect(gameboard.fleetDestroyed()).toBeTruthy();
+});
