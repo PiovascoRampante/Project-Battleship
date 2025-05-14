@@ -1,7 +1,7 @@
 import { Gameboard } from "./Gameboard.js";
 import { Ship } from "./Ship.js";
 import { Player, Enemy } from "./Player.js";
-//import "./Interface.js"
+import { createTable} from "./Interface.js"
 
 import "./style.css"
 
@@ -13,4 +13,7 @@ player.gameboard.placeShips(3, ["b", 1])
 player.gameboard.placeShips(4, ["c", 1])
 player.gameboard.placeShips(5, ["d", 1])
 
-console.log(player.gameboard.ships)
+
+
+const playerBoard = document.querySelector("#playerBoard")
+playerBoard.appendChild(createTable())

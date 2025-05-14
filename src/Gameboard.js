@@ -31,7 +31,7 @@ class Gameboard {
 			}
 		} else if (this.direction === "horizontal") {
 			//coordinate necessarie riga x aumenta, colonna y invariata
-			const alphabet = ["a", "b", "c", "d", "e", "f", "g", "h", "j"];
+			const alphabet = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
 			for (let index = 0; index < length - 1; index++) {
 				const lastElement = sqNeeded[sqNeeded.length - 1];
 				const x = lastElement[0];
