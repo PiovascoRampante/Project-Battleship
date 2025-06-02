@@ -13,7 +13,7 @@ import ship4v from "./ship4v.png";
 import ship5o from "./ship5o.png";
 import ship5v from "./ship5v.png";
 
-function showShips() {
+function showShips(player) {
 	player.gameboard.ships.forEach((ship) => {
 		const image = document.createElement("img");
 		const table = document.querySelector(".table");
@@ -63,12 +63,82 @@ function showShips() {
 			}
 		}
 		//
-		function setArea(){
+		// function calculateArea(ship) {
+		// 	let shipArea = [];
+		// 	const coords = ship.location;
 
+		// 	coords.forEach((coord) => {
+		// 		shipArea.push(coord.toString().replace(",", ""));
+		// 	});
+		// 	shipArea = shipArea.toString()
+		// 	shipArea = shipArea.replaceAll(",", " /")
+		// 	console.log(shipArea)
+		// 	return shipArea
+		// }
+
+		function calculateArea(ship) {
+			const startCoord = ship.location[0];
+			const endCoord = ship.location[ship.location.length - 1];
+
+			function fromCoordToLines(coord) {
+				const letters = {
+					a: ["2", "3"],
+					b: ["3", "4"],
+					c: ["4", "5"],
+					d: ["5", "6"],
+					e: ["6", "7"],
+					f: ["7", "8"],
+					g: ["8", "9"],
+					h: ["9", "10"],
+					i: ["10", "11"],
+					j: ["11", "12"],
+				};
+				const numbers = {
+					1: ["2", "3"],
+					2: ["3", "4"],
+					3: ["4", "5"],
+					4: ["5", "6"],
+					5: ["6", "7"],
+					6: ["7", "8"],
+					7: ["8", "9"],
+					8: ["9", "10"],
+					9: ["10", "11"],
+					10: ["11", "12"],
+				};
+				let lines = [];
+				lines.push(numbers[coord[1]][0]); //row start
+				lines.push(letters[coord[0]][0]); //column-start
+				lines.push(numbers[coord[1]][1]); //row-end
+				lines.push(letters[coord[0]][1]); //column-end
+				return lines;
+			}
+			//grid-area: row-start / column-start / row-end / column-end;
+
+			function fromLinesToMacroL() {
+				let startLines = fromCoordToLines(startCoord);
+				let endLines = fromCoordToLines(endCoord);
+				console.log("o", startLines, endLines);
+				
+				let macroL = [
+					Math.min(startLines[0], endLines[0]), // Min row-start
+					Math.min(startLines[1], endLines[1]), // Min col-start
+					Math.max(startLines[2], endLines[2]), // Max row-end
+					Math.max(startLines[3], endLines[3]), // Max col-end
+				];
+				console.log("macro", macroL);
+				return macroL;
+			}
+
+			return fromLinesToMacroL()
 		}
-		//
-		table.appendChild(image);
-		image.style.gridArea = "a10";
+
+		let start = ship.location[0].toString().replace(",", "");
+
+		const div = document.querySelector(`.square.${start}`);
+		div.appendChild(image);
+
+		chooseImage();
+		image.style.gridArea = calculateArea(ship);
 		image.style.width = "100%";
 		image.style.height = "100%";
 		image.style.objectFit = "contain";
@@ -108,9 +178,7 @@ function createTable() {
 			const index = (row + 1) * 11 + (col + 2);
 			const div = table.querySelector(`:nth-child(${index})`);
 			div.className = `square ${alphabet[col]}${row + 1}`;
-			
 		}
 	}
-
 	return table;
 }
