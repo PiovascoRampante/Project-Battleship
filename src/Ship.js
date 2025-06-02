@@ -3,16 +3,16 @@ export { Ship };
 class Ship {
 	constructor(number) {		
 		this.length = number;
-		this.hitsTaken = 0;
+		this.hitsTaken = [];
 		this.sunk = false;
 	}
 
-	hit() {
-		this.hitsTaken++;
+	hit(coord) {
+		this.hitsTaken.push(coord);
 		this.isSunk()
 	}
 	isSunk() {
-		if (this.hitsTaken === this.length) {
+		if (this.hitsTaken.length === this.length) {
 			this.sunk = true;
 			return this.sunk;
 		}

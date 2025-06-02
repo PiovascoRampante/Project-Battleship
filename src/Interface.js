@@ -1,33 +1,79 @@
 export { createTable, showShips };
 
-import ship3 from "./ship3.jpg";
+import hit from "./hit.gif";
+import miss from "./miss.png";
+import sight from "./sight.png";
 
-function showShips(giocatore) {
-	giocatore.gameboard.ships.forEach((ship) => {
+import ship2o from "./ship2o.png";
+import ship2v from "./ship2v.png";
+import ship3o from "./ship3o.png";
+import ship3v from "./ship3v.png";
+import ship4o from "./ship4o.png";
+import ship4v from "./ship4v.png";
+import ship5o from "./ship5o.png";
+import ship5v from "./ship5v.png";
+
+function showShips() {
+	player.gameboard.ships.forEach((ship) => {
 		const image = document.createElement("img");
-		const table = document.querySelector('.table');
-		
-		const start = ship.location[0].join("");
-		const end = ship.location[ship.location.length - 1].join("");
-		
+		const table = document.querySelector(".table");
 
-		switch (ship.length) {
-			case 3:
-				image.src = ship3;
-				document.querySelector("#a10").remove()
-				
-				table.appendChild(image);
-				image.style.gridArea = "a10"
-				image.style.width = "100%";
-				image.style.height = "100%";
-				image.style.objectFit = "contain";
-				image.style.display = "block";
-				break;
+		//restituisce direzione ship
+		function checkDirection(ship) {
+			if (ship.location[0][0] === ship.location[1][0]) {
+				return "vertical";
+			} else if (ship.location[0][1] === ship.location[1][1]) {
+				return "horizontal";
+			}
 		}
+
+		//in base a length e direzione imposta src immagine
+		function chooseImage() {
+			const shipDirection = checkDirection(ship);
+			switch (ship.length) {
+				case 2:
+					if (shipDirection === "vertical") {
+						image.src = ship2v;
+					} else if (shipDirection === "horizontal") {
+						image.src = ship2o;
+					}
+
+					break;
+				case 3:
+					if (shipDirection === "vertical") {
+						image.src = ship3v;
+					} else if (shipDirection === "horizontal") {
+						image.src = ship3o;
+					}
+					break;
+				case 4:
+					if (shipDirection === "vertical") {
+						image.src = ship4v;
+					} else if (shipDirection === "horizontal") {
+						image.src = ship4o;
+					}
+					break;
+				case 5:
+					if (shipDirection === "vertical") {
+						image.src = ship5v;
+					} else if (shipDirection === "horizontal") {
+						image.src = ship5o;
+					}
+					break;
+			}
+		}
+		//
+		function setArea(){
+
+		}
+		//
+		table.appendChild(image);
+		image.style.gridArea = "a10";
+		image.style.width = "100%";
+		image.style.height = "100%";
+		image.style.objectFit = "contain";
+		image.style.display = "block";
 	});
-	// di ogni nave prende la lunghezza e quindi l'icona associata
-	// prende prima e ultima coordinata
-	// inserisce nelle celle corrispondenti icona?
 }
 
 function createTable() {
@@ -61,8 +107,8 @@ function createTable() {
 			// Calcola l'indice del div nella griglia (escludendo la prima riga e colonna)
 			const index = (row + 1) * 11 + (col + 2);
 			const div = table.querySelector(`:nth-child(${index})`);
-			div.className = "square";
-			div.id = `${alphabet[col]}${row + 1}`;
+			div.className = `square ${alphabet[col]}${row + 1}`;
+			
 		}
 	}
 
