@@ -12,138 +12,248 @@ import ship4o from "./ship4o.png";
 import ship4v from "./ship4v.png";
 import ship5o from "./ship5o.png";
 import ship5v from "./ship5v.png";
+import { Enemy, Player } from "./Player.js";
 
 function showShips(player) {
-	player.gameboard.ships.forEach((ship) => {
-		const image = document.createElement("img");
-		const table = document.querySelector(".table");
-
-		//restituisce direzione ship
-		function checkDirection(ship) {
-			if (ship.location[0][0] === ship.location[1][0]) {
-				return "vertical";
-			} else if (ship.location[0][1] === ship.location[1][1]) {
-				return "horizontal";
+	if (player instanceof Player) {
+		player.gameboard.ships.forEach((ship) => {
+			const image = document.createElement("img");
+			const table = document.querySelector("#playerBoard .table");
+			table.appendChild(image);
+			//restituisce direzione ship
+			function checkDirection(ship) {
+				if (ship.location[0][0] === ship.location[1][0]) {
+					return "vertical";
+				} else if (ship.location[0][1] === ship.location[1][1]) {
+					return "horizontal";
+				}
 			}
-		}
+			//in base a length e direzione carica src immagine
+			function chooseImage() {
+				const shipDirection = checkDirection(ship);
+				switch (ship.length) {
+					case 2:
+						if (shipDirection === "vertical") {
+							image.src = ship2v;
+						} else if (shipDirection === "horizontal") {
+							image.src = ship2o;
+						}
 
-		//in base a length e direzione imposta src immagine
-		function chooseImage() {
-			const shipDirection = checkDirection(ship);
-			switch (ship.length) {
-				case 2:
-					if (shipDirection === "vertical") {
-						image.src = ship2v;
-					} else if (shipDirection === "horizontal") {
-						image.src = ship2o;
-					}
-
-					break;
-				case 3:
-					if (shipDirection === "vertical") {
-						image.src = ship3v;
-					} else if (shipDirection === "horizontal") {
-						image.src = ship3o;
-					}
-					break;
-				case 4:
-					if (shipDirection === "vertical") {
-						image.src = ship4v;
-					} else if (shipDirection === "horizontal") {
-						image.src = ship4o;
-					}
-					break;
-				case 5:
-					if (shipDirection === "vertical") {
-						image.src = ship5v;
-					} else if (shipDirection === "horizontal") {
-						image.src = ship5o;
-					}
-					break;
-			}
-		}
-		//
-		// function calculateArea(ship) {
-		// 	let shipArea = [];
-		// 	const coords = ship.location;
-
-		// 	coords.forEach((coord) => {
-		// 		shipArea.push(coord.toString().replace(",", ""));
-		// 	});
-		// 	shipArea = shipArea.toString()
-		// 	shipArea = shipArea.replaceAll(",", " /")
-		// 	console.log(shipArea)
-		// 	return shipArea
-		// }
-
-		function calculateArea(ship) {
-			const startCoord = ship.location[0];
-			const endCoord = ship.location[ship.location.length - 1];
-
-			function fromCoordToLines(coord) {
-				const letters = {
-					a: ["2", "3"],
-					b: ["3", "4"],
-					c: ["4", "5"],
-					d: ["5", "6"],
-					e: ["6", "7"],
-					f: ["7", "8"],
-					g: ["8", "9"],
-					h: ["9", "10"],
-					i: ["10", "11"],
-					j: ["11", "12"],
-				};
-				const numbers = {
-					1: ["2", "3"],
-					2: ["3", "4"],
-					3: ["4", "5"],
-					4: ["5", "6"],
-					5: ["6", "7"],
-					6: ["7", "8"],
-					7: ["8", "9"],
-					8: ["9", "10"],
-					9: ["10", "11"],
-					10: ["11", "12"],
-				};
-				let lines = [];
-				lines.push(numbers[coord[1]][0]); //row start
-				lines.push(letters[coord[0]][0]); //column-start
-				lines.push(numbers[coord[1]][1]); //row-end
-				lines.push(letters[coord[0]][1]); //column-end
-				return lines;
-			}
-			//grid-area: row-start / column-start / row-end / column-end;
-
-			function fromLinesToMacroL() {
-				let startLines = fromCoordToLines(startCoord);
-				let endLines = fromCoordToLines(endCoord);
-				console.log("o", startLines, endLines);
-				
-				let macroL = [
-					Math.min(startLines[0], endLines[0]), // Min row-start
-					Math.min(startLines[1], endLines[1]), // Min col-start
-					Math.max(startLines[2], endLines[2]), // Max row-end
-					Math.max(startLines[3], endLines[3]), // Max col-end
-				];
-				console.log("macro", macroL);
-				return macroL;
+						break;
+					case 3:
+						if (shipDirection === "vertical") {
+							image.src = ship3v;
+						} else if (shipDirection === "horizontal") {
+							image.src = ship3o;
+						}
+						break;
+					case 4:
+						if (shipDirection === "vertical") {
+							image.src = ship4v;
+						} else if (shipDirection === "horizontal") {
+							image.src = ship4o;
+						}
+						break;
+					case 5:
+						if (shipDirection === "vertical") {
+							image.src = ship5v;
+						} else if (shipDirection === "horizontal") {
+							image.src = ship5o;
+						}
+						break;
+				}
 			}
 
-			return fromLinesToMacroL()
-		}
+			//restituisce numeri gridline dell'area da assegnare alla nave
+			function calculateArea(ship) {
+				const startCoord = ship.location[0];
+				const endCoord = ship.location[ship.location.length - 1];
 
-		let start = ship.location[0].toString().replace(",", "");
+				//restituisce gridlines di una coordinata
+				function fromCoordToLines(coord) {
+					const letters = {
+						a: ["2", "3"],
+						b: ["3", "4"],
+						c: ["4", "5"],
+						d: ["5", "6"],
+						e: ["6", "7"],
+						f: ["7", "8"],
+						g: ["8", "9"],
+						h: ["9", "10"],
+						i: ["10", "11"],
+						j: ["11", "12"],
+					};
+					const numbers = {
+						1: ["2", "3"],
+						2: ["3", "4"],
+						3: ["4", "5"],
+						4: ["5", "6"],
+						5: ["6", "7"],
+						6: ["7", "8"],
+						7: ["8", "9"],
+						8: ["9", "10"],
+						9: ["10", "11"],
+						10: ["11", "12"],
+					};
+					let lines = [];
+					lines.push(numbers[coord[1]][0]); //row start
+					lines.push(letters[coord[0]][0]); //column-start
+					lines.push(numbers[coord[1]][1]); //row-end
+					lines.push(letters[coord[0]][1]); //column-end
+					return lines;
+				}
+				//grid-area: row-start / column-start / row-end / column-end;
 
-		const div = document.querySelector(`.square.${start}`);
-		div.appendChild(image);
+				//restituisce gridlines di che occuperà la nave
+				function fromLinesToMacroL() {
+					let startLines = fromCoordToLines(startCoord);
+					let endLines = fromCoordToLines(endCoord);
 
-		chooseImage();
-		image.style.gridArea = calculateArea(ship);
-		image.style.width = "100%";
-		image.style.height = "100%";
-		image.style.objectFit = "contain";
-		image.style.display = "block";
-	});
+					let macroL = [
+						Math.min(startLines[0], endLines[0]), // Min row-start
+						Math.min(startLines[1], endLines[1]), // Min col-start
+						Math.max(startLines[2], endLines[2]), // Max row-end
+						Math.max(startLines[3], endLines[3]), // Max col-end
+					];
+					return macroL;
+				}
+
+				return fromLinesToMacroL();
+			}
+
+			chooseImage();
+			//assegna grid area e trasforma da array con numeri a stringa corretta
+			image.style.gridArea = calculateArea(ship)
+				.toString()
+				.replaceAll(",", "/");
+			image.style.width = "100%";
+			image.style.height = "100%";
+			//offusca se affondata
+			if (ship.sunk) {
+				image.style.filter = "brightness(10%)";
+			}
+		});
+	} else if (player instanceof Enemy) {
+		player.gameboard.ships.forEach((ship) => {
+			if (ship.sunk) {
+				const image = document.createElement("img");
+				const table = document.querySelector("#enemyBoard .table");
+				table.appendChild(image);
+				//restituisce direzione ship
+				function checkDirection(ship) {
+					if (ship.location[0][0] === ship.location[1][0]) {
+						return "vertical";
+					} else if (ship.location[0][1] === ship.location[1][1]) {
+						return "horizontal";
+					}
+				}
+				//in base a length e direzione carica src immagine
+				function chooseImage() {
+					const shipDirection = checkDirection(ship);
+					switch (ship.length) {
+						case 2:
+							if (shipDirection === "vertical") {
+								image.src = ship2v;
+							} else if (shipDirection === "horizontal") {
+								image.src = ship2o;
+							}
+
+							break;
+						case 3:
+							if (shipDirection === "vertical") {
+								image.src = ship3v;
+							} else if (shipDirection === "horizontal") {
+								image.src = ship3o;
+							}
+							break;
+						case 4:
+							if (shipDirection === "vertical") {
+								image.src = ship4v;
+							} else if (shipDirection === "horizontal") {
+								image.src = ship4o;
+							}
+							break;
+						case 5:
+							if (shipDirection === "vertical") {
+								image.src = ship5v;
+							} else if (shipDirection === "horizontal") {
+								image.src = ship5o;
+							}
+							break;
+					}
+				}
+
+				//restituisce numeri gridline dell'area da assegnare alla nave
+				function calculateArea(ship) {
+					const startCoord = ship.location[0];
+					const endCoord = ship.location[ship.location.length - 1];
+
+					//restituisce gridlines di una coordinata
+					function fromCoordToLines(coord) {
+						const letters = {
+							a: ["2", "3"],
+							b: ["3", "4"],
+							c: ["4", "5"],
+							d: ["5", "6"],
+							e: ["6", "7"],
+							f: ["7", "8"],
+							g: ["8", "9"],
+							h: ["9", "10"],
+							i: ["10", "11"],
+							j: ["11", "12"],
+						};
+						const numbers = {
+							1: ["2", "3"],
+							2: ["3", "4"],
+							3: ["4", "5"],
+							4: ["5", "6"],
+							5: ["6", "7"],
+							6: ["7", "8"],
+							7: ["8", "9"],
+							8: ["9", "10"],
+							9: ["10", "11"],
+							10: ["11", "12"],
+						};
+						let lines = [];
+						lines.push(numbers[coord[1]][0]); //row start
+						lines.push(letters[coord[0]][0]); //column-start
+						lines.push(numbers[coord[1]][1]); //row-end
+						lines.push(letters[coord[0]][1]); //column-end
+						return lines;
+					}
+					//grid-area: row-start / column-start / row-end / column-end;
+
+					//restituisce gridlines di che occuperà la nave
+					function fromLinesToMacroL() {
+						let startLines = fromCoordToLines(startCoord);
+						let endLines = fromCoordToLines(endCoord);
+
+						let macroL = [
+							Math.min(startLines[0], endLines[0]), // Min row-start
+							Math.min(startLines[1], endLines[1]), // Min col-start
+							Math.max(startLines[2], endLines[2]), // Max row-end
+							Math.max(startLines[3], endLines[3]), // Max col-end
+						];
+						return macroL;
+					}
+
+					return fromLinesToMacroL();
+				}
+
+				chooseImage();
+				//assegna grid area e trasforma da array con numeri a stringa corretta
+				image.style.gridArea = calculateArea(ship)
+					.toString()
+					.replaceAll(",", "/");
+				image.style.width = "100%";
+				image.style.height = "100%";
+				//offusca se affondata
+				if (ship.sunk) {
+					image.style.filter = "brightness(10%)";
+				}
+			}
+		});
+	}
 }
 
 function createTable() {
@@ -178,6 +288,7 @@ function createTable() {
 			const index = (row + 1) * 11 + (col + 2);
 			const div = table.querySelector(`:nth-child(${index})`);
 			div.className = `square ${alphabet[col]}${row + 1}`;
+			div.style.gridArea = ` ${alphabet[col]}${row + 1}`;
 		}
 	}
 	return table;

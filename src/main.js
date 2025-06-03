@@ -14,5 +14,7 @@ const enemyBoard = document.querySelector("#enemyBoard")
 enemyBoard.appendChild(createTable())
 
 player.gameboard.randomandomShips()
-console.log(player.gameboard.ships)
+enemy.gameboard.randomandomShips()
+enemy.gameboard.ships[0].sunk = true
 showShips(player)
+showShips(enemy)
