@@ -1,4 +1,4 @@
-export { createTable, showShips, enemyBoardInteraction, showMiss };
+export { createTable, showShips, enemyBoardInteraction, showMiss, showHit };
 
 import hit from "./hit.gif";
 import miss from "./miss.png";
@@ -334,6 +334,58 @@ function showMiss(player) {
 			image.style.top = "50%";
 			image.style.left = "50%";
 			image.style.transform = "translate(-50%, -50%)";
+		});
+	}
+}
+
+function showHit(player) {
+	if (player instanceof Player) {
+		player.gameboard.ships.forEach((ship) => {
+			if (ship.hitsTaken.length > 0 && !ship.sunk) {
+				ship.hitsTaken.forEach((coord) => {
+					//select square
+					const sqClass = coord.toString().replace(",", "");
+					const sq = document.querySelector(`#playerBoard .${sqClass}`);
+					//crea image
+					const image = document.createElement("img");
+					//append image
+					sq.appendChild(image);
+					//square rule
+					sq.style.position = "relative";
+					//image rules
+					image.src = hit;
+					image.style.width = "100%";
+					image.style.height = "100%";
+					image.style.position = "absolute";
+					image.style.top = "45%";
+					image.style.left = "50%";
+					image.style.transform = "translate(-50%, -50%)";
+				});
+			}
+		});
+	} else if (player instanceof Enemy) {
+		player.gameboard.ships.forEach((ship) => {
+			if (ship.hitsTaken.length > 0 && !ship.sunk) {
+				ship.hitsTaken.forEach((coord) => {
+					//select square
+					const sqClass = coord.toString().replace(",", "");
+					const sq = document.querySelector(`#enemyBoard .${sqClass}`);
+					//crea image
+					const image = document.createElement("img");
+					//append image
+					sq.appendChild(image);
+					//square rule
+					sq.style.position = "relative";
+					//image rules
+					image.src = hit;
+					image.style.width = "100%";
+					image.style.height = "100%";
+					image.style.position = "absolute";
+					image.style.top = "45%";
+					image.style.left = "50%";
+					image.style.transform = "translate(-50%, -50%)";
+				});
+			}
 		});
 	}
 }
