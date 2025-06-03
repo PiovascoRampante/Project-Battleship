@@ -1,7 +1,7 @@
 import { Gameboard } from "./Gameboard.js";
 import { Ship } from "./Ship.js";
 import { Player, Enemy} from "./Player.js";
-import { createTable, showShips} from "./Interface.js"
+import { createTable, enemyBoardInteraction, showShips} from "./Interface.js"
 
 import "./style.css"
 
@@ -18,3 +18,4 @@ enemy.gameboard.randomandomShips()
 enemy.gameboard.ships[0].sunk = true
 showShips(player)
 showShips(enemy)
+enemyBoardInteraction()

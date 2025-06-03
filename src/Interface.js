@@ -1,4 +1,4 @@
-export { createTable, showShips };
+export { createTable, showShips, enemyBoardInteraction };
 
 import hit from "./hit.gif";
 import miss from "./miss.png";
@@ -292,4 +292,34 @@ function createTable() {
 		}
 	}
 	return table;
+}
+//funzione da attivare dopo miss hit ship..
+function enemyBoardInteraction() {
+	const squares = document.querySelectorAll("#enemyBoard .square");
+	squares.forEach((sq) => {
+		//toglie sempre il cursore
+		sq.style.cursor = "none"
+		//imposta mirino solo se div non ha child
+		if (!sq.hasChildNodes()) {
+			//crea immagine
+			const image = document.createElement("img");
+			//rule div
+			sq.style.position = "relative"			
+			//rule image
+			image.src = sight;
+			image.style.width = "140%";
+			image.style.height = "140%";			
+			image.style.position = "absolute"
+			image.style.top = "50%"
+			image.style.left = "50%"
+			image.style.transform = "translate(-50%, -50%)"
+
+			sq.addEventListener("mouseover", () => {
+				sq.appendChild(image);
+			});
+			sq.addEventListener("mouseleave", () => {
+				sq.removeChild(image);
+			});
+		}
+	});
 }
