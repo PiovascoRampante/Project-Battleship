@@ -1,4 +1,4 @@
-export { createTable, showShips, enemyBoardInteraction };
+export { createTable, showShips, enemyBoardInteraction, showMiss };
 
 import hit from "./hit.gif";
 import miss from "./miss.png";
@@ -293,26 +293,71 @@ function createTable() {
 	}
 	return table;
 }
+
+function showMiss(player) {
+	if (player instanceof Player) {
+		player.gameboard.miss.forEach((coord) => {
+			//select square
+			const sqClass = coord.toString().replace(",", "");
+			const sq = document.querySelector(`#playerBoard .${sqClass}`);
+			//crea image
+			const image = document.createElement("img");
+			//append image
+			sq.appendChild(image);
+			//square rule
+			sq.style.position = "relative";
+			//image rules
+			image.src = miss;
+			image.style.width = "90%";
+			image.style.height = "90%";
+			image.style.position = "absolute";
+			image.style.top = "50%";
+			image.style.left = "50%";
+			image.style.transform = "translate(-50%, -50%)";
+		});
+	} else if (player instanceof Enemy) {
+		player.gameboard.miss.forEach((coord) => {
+			//select square
+			const sqClass = coord.toString().replace(",", "");
+			const sq = document.querySelector(`#enemyBoard .${sqClass}`);
+			//crea image
+			const image = document.createElement("img");
+			//append image
+			sq.appendChild(image);
+			//square rule
+			sq.style.position = "relative";
+			//image rules
+			image.src = miss;
+			image.style.width = "90%";
+			image.style.height = "90%";
+			image.style.position = "absolute";
+			image.style.top = "50%";
+			image.style.left = "50%";
+			image.style.transform = "translate(-50%, -50%)";
+		});
+	}
+}
+
 //funzione da attivare dopo miss hit ship..
 function enemyBoardInteraction() {
 	const squares = document.querySelectorAll("#enemyBoard .square");
 	squares.forEach((sq) => {
 		//toglie sempre il cursore
-		sq.style.cursor = "none"
+		sq.style.cursor = "none";
 		//imposta mirino solo se div non ha child
 		if (!sq.hasChildNodes()) {
 			//crea immagine
 			const image = document.createElement("img");
 			//rule div
-			sq.style.position = "relative"			
+			sq.style.position = "relative";
 			//rule image
 			image.src = sight;
 			image.style.width = "140%";
-			image.style.height = "140%";			
-			image.style.position = "absolute"
-			image.style.top = "50%"
-			image.style.left = "50%"
-			image.style.transform = "translate(-50%, -50%)"
+			image.style.height = "140%";
+			image.style.position = "absolute";
+			image.style.top = "50%";
+			image.style.left = "50%";
+			image.style.transform = "translate(-50%, -50%)";
 
 			sq.addEventListener("mouseover", () => {
 				sq.appendChild(image);
