@@ -1,4 +1,4 @@
-export { createTable, showShips, enemyBoardInteraction, showMiss, showHit };
+export { appendTables, displayBoards };
 
 import hit from "./hit.gif";
 import miss from "./miss.png";
@@ -13,6 +13,7 @@ import ship4v from "./ship4v.png";
 import ship5o from "./ship5o.png";
 import ship5v from "./ship5v.png";
 import { Enemy, Player } from "./Player.js";
+import { game } from "./main.js";
 
 function showShips(player) {
 	if (player instanceof Player) {
@@ -294,6 +295,14 @@ function createTable() {
 	return table;
 }
 
+function appendTables() {
+	const playerBoard = document.querySelector("#playerBoard");
+	playerBoard.appendChild(createTable());
+
+	const enemyBoard = document.querySelector("#enemyBoard");
+	enemyBoard.appendChild(createTable());
+}
+
 function showMiss(player) {
 	if (player instanceof Player) {
 		player.gameboard.miss.forEach((coord) => {
@@ -390,13 +399,14 @@ function showHit(player) {
 	}
 }
 
-//funzione da attivare dopo miss hit ship..
+//funzione da attivare dopo show miss hit ship..
+//fa chiamare receive attack cliccando
 function enemyBoardInteraction() {
 	const squares = document.querySelectorAll("#enemyBoard .square");
 	squares.forEach((sq) => {
 		//toglie sempre il cursore
 		sq.style.cursor = "none";
-		//imposta mirino solo se div non ha child
+		//imposta mirino solo se div non ha child (miss,hit,sunked ship)
 		if (!sq.hasChildNodes()) {
 			//crea immagine
 			const image = document.createElement("img");
@@ -410,13 +420,35 @@ function enemyBoardInteraction() {
 			image.style.top = "50%";
 			image.style.left = "50%";
 			image.style.transform = "translate(-50%, -50%)";
-
+			//event mirino
 			sq.addEventListener("mouseover", () => {
 				sq.appendChild(image);
 			});
 			sq.addEventListener("mouseleave", () => {
 				sq.removeChild(image);
 			});
+			//ricava dalla classe square le coordinate nel formato esatto
+			const SqClassName = sq.className;
+			const coordAsString = SqClassName.split(" ")[1];
+			let coordToAttack = [];
+			coordToAttack.push(coordAsString[0]);
+			coordToAttack.push(+coordAsString.substring(1));
+
+			//event chiama hit
+			sq.addEventListener("click", () => {
+				game.enemy.gameboard.receiveAttack(coordToAttack);
+				displayBoards(game.enemy)
+			});
 		}
 	});
+}
+
+function displayBoards(player, enemy) {
+	showShips(player);
+	showShips(enemy);
+	showHit(player);
+	showHit(enemy);
+	showMiss(player);
+	showMiss(enemy);
+	enemyBoardInteraction();
 }

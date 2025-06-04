@@ -1,34 +1,18 @@
+import {Game} from "./Game.js"
 import { Gameboard } from "./Gameboard.js";
 import { Ship } from "./Ship.js";
 import { Player, Enemy} from "./Player.js";
-import { createTable, enemyBoardInteraction, showShips, showMiss, showHit} from "./Interface.js"
+import { createTable, displayBoards, appendTables} from "./Interface.js"
+
+export {game}
 
 import "./style.css"
 
-const player = new Player()
-const playerBoard = document.querySelector("#playerBoard")
-playerBoard.appendChild(createTable())
+const game = new Game()
+appendTables()
 
-const enemy = new Enemy()
-const enemyBoard = document.querySelector("#enemyBoard")
-enemyBoard.appendChild(createTable())
+game.player.gameboard.randomandomShips()
+game.enemy.gameboard.randomandomShips()
 
-player.gameboard.randomandomShips()
-enemy.gameboard.randomandomShips()
+displayBoards(game.player, )
 
-enemy.gameboard.ships[2].sunk = true
-player.gameboard.miss.push(["a",1])
-enemy.gameboard.miss.push(["j",10])
-
-showShips(player)
-showShips(enemy)
-
-player.gameboard.ships[0].hitsTaken.push(["a", 10])
-enemy.gameboard.ships[0].hitsTaken.push(["a", 10])
-showHit(player)
-showHit(enemy)
-
-showMiss(player)
-showMiss(enemy)
-
-enemyBoardInteraction()
