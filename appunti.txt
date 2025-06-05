@@ -1,0 +1,10 @@
+
+assegnare interazioni a board avversario
+  all'inizio tutti sq sono vuoti,cliccabili hanno evento click manda attacco
+    quando clickato in quel sq non deve essere piu clicabile
+    quel sq contiene un icona miss o un icona hit
+    se nave è affondata si vede icona nave affondata quindi prima toglie hit se ce ne sono
+
+la table è creata solo una volta e le interazioni la modificano
+
+la table è ricreata in toto ad ogni interazione,quindi interazioni salvano info con cui sarà ricreata

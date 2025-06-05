@@ -45,17 +45,24 @@ class Gameboard {
 		newShip.location = sqNeeded;
 	}
 	//controlla se in sq passato c'è nave e la colpisce o miss
-	receiveAttack(coordinate) {
-		this.ships.forEach((element) => {
-			let result = element.location.find(
-				(item) => item[0] === coordinate[0] && item[1] === coordinate[1]
+	receiveAttack(attackCoor) {
+		let hit = false;
+		//itera ogni nave
+		for (let i = 0; i < this.ships.length; i++) {
+			//attuale nave
+			let currenShip = this.ships[i];
+			//match diventa true quando c'è stata corrispondenza
+			let matched = currenShip.location.find(
+				(coord) => coord[0] === attackCoor[0] && coord[1] === attackCoor[1]
 			);
-			if (result) {
-				element.hit();
-				return;
+			if (matched) {
+				hit = true;
+				currenShip.hit(attackCoor);
 			}
-		});
-		this.miss.push(coordinate);
+		}
+		if (!hit) {
+			this.miss.push(attackCoor);
+		}
 	}
 	//se tutte ship sunk true restituisce true
 	fleetDestroyed() {

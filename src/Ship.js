@@ -7,8 +7,8 @@ class Ship {
 		this.sunk = false;
 	}
 
-	hit(coord) {
-		this.hitsTaken.push(coord);
+	hit(attackCoord) {
+		this.hitsTaken.push(attackCoord);
 		this.isSunk()
 	}
 	isSunk() {

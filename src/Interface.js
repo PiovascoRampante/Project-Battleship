@@ -1,4 +1,4 @@
-export { appendTables, displayBoards };
+export { appendTables, displayTables };
 
 import hit from "./hit.gif";
 import miss from "./miss.png";
@@ -296,11 +296,25 @@ function createTable() {
 }
 
 function appendTables() {
+	//rimuove table esistente se ce; ne mette una nuova
 	const playerBoard = document.querySelector("#playerBoard");
-	playerBoard.appendChild(createTable());
-
 	const enemyBoard = document.querySelector("#enemyBoard");
-	enemyBoard.appendChild(createTable());
+
+	if (playerBoard.querySelector(".table:first-child")) {
+		const playerTableChild = playerBoard.querySelector(".table:first-child");
+		playerBoard.removeChild(playerTableChild);
+		playerBoard.appendChild(createTable());
+	} else {
+		playerBoard.appendChild(createTable());
+	}
+
+	if (enemyBoard.querySelector(".table:first-child")) {
+		const enemyTableChild = enemyBoard.querySelector(".table:first-child");
+		enemyBoard.removeChild(enemyTableChild);
+		enemyBoard.appendChild(createTable());
+	} else {
+		enemyBoard.appendChild(createTable());
+	}
 }
 
 function showMiss(player) {
@@ -373,8 +387,11 @@ function showHit(player) {
 			}
 		});
 	} else if (player instanceof Enemy) {
+		//itera su tutte le navi
 		player.gameboard.ships.forEach((ship) => {
+			//se a nave ha preso almeno un colpo e non è sunk
 			if (ship.hitsTaken.length > 0 && !ship.sunk) {
+				//itera su ogni coordinata di colpo preso
 				ship.hitsTaken.forEach((coord) => {
 					//select square
 					const sqClass = coord.toString().replace(",", "");
@@ -404,10 +421,10 @@ function showHit(player) {
 function enemyBoardInteraction() {
 	const squares = document.querySelectorAll("#enemyBoard .square");
 	squares.forEach((sq) => {
-		//toglie sempre il cursore
-		sq.style.cursor = "none";
 		//imposta mirino solo se div non ha child (miss,hit,sunked ship)
 		if (!sq.hasChildNodes()) {
+			//toglie sempre il cursore
+			sq.style.cursor = "none";
 			//crea immagine
 			const image = document.createElement("img");
 			//rule div
@@ -427,28 +444,31 @@ function enemyBoardInteraction() {
 			sq.addEventListener("mouseleave", () => {
 				sq.removeChild(image);
 			});
-			//ricava dalla classe square le coordinate nel formato esatto
-			const SqClassName = sq.className;
-			const coordAsString = SqClassName.split(" ")[1];
-			let coordToAttack = [];
-			coordToAttack.push(coordAsString[0]);
-			coordToAttack.push(+coordAsString.substring(1));
 
 			//event chiama hit
 			sq.addEventListener("click", () => {
+				//ricava dalla classe square le coordinate nel formato esatto
+				const SqClassName = sq.className;
+				const coordAsString = SqClassName.split(" ")[1];
+				let coordToAttack = [];
+				coordToAttack.push(coordAsString[0]);
+				coordToAttack.push(+coordAsString.substring(1));
+				//chiamata  aggiornamento display
 				game.enemy.gameboard.receiveAttack(coordToAttack);
-				displayBoards(game.enemy)
+				displayTables(game.player, game.enemy);
 			});
 		}
 	});
 }
 
-function displayBoards(player, enemy) {
+function displayTables(player, enemy) {
+	appendTables();
+	showMiss(player);
+	showMiss(enemy);
 	showShips(player);
 	showShips(enemy);
 	showHit(player);
 	showHit(enemy);
-	showMiss(player);
-	showMiss(enemy);
+
 	enemyBoardInteraction();
 }
