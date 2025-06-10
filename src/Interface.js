@@ -418,7 +418,9 @@ function showHit(player) {
 
 //funzione da attivare dopo show miss hit ship..
 //fa chiamare receive attack cliccando
+//solo se turn è di player
 function enemyBoardInteraction() {
+	if(game.turn === "player"){
 	const squares = document.querySelectorAll("#enemyBoard .square");
 	squares.forEach((sq) => {
 		//imposta mirino solo se div non ha child (miss,hit,sunked ship)
@@ -459,6 +461,7 @@ function enemyBoardInteraction() {
 			});
 		}
 	});
+}
 }
 
 function displayTables(player, enemy) {

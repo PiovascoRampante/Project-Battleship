@@ -14,5 +14,7 @@ game.player.gameboard.randomandomShips()
 game.enemy.gameboard.randomandomShips()
 console.log(game.enemy.gameboard.ships)
 
+
+
 displayTables(game.player, game.enemy)
 

@@ -8,3 +8,12 @@ assegnare interazioni a board avversario
 la table è creata solo una volta e le interazioni la modificano
 
 la table è ricreata in toto ad ogni interazione,quindi interazioni salvano info con cui sarà ricreata
+
+
+
+game segna il turno
+turno cambia ad ogni receivedattack
+se turno è di enemy enemy board è 
+cambia turno chiama displayTables(  )
+
+quando è il turno di enemy,enemy attacca

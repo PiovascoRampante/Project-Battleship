@@ -9,9 +9,7 @@ class Game {
 			return Math.random() < 0.5 ? "player" : "enemy";
 		})();
 	}
-	tables() {
-		(() => {
-			this.player;
-		})();
+	changeTurn() {
+		this.turn = this.turn === "player" ? "enemy" : "player"
 	}
 }
