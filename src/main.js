@@ -9,10 +9,15 @@ export {game}
 import "./style.css"
 
 const game = new Game()
-
+// game.player.gameboard.changeDirection()
+// game.player.gameboard.placeShips(5, ["b", 2])
+// game.player.gameboard.receiveAttack(["b", 2])
 game.player.gameboard.randomandomShips()
-game.enemy.gameboard.randomandomShips()
-console.log(game.enemy.gameboard.ships)
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
 
 
 

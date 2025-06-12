@@ -322,6 +322,7 @@ function showMiss(player) {
 		player.gameboard.miss.forEach((coord) => {
 			//select square
 			const sqClass = coord.toString().replace(",", "");
+			console.log(coord)
 			const sq = document.querySelector(`#playerBoard .${sqClass}`);
 			//crea image
 			const image = document.createElement("img");
