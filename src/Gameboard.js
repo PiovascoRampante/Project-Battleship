@@ -208,6 +208,7 @@ class Gameboard {
 		let coordsToAttack;
 		//se è presente un solo hit sul campo
 		if (hitCoords.length === 1) {
+			console.log("only1")
 			//cordinata hit presente sul board
 			const hitPresent = hitCoords[0];
 			//la lettera della coordinata hit
@@ -359,6 +360,7 @@ class Gameboard {
 				})();
 				//imposta coordsToAttack
 				coordsToAttack = finalCoords;
+				console.log("toFilter", toFilter)
 			}
 			//hits in colonna
 			// (tutte cord presenti hanno stessa lettera )
@@ -418,7 +420,7 @@ class Gameboard {
 
 				//array con le coordinate da filtrare
 				let toFilter = [];
-				//inserisce solo se coordinate restituite sono vere
+				//inserisce la variabile solo se è vera (ha restituito una cordinata e non undefine)
 				if (underBottomCoord) {
 					toFilter.push(underBottomCoord);
 				}
@@ -438,8 +440,10 @@ class Gameboard {
 				})();
 				//imposta coordsToAttack
 				coordsToAttack = finalCoords;
+				console.log("toFilter", toFilter)
 			}
 		} else {
+			console.log("0hitsuboard")
 			//prende una coord a caso fra quelle non giocate
 			// crea un array con tutte le coordinate possibili
 			let allCoord = (() => {

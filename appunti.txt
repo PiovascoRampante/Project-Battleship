@@ -17,3 +17,12 @@ se turno è di enemy enemy board è
 cambia turno chiama displayTables(  )
 
 quando è il turno di enemy,enemy attacca
+
+
+
+0hit g6
+1hit h6
+1hit f6
+2riga e6
+2riga ->ha come coord potenziali da filtrare e6,h6
+      ->le filtra e non rimane un cazzo

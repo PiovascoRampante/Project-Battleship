@@ -18,6 +18,22 @@ game.enemy.gameboard.attackPlayer()
 game.enemy.gameboard.attackPlayer()
 game.enemy.gameboard.attackPlayer()
 game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+game.enemy.gameboard.attackPlayer()
+
 
 
 
