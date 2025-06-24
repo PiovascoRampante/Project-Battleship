@@ -34,7 +34,7 @@ game.enemy.gameboard.attackPlayer()
 game.enemy.gameboard.attackPlayer()
 game.enemy.gameboard.attackPlayer()
 
-
+document.createElement("button")
 
 
 displayTables(game.player, game.enemy)

@@ -26,3 +26,24 @@ quando è il turno di enemy,enemy attacca
 2riga e6
 2riga ->ha come coord potenziali da filtrare e6,h6
       ->le filtra e non rimane un cazzo
+
+
+ATTACK PLAYER
+ -excludedCoords = miss+ location navi sunked
+ -hitCoords = hitsTaken di navi non affondate
+ -coordsToAttack = inizializzata
+
+ -1 hit
+
+ -+ di 1 hit
+
+
+
+ -0 hit
+    array con tutte coordinate tabella
+    rimuove le excludedCoords
+    coordinate rimaste diventano coordsToAttack
+
+ scelta una coordinata a caso da coordsToAttack
+ viene chiamata receivedattack con coordinata   
+

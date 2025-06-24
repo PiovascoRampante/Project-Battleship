@@ -258,34 +258,33 @@ class Gameboard {
 			})();
 			//imposta possibleCs con cordinate finali
 			possibleCs = purifiedCoords;
-		} else if (hitsOnBrd.length > 1) {
-			// è presente piu di un hit
+		} else if (hitsOnBrd.length > 1) {	// è presente piu di un hit
 			//hits in riga
 			// (tutte cord presenti hanno stesso number )
 			if (hitsOnBrd.every((coord) => coord[1] === hitsOnBrd[0][1])) {
 				console.log("in riga");
-				//coordinata piu a sinistra
-				const sxCoord = (() => {
+				//hit piu a sinistra
+				const sxHit = (() => {
 					//determino coordinata piu a sinistra prendendo coordinata con index lettera piu basso
 					let lowestI;
 					let lowInCoord;
 					//aggiorna lowestI e lowincoord
 					hitsOnBrd.forEach((coord) => {
 						//index della lettera dell'attuale coord
-						let letterIndex = letters.indexOf(coord[0]);
+						let cLetterIndex = letters.indexOf(coord[0]);
 						//la prima coordinata verrà usata come riferimento
 						if (lowestI === undefined && lowInCoord === undefined) {
-							lowestI = letterIndex;
+							lowestI = cLetterIndex;
 							lowInCoord = coord;
-						} else if (letterIndex < lowestI) {
-							lowestI = letterIndex;
+						} else if (cLetterIndex < lowestI) {
+							lowestI = cLetterIndex;
 							lowInCoord = coord;
 						}
 					});
 					return lowInCoord;
 				})();
-				//coordinata piu a destra
-				const dxCoord = (() => {
+				//hit piu a destra
+				const dxHit = (() => {
 					//determino coordinata piu a sinistra prendendo coordinata con index lettera piu basso
 					let highestIndex;
 					let highInCoord;
@@ -304,44 +303,42 @@ class Gameboard {
 					});
 					return highInCoord;
 				})();
-				//prendo coordinata piu a sinistra e ricavo cordinata alla sua sinistra
+				//coordinata a sinistra di hit + a sinistra
 				//se cordinata piu a sinistra è già "a" no
-				const leftSxCoord = (() => {
-					if (sxCoord[0] === "a") {
+				const leftSxHit = (() => {
+					if (sxHit[0] === "a") {
 						return;
 					} else {
-						let leftSxCoord = [
-							letters[letters.indexOf(sxCoord[0]) - 1],
-							sxCoord[1],
+						return [
+							letters[letters.indexOf(sxHit[0]) - 1],
+							sxHit[1],
 						];
-						return leftSxCoord;
 					}
 				})();
-				//prendo coordinata piu a destra e ricavo cordinata alla sua destra
+				//coordinata a destra di hit + a destra
 				//se cordinata piu a destra è già "j" no
-				const rightDxCoord = (() => {
-					if (dxCoord[0] === "j") {
+				const rightDxHit = (() => {
+					if (dxHit[0] === "j") {
 						return;
 					} else {
-						let rightDxCoord = [
-							letters[letters.indexOf(dxCoord[0]) + 1],
-							dxCoord[1],
+						return [
+							letters[letters.indexOf(dxHit[0]) + 1],
+							dxHit[1],
 						];
-						return rightDxCoord;
 					}
 				})();
 				//array con le coordinate da filtrare
-				let toFilter = [];
-				//inserisce solo se coordinate restituite sono vere
-				if (leftSxCoord) {
-					toFilter.push(leftSxCoord);
+				let toPurify = [];
+				//inserisce solo se coordinate restituite sono definite
+				if (leftSxHit) {
+					toPurify.push(leftSxHit);
 				}
-				if (rightDxCoord) {
-					toFilter.push(rightDxCoord);
+				if (rightDxHit) {
+					toPurify.push(rightDxHit);
 				}
-				//rimuove coordinate presenti in exluded coords
+				//rimuove le coordinate presenti in exluded coords
 				let purifiedCoords = (() => {
-					const filtered = toFilter.filter(
+					const filtered = toPurify.filter(
 						(coord) =>
 							!excludedCoords.some(
 								(excluded) =>
@@ -352,15 +349,15 @@ class Gameboard {
 				})();
 				//imposta possibleCs
 				possibleCs = purifiedCoords;
-				console.log("toFilter", toFilter)
+				console.log("toPurify", toPurify)
 			}
 			//hits in colonna
 			// (tutte cord presenti hanno stessa lettera )
 			else if (hitsOnBrd.every((coord) => coord[0] === hitsOnBrd[0][0])) {
 				console.log("in colonna");
 
-				//coordinata piu sotto
-				const topCoord = (() => {
+				//hit + in alto
+				const topHit = (() => {
 					let lowestY;
 					let topCoord;
 					hitsOnBrd.forEach((coord) => {
@@ -374,8 +371,8 @@ class Gameboard {
 					});
 					return topCoord;
 				})();
-				//coordinata piu in alto
-				const bottomCoord = (() => {
+				//hit + in basso
+				const bottomHit = (() => {
 					let highestY;
 					let bottomCoord;
 					hitsOnBrd.forEach((coord) => {
@@ -391,37 +388,35 @@ class Gameboard {
 				})();
 				//prendo coordinata piu sotto e ricavo cordinata sotto essa
 				//se la cordinata sotto è gia 10 no
-				const underBottomCoord = (() => {
-					if (bottomCoord[1] === 10) {
+				const underBottomHit = (() => {
+					if (bottomHit[1] === 10) {
 						return;
 					} else {
-						let underBottomCoord = [bottomCoord[0], bottomCoord[1] + 1];
-						return underBottomCoord;
+						return [bottomHit[0], bottomHit[1] + 1];						
 					}
 				})();
-				//prendo coordinata piu alta e ricavo cordinata sopra essa
+				//coordinata sopra l'hit +in alto
 				//se la cordinata sopra è gia 1 no
-				const aboveTopCoord = (() => {
-					if (topCoord[1] === 1) {
+				const aboveTopHit = (() => {
+					if (topHit[1] === 1) {
 						return;
 					} else {
-						let aboveTopCoord = [topCoord[0], topCoord[1] - 1];
-						return aboveTopCoord;
+						return [topHit[0], topHit[1] - 1];						
 					}
 				})();
 
 				//array con le coordinate da filtrare
-				let toFilter = [];
+				let toPurify = [];
 				//inserisce la variabile solo se è vera (ha restituito una cordinata e non undefine)
-				if (underBottomCoord) {
-					toFilter.push(underBottomCoord);
+				if (underBottomHit) {
+					toPurify.push(underBottomHit);
 				}
-				if (aboveTopCoord) {
-					toFilter.push(aboveTopCoord);
+				if (aboveTopHit) {
+					toPurify.push(aboveTopHit);
 				}
 				//rimuove coordinate presenti in exluded coords
 				let purifiedCoords = (() => {
-					const filtered = toFilter.filter(
+					const filtered = toPurify.filter(
 						(coord) =>
 							!excludedCoords.some(
 								(excluded) =>
@@ -432,7 +427,7 @@ class Gameboard {
 				})();
 				//imposta possibleCs
 				possibleCs = purifiedCoords;
-				console.log("toFilter", toFilter)
+				console.log("toPurify", toPurify)
 			}
 		} else if (hitsOnBrd.length === 0) {
 			console.log("0hitsuboard")
@@ -462,7 +457,7 @@ class Gameboard {
 			possibleCs = purifiedCoords;
 		}
 		//estrae coordianta da attaccare
-		const drawnCoord =	possibleCs[Math.floor(Math.random() * possibleCs.length)];
+		const drawnCoord = possibleCs[Math.floor(Math.random() * possibleCs.length)];
 		//chiama received attack con coordinata estratta
 		console.log("coord da scegliere", possibleCs);
 		console.log("coord scelta", drawnCoord);

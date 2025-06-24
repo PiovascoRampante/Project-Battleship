@@ -1,0 +1,42 @@
+appunti bug
+CASO 1
+i4
+h3
+a3
+1hit da scegliere b3 a2 a4->    scelta a2
+in colonna to filter a4 a1
+            da scegliere a4 a1
+            scelta a4
+in colonna to filter a5 a1
+            da scegliere a5 a1
+            scelta a5
+in colonna tofilter a6 a1
+            da scegliere a6 a1
+            scelta a6
+in colonna  to filter a4 a1 <--------
+            da scegliere a1
+            scelta a1
+in colonna  to filter a4 a1
+            da scegliere []
+            scelta undefined
+  
+scelte: i4,h3,a3,a2,a4,a5,a6,a1,undefined
+
+colpisce a3,a2 + a4,a5,a6
+imo è affondata
+
+perchè dopo aver scelto a6
+  to filter a4 a1? non h asenso
+
+CASO2
+  dopo 4 hit g4,g3,g2,g5
+    to filter g5 g2
+
+CASO3
+  dopo 4 hit c3 d3 e3 b3
+    tofilter b3 e3
+
+CASO4
+  dopo 4 hit c1 b1(miss) c2 c3
+    tofilter c3
+
