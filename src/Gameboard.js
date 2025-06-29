@@ -208,20 +208,23 @@ class Gameboard {
 		let possibleCs;
 		//se è presente un solo hit sul campo
 		if (hitsOnBrd.length === 1) {
-			console.log("only1")
-			const hitPresent = hitsOnBrd[0];	//cordinata hit presente sul board			
-			const hitLetter = hitPresent[0];	//la lettera della coordinata hit			
-			const hitNumber = hitPresent[1];	//il numero della coordinata hit
+			console.log("only1");
+			const hitPresent = hitsOnBrd[0]; //cordinata hit presente sul board
+			const hitLetter = hitPresent[0]; //la lettera della coordinata hit
+			const hitNumber = hitPresent[1]; //il numero della coordinata hit
 			//lateralCoords è un array con le coordinate laterali esistenti (no-overflow)
 			const lateralCoords = (() => {
 				const letterIndex = letters.indexOf(hitLetter);
 				const nextLetter = letters[letterIndex + 1];
 				const previousLetter = letters[letterIndex - 1];
-				if (hitLetter === "a") {	//ritorna solo coordinata a destra
+				if (hitLetter === "a") {
+					//ritorna solo coordinata a destra
 					return [[nextLetter, hitNumber]];
-				} else if (hitLetter === "j") {	//restituisce solo coordinata a sinistra
+				} else if (hitLetter === "j") {
+					//restituisce solo coordinata a sinistra
 					return [[previousLetter, hitNumber]];
-				} else {	//restituisce cordinata destra e sinistra
+				} else {
+					//restituisce cordinata destra e sinistra
 					return [
 						[previousLetter, hitNumber],
 						[nextLetter, hitNumber],
@@ -230,11 +233,14 @@ class Gameboard {
 			})();
 			//verticalCoords è un array con le coordinate verticali esistenti (no-overflow)
 			const verticalCoords = (() => {
-				if (hitNumber === 1) {		//ritorna solo coordinata sotto
+				if (hitNumber === 1) {
+					//ritorna solo coordinata sotto
 					return [[hitLetter, hitNumber + 1]];
-				} else if (hitNumber === 10) {	//ritorna solo coordinata sopra
+				} else if (hitNumber === 10) {
+					//ritorna solo coordinata sopra
 					return [[hitLetter, hitNumber - 1]];
-				} else { //ritorna coordinata sopra e sotto
+				} else {
+					//ritorna coordinata sopra e sotto
 					return [
 						[hitLetter, hitNumber - 1],
 						[hitLetter, hitNumber + 1],
@@ -258,7 +264,8 @@ class Gameboard {
 			})();
 			//imposta possibleCs con cordinate finali
 			possibleCs = purifiedCoords;
-		} else if (hitsOnBrd.length > 1) {	// è presente piu di un hit
+		} else if (hitsOnBrd.length > 1) {
+			// è presente piu di un hit
 			//hits in riga
 			// (tutte cord presenti hanno stesso number )
 			if (hitsOnBrd.every((coord) => coord[1] === hitsOnBrd[0][1])) {
@@ -309,10 +316,7 @@ class Gameboard {
 					if (sxHit[0] === "a") {
 						return;
 					} else {
-						return [
-							letters[letters.indexOf(sxHit[0]) - 1],
-							sxHit[1],
-						];
+						return [letters[letters.indexOf(sxHit[0]) - 1], sxHit[1]];
 					}
 				})();
 				//coordinata a destra di hit + a destra
@@ -321,12 +325,10 @@ class Gameboard {
 					if (dxHit[0] === "j") {
 						return;
 					} else {
-						return [
-							letters[letters.indexOf(dxHit[0]) + 1],
-							dxHit[1],
-						];
+						return [letters[letters.indexOf(dxHit[0]) + 1], dxHit[1]];
 					}
 				})();
+
 				//array con le coordinate da filtrare
 				let toPurify = [];
 				//inserisce solo se coordinate restituite sono definite
@@ -336,7 +338,7 @@ class Gameboard {
 				if (rightDxHit) {
 					toPurify.push(rightDxHit);
 				}
-				//rimuove le coordinate presenti in exluded coords
+				//rimuove le coordinate presenti in excluded coords
 				let purifiedCoords = (() => {
 					const filtered = toPurify.filter(
 						(coord) =>
@@ -347,9 +349,18 @@ class Gameboard {
 					);
 					return filtered;
 				})();
-				//imposta possibleCs
-				possibleCs = purifiedCoords;
-				console.log("toPurify", toPurify)
+
+				//quando purifiedCoords è vuoto la riga di hit ha colpito piu navi in colonna!!!
+				// (significa che leftSxHit & rightDxHit sono entrambe miss o sunked)
+				if (purifiedCoords.length === 0) {
+					console.log("bloccato")
+					//cerchiamo coordinate sopra il primo hit
+
+				} else if (purifiedCoords.length >= 1 ) {
+					//imposta possibleCs
+					possibleCs = purifiedCoords;
+					console.log("toPurify", toPurify);
+				}
 			}
 			//hits in colonna
 			// (tutte cord presenti hanno stessa lettera )
@@ -392,7 +403,7 @@ class Gameboard {
 					if (bottomHit[1] === 10) {
 						return;
 					} else {
-						return [bottomHit[0], bottomHit[1] + 1];						
+						return [bottomHit[0], bottomHit[1] + 1];
 					}
 				})();
 				//coordinata sopra l'hit +in alto
@@ -401,7 +412,7 @@ class Gameboard {
 					if (topHit[1] === 1) {
 						return;
 					} else {
-						return [topHit[0], topHit[1] - 1];						
+						return [topHit[0], topHit[1] - 1];
 					}
 				})();
 
@@ -427,10 +438,10 @@ class Gameboard {
 				})();
 				//imposta possibleCs
 				possibleCs = purifiedCoords;
-				console.log("toPurify", toPurify)
+				console.log("toPurify", toPurify);
 			}
 		} else if (hitsOnBrd.length === 0) {
-			console.log("0hitsuboard")
+			console.log("0hitsuboard");
 			//prende una coord a caso fra quelle non giocate
 			// crea un array con tutte le coordinate della tabella
 			let allCoord = (() => {
@@ -457,7 +468,8 @@ class Gameboard {
 			possibleCs = purifiedCoords;
 		}
 		//estrae coordianta da attaccare
-		const drawnCoord = possibleCs[Math.floor(Math.random() * possibleCs.length)];
+		const drawnCoord =
+			possibleCs[Math.floor(Math.random() * possibleCs.length)];
 		//chiama received attack con coordinata estratta
 		console.log("coord da scegliere", possibleCs);
 		console.log("coord scelta", drawnCoord);

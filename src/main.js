@@ -1,41 +1,46 @@
-import {Game} from "./Game.js"
+import { Game } from "./Game.js";
 import { Gameboard } from "./Gameboard.js";
 import { Ship } from "./Ship.js";
-import { Player, Enemy} from "./Player.js";
-import { createTable, displayTables, appendTables} from "./Interface.js"
+import { Player, Enemy } from "./Player.js";
+import { createTable, displayTables, appendTables } from "./Interface.js";
 
-export {game}
+export { game };
 
-import "./style.css"
+import "./style.css";
 
-const game = new Game()
+const game = new Game();
 // game.player.gameboard.changeDirection()
-// game.player.gameboard.placeShips(5, ["b", 2])
-// game.player.gameboard.receiveAttack(["b", 2])
-game.player.gameboard.randomandomShips()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
-game.enemy.gameboard.attackPlayer()
+game.player.gameboard.placeShips(5, ["b", 1])
+game.player.gameboard.placeShips(5, ["c", 1])
 
-document.createElement("button")
+//game.player.gameboard.randomandomShips();
 
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
+// game.enemy.gameboard.attackPlayer();
 
-displayTables(game.player, game.enemy)
+const ugo = document.createElement("button");
+document.querySelector("#playerBoard").appendChild(ugo);
+ugo.addEventListener("click", () => {
+	game.enemy.gameboard.attackPlayer();
+	displayTables(game.player, game.enemy);
+});
 
+displayTables(game.player, game.enemy);

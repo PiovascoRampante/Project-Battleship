@@ -40,3 +40,85 @@ CASO4
   dopo 4 hit c1 b1(miss) c2 c3
     tofilter c3
 
+
+caso X
+  le navi sono tutte verticali una di fianco all'altra
+  alla fine ce una riga di hit,a sinistra miss a destra miss,nessuna nave affondata...
+
+servono 2 casi
+  se una serie di hit
+    fra 2 miss 
+    o fra 1 miss e un bordo 
+    o fra 1 miss e un sunk
+    o fra sunk e bordo
+    cerca nuovo hit nella direzione opposta alla serie di hit
+
+ho una riga di n hit
+  valuto cordinata a sx di hit piu a sinistra
+    non esiste o è miss o è sunked -> unvalid
+    esiste,mai giocata -> valid
+  valuto cordinata a dx di hit piu a destra
+    non esiste o è miss o è sunked -> unvalid
+    esiste,mai giocata -> valid
+
+  se entrambe unvalid
+    cerca la cordinata sopra gli hit
+
+
+prende il primo hit aggiunge coordinate sopra e sotto ognuno
+  purifica coordiante
+estra e attacca
+
+
+
+
+1 hit 
+  pusha cordinate sopra sotto sinistra destra
+  -chiama una funzione e passa come argomento la coordinate hit
+    *funzione restituisce array con coordinate sopra sotto sinistra destra
+    array restituito assegnato a possibileCs
+
+1 riga hit e nessuna colonna di hit
+  coordsx è a sinistra di sxhit
+  coorddx è a destra di dxhit
+
+  if riga hit è affiancata da entrambi i lati da sunked,miss,bordo
+    pusha cordinata sopra e sotto il primo hit della riga
+  
+  else (la riga di hit è affiancata da coordinate non giocate)
+    pusha coordsx e coorddx
+
+1 colonna hit e nessuna riga di hit
+  coordtop è sopra di tophit
+  coordbottom è sotto bottomhit
+
+  if colonna hit è verticalmente circondata da sunked,miss,bordo
+    pusha cordinata a sinistra e destra del primo hit della riga
+  
+  else (la riga di hit è affiancata da coordinate non giocate)
+    pusha coordtop e coordbottom
+
+una colonna hit e una riga  hit-> se piu di un hit ha stesso numero e piu di un hit ha la stessa lettera
+  columnHit array con hit in colonna
+  rowhit array con hit in riga
+
+  se rowhit affiancato da sunked miss o bordi
+    -> gioca in colonna
+        coordtop è sopra di tophit
+        coordbottom è sotto bottomhit
+ 
+  se columnHit verticalmente circondata da sunked miss o bordi
+    -> gioca in riga
+        coordsx è a sinistra di sxhit
+        coorddx è a destra di dxhit
+
+purifica da coordinate in sunked,miss,hit
+
+estrae coordinata
+attacca coordinata
+  
+
+      
+
+
+
