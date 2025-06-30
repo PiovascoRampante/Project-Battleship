@@ -180,33 +180,42 @@ class Gameboard {
 
 	attackPlayer() {
 		let letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
-		let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 		//coordinate miss
 		let missCoords = game.player.gameboard.miss;
-		//coordinate sunked ship,da escludere
-		const sunkedCoords = [];
-		game.player.gameboard.ships.forEach((ship) => {
-			if (ship.sunk) {
-				ship.location.forEach((coord) => sunkedCoords.push(coord));
-			}
-		});
+		//coordinate sunked ship
+		const sunkedCoords = (() => {
+			let sunkedCoords = [];
+			game.player.gameboard.ships.forEach((ship) => {
+				if (ship.sunk) {
+					ship.location.forEach((coord) => sunkedCoords.push(coord));
+				}
+			});
+			return sunkedCoords;
+		})();
 		//contiene coordinate hit escludendo quelli di navi affondate
-		const hitsOnBrd = [];
-		game.player.gameboard.ships.forEach((ship) => {
-			if (!ship.sunk && ship.hitsTaken.length > 0) {
-				ship.hitsTaken.forEach((coord) => hitsOnBrd.push(coord));
-			}
-		});
+		const hitsOnBrd = (() => {
+			let hitsOnBrd = [];
+			game.player.gameboard.ships.forEach((ship) => {
+				if (!ship.sunk && ship.hitsTaken.length > 0) {
+					ship.hitsTaken.forEach((coord) => hitsOnBrd.push(coord));
+				}
+			});
+			return hitsOnBrd;
+		})();
 
-		//coordinate escluse
-		let excludedCoords = [];
-		missCoords.forEach((coord) => excludedCoords.push(coord));
-		sunkedCoords.forEach((coord) => excludedCoords.push(coord));
+		//coordinate escluse (miss sunk hit)
+		const excludedCoords = (() => {
+			let excludedCoords = [];
+			missCoords.forEach((coord) => excludedCoords.push(coord));
+			sunkedCoords.forEach((coord) => excludedCoords.push(coord));
+			hitsOnBrd.forEach((coord) => excludedCoords.push(coord));
+			return excludedCoords;
+		})();
 
-		//coordinate da attaccare valore assegnato da if else sotto
+		//coordinate da purificare
 		let possibleCs;
-		//se è presente un solo hit sul campo
+		// 1 hit sul campo
 		if (hitsOnBrd.length === 1) {
 			console.log("only1");
 			const hitPresent = hitsOnBrd[0]; //cordinata hit presente sul board
@@ -249,25 +258,12 @@ class Gameboard {
 			})();
 			//contiene tutte cordinate possibili
 			const aroundCoords = [lateralCoords, verticalCoords].flat();
-			//contiene cordinate finali controllate al netto dei miss o sunk noti (in pratica non rigioca coordinate gia usate)
-			let purifiedCoords = (() => {
-				//rimuove coordinate presenti in exluded coords
-
-				const filtered = aroundCoords.filter(
-					(coord) =>
-						!excludedCoords.some(
-							(excluded) => excluded[0] === coord[0] && excluded[1] === coord[1]
-						)
-				);
-
-				return filtered;
-			})();
-			//imposta possibleCs con cordinate finali
-			possibleCs = purifiedCoords;
-		} else if (hitsOnBrd.length > 1) {
-			// è presente piu di un hit
-			//hits in riga
-			// (tutte cord presenti hanno stesso number )
+			//imposta possibleCs
+			possibleCs = aroundCoords;
+		}
+		// + di 1 hit sul campo
+		else if (hitsOnBrd.length > 1) {
+			// 1 riga hit (tutti hit stesso numero)
 			if (hitsOnBrd.every((coord) => coord[1] === hitsOnBrd[0][1])) {
 				console.log("in riga");
 				//hit piu a sinistra
@@ -330,43 +326,24 @@ class Gameboard {
 				})();
 
 				//array con le coordinate da filtrare
-				let toPurify = [];
-				//inserisce solo se coordinate restituite sono definite
-				if (leftSxHit) {
-					toPurify.push(leftSxHit);
-				}
-				if (rightDxHit) {
-					toPurify.push(rightDxHit);
-				}
-				//rimuove le coordinate presenti in excluded coords
-				let purifiedCoords = (() => {
-					const filtered = toPurify.filter(
-						(coord) =>
-							!excludedCoords.some(
-								(excluded) =>
-									excluded[0] === coord[0] && excluded[1] === coord[1]
-							)
-					);
-					return filtered;
+				const toPurify = (() => {
+					let toPurify = [];
+					//inserisce solo se coordinate restituite sono definite
+					if (leftSxHit) {
+						toPurify.push(leftSxHit);
+					}
+					if (rightDxHit) {
+						toPurify.push(rightDxHit);
+					}
+					return toPurify;
 				})();
 
-				//quando purifiedCoords è vuoto la riga di hit ha colpito piu navi in colonna!!!
-				// (significa che leftSxHit & rightDxHit sono entrambe miss o sunked)
-				if (purifiedCoords.length === 0) {
-					console.log("bloccato")
-					//cerchiamo coordinate sopra il primo hit
-
-				} else if (purifiedCoords.length >= 1 ) {
-					//imposta possibleCs
-					possibleCs = purifiedCoords;
-					console.log("toPurify", toPurify);
-				}
+				//imposta possibleCs
+				possibleCs = toPurify;
 			}
-			//hits in colonna
-			// (tutte cord presenti hanno stessa lettera )
+			// 1 colonna hit (tutte cord presenti hanno stessa lettera )
 			else if (hitsOnBrd.every((coord) => coord[0] === hitsOnBrd[0][0])) {
 				console.log("in colonna");
-
 				//hit + in alto
 				const topHit = (() => {
 					let lowestY;
@@ -417,32 +394,156 @@ class Gameboard {
 				})();
 
 				//array con le coordinate da filtrare
-				let toPurify = [];
-				//inserisce la variabile solo se è vera (ha restituito una cordinata e non undefine)
-				if (underBottomHit) {
-					toPurify.push(underBottomHit);
-				}
-				if (aboveTopHit) {
-					toPurify.push(aboveTopHit);
-				}
-				//rimuove coordinate presenti in exluded coords
-				let purifiedCoords = (() => {
-					const filtered = toPurify.filter(
-						(coord) =>
-							!excludedCoords.some(
-								(excluded) =>
-									excluded[0] === coord[0] && excluded[1] === coord[1]
-							)
-					);
-					return filtered;
+				const toPurify = (() => {
+					let toPurify = [];
+					//inserisce la variabile solo se è vera (ha restituito una cordinata e non undefine)
+					if (underBottomHit) {
+						toPurify.push(underBottomHit);
+					}
+					if (aboveTopHit) {
+						toPurify.push(aboveTopHit);
+					}
+					return toPurify;
 				})();
+
 				//imposta possibleCs
-				possibleCs = purifiedCoords;
-				console.log("toPurify", toPurify);
+				possibleCs = toPurify;
 			}
-		} else if (hitsOnBrd.length === 0) {
+			// 1 riga e 1 colonna
+			else {
+				//contiene hit in riga
+				const rowHit = (() => {
+					//inizializza
+					let rowHit = [];
+					//ciclo deve pushare in rowhit cordinate con stesso number
+					for (let i = 0; i < hitsOnBrd.length; i++) {
+						//se ci sono altre coord con stesso number di coordinata i,crea array
+						if (
+							hitsOnBrd.some((coord) => {
+								//la seconda condizione evita che restituisca true confrontando la coordinata con se stessa
+								coord[1] === hitsOnBrd[i][1] && coord[0] !== hitsOnBrd[i][0];
+							})
+						) {
+							// pusha coordinate con stesso number di hitsOnBrd[i]
+							hitsOnBrd.forEach((coord) => {
+								if (coord[1] === hitsOnBrd[i][1]) {
+									rowHit.push(coord);
+								}
+							});
+							break;
+						}
+					}
+					return rowHit;
+				})();
+				//contiene hit in colonna
+				const columnHit = (() => {
+					//inizializza
+					let columnHit = [];
+					//loop deve pushare coordinate con stessa lettera
+					for (let i = 0; i < array.hitsOnBrd; i++) {
+						//se lettera della coordinata attuale è condivisa da almeno un altra cooridnata
+						if (
+							hitsOnBrd.some((coord) => {
+								//condizione evita che restituisca true confrontandosi con se stessa
+								coord[0] === hitsOnBrd[i][0] && coord[1] !== hitsOnBrd[i][1];
+							})
+						) {
+							//pusha elementi che hanno stessla lettera di hitsOnBrd[i]
+							hitsOnBrd.forEach((coord) => {
+								if (coord[0] === hitsOnBrd[i][0]) {
+									columnHit.push(coord);
+								}
+							});
+							break;
+						}
+					}
+					return columnHit;
+				})();
+				//restituisce coord su asse libero
+				const viableCoord = (() => {
+					//hit piu a sinistra
+					const sxHit = (() => {
+						//determino coordinata piu a sinistra prendendo coordinata con index lettera piu basso
+						let lowestI;
+						let lowInCoord;
+						//aggiorna lowestI e lowincoord
+						rowHit.forEach((coord) => {
+							//index della lettera dell'attuale coord
+							let cLetterIndex = letters.indexOf(coord[0]);
+							//la prima coordinata verrà usata come riferimento
+							if (lowestI === undefined && lowInCoord === undefined) {
+								lowestI = cLetterIndex;
+								lowInCoord = coord;
+							} else if (cLetterIndex < lowestI) {
+								lowestI = cLetterIndex;
+								lowInCoord = coord;
+							}
+						});
+						return lowInCoord;
+					})();
+					//hit piu a destra
+					const dxHit = (() => {
+						//determino coordinata piu a sinistra prendendo coordinata con index lettera piu basso
+						let highestIndex;
+						let highInCoord;
+						//aggiorna lowestindex e lowincoord
+						rowHit.forEach((coord) => {
+							//index della lettera dell'attuale coord
+							let letterIndex = letters.indexOf(coord[0]);
+							//la prima coordinata viene assegnata di default
+							if (highestIndex === undefined && highInCoord === undefined) {
+								highestIndex = letterIndex;
+								highInCoord = coord;
+							} else if (letterIndex > highestIndex) {
+								highestIndex = letterIndex;
+								highInCoord = coord;
+							}
+						});
+						return highInCoord;
+					})();
+					//coordinata a sinistra di hit + a sinistra o undefined (quando è già "a")
+					const leftSxHit = (() => {
+						if (sxHit[0] === "a") {
+							return;
+						} else {
+							return [letters[letters.indexOf(sxHit[0]) - 1], sxHit[1]];
+						}
+					})();
+					//coordinata a destra di hit + a destra o undefined (quando è già "j")
+					const rightDxHit = (() => {
+						if (dxHit[0] === "j") {
+							return;
+						} else {
+							return [letters[letters.indexOf(dxHit[0]) + 1], dxHit[1]];
+						}
+					})();
+					//restituisce coord/s valide o undefined
+					const purifLatCoords = (() => {
+						const nastyLateral = [leftSxHit, rightDxHit];
+						//rimuove coordinate presenti in exluded coords
+						const purifLat = nastyLateral.filter(
+							(coord) =>
+								!excludedCoords.some(
+									(excluded) =>
+										excluded[0] === coord[0] && excluded[1] === coord[1]
+								)
+						);
+						return purifLat;
+					})();
+					if (purifLatCoords){
+						//le gioca
+					}
+					//riga non giocabile gioca colonna
+					
+				})();
+				//se la riga è bloccata gioca in colonna
+
+				//se la colonna è bloccata gioca in riga
+			}
+		}
+		// 0 hit sul campo
+		else if (hitsOnBrd.length === 0) {
 			console.log("0hitsuboard");
-			//prende una coord a caso fra quelle non giocate
 			// crea un array con tutte le coordinate della tabella
 			let allCoord = (() => {
 				let array = [];
@@ -453,26 +554,28 @@ class Gameboard {
 				}
 				return array;
 			})();
-			//rimuove le coodinate già giocate (quindi navisunked e miss)
-			let purifiedCoords = (() => {
-				//rimuove coordinate presenti in exluded coords
-				const filtered = allCoord.filter(
-					(coord) =>
-						!excludedCoords.some(
-							(excluded) => excluded[0] === coord[0] && excluded[1] === coord[1]
-						)
-				);
-				return filtered;
-			})();
 			//imposta possibleCs
-			possibleCs = purifiedCoords;
+			possibleCs = allCoord;
 		}
+		//purifica coords (esclude coord)
+		const purifiedCoords = (() => {
+			//rimuove coordinate presenti in exluded coords
+			const filtered = possibleCs.filter(
+				(coord) =>
+					!excludedCoords.some(
+						(excluded) => excluded[0] === coord[0] && excluded[1] === coord[1]
+					)
+			);
+
+			return filtered;
+		})();
 		//estrae coordianta da attaccare
 		const drawnCoord =
-			possibleCs[Math.floor(Math.random() * possibleCs.length)];
+			purifiedCoords[Math.floor(Math.random() * purifiedCoords.length)];
 		//chiama received attack con coordinata estratta
-		console.log("coord da scegliere", possibleCs);
-		console.log("coord scelta", drawnCoord);
+		console.log("possibleCs", possibleCs);
+		console.log("purifiedCoords", purifiedCoords);
+		console.log("drawnCoord", drawnCoord);
 		game.player.gameboard.receiveAttack(drawnCoord);
 	}
 }

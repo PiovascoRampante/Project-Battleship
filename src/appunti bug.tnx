@@ -69,30 +69,32 @@ prende il primo hit aggiunge coordinate sopra e sotto ognuno
   purifica coordiante
 estra e attacca
 
+--------------------------------------------------------------------------
 
+hitsOnBrd
+missCoords
+sunkedCoords
 
+possibileCs
 
-1 hit 
-  pusha cordinate sopra sotto sinistra destra
-  -chiama una funzione e passa come argomento la coordinate hit
-    *funzione restituisce array con coordinate sopra sotto sinistra destra
-    array restituito assegnato a possibileCs
+-1 hit (hitsOnBrd lengt 1)
+  pusha cordinate sopra sotto sinistra destra a possibileCs
 
-1 riga hit e nessuna colonna di hit
+-tutti hit in riga
   coordsx è a sinistra di sxhit
   coorddx è a destra di dxhit
 
-  if riga hit è affiancata da entrambi i lati da sunked,miss,bordo
+  >>>>>>>>>>>>TODO if riga hit è affiancata da entrambi i lati da sunked,miss,bordo
     pusha cordinata sopra e sotto il primo hit della riga
   
   else (la riga di hit è affiancata da coordinate non giocate)
     pusha coordsx e coorddx
 
-1 colonna hit e nessuna riga di hit
+-tutti hit in colonna
   coordtop è sopra di tophit
   coordbottom è sotto bottomhit
 
-  if colonna hit è verticalmente circondata da sunked,miss,bordo
+  >>>>>>>>>>>>TODO if colonna hit è verticalmente circondata da sunked,miss,bordo
     pusha cordinata a sinistra e destra del primo hit della riga
   
   else (la riga di hit è affiancata da coordinate non giocate)
@@ -102,21 +104,19 @@ una colonna hit e una riga  hit-> se piu di un hit ha stesso numero e piu di un 
   columnHit array con hit in colonna
   rowhit array con hit in riga
 
-  se rowhit affiancato da sunked miss o bordi
-    -> gioca in colonna
-        coordtop è sopra di tophit
-        coordbottom è sotto bottomhit
- 
-  se columnHit verticalmente circondata da sunked miss o bordi
-    -> gioca in riga
-        coordsx è a sinistra di sxhit
-        coorddx è a destra di dxhit
+  se rowhit porta a coordinate undefined
+    si passa a primo hit di columnHit
 
-purifica da coordinate in sunked,miss,hit
+purifica possibileCs da coordinate in sunked,miss,hit
 
-estrae coordinata
-attacca coordinata
+estrae coordinata da purifiedCoords
+attacca coordinata drawnCoord
   
+
+
+************************************
+lateralCoord è undefined o giocabile
+
 
       
 
