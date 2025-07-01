@@ -10,12 +10,12 @@ import "./style.css";
 
 const game = new Game();
 
-game.player.gameboard.changeDirection()
+//game.player.gameboard.changeDirection()
 game.player.gameboard.placeShips(5, ["a", 1])
-game.player.gameboard.placeShips(5, ["a", 2])
+game.player.gameboard.placeShips(5, ["b", 1])
 
-game.player.gameboard.receiveAttack(["c", 2])
-game.player.gameboard.receiveAttack(["c", 1])
+game.player.gameboard.receiveAttack(["a", 3])
+game.player.gameboard.receiveAttack(["b", 3])
 
 
 //game.player.gameboard.randomandomShips();

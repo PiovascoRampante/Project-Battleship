@@ -507,131 +507,208 @@ class Gameboard {
 			else {
 				//contiene hit in riga
 				const rowHit = (() => {
-					//inizializza
+					// Inizializza l'array per le coordinate
 					let rowHit = [];
-					//ciclo deve pushare in rowhit cordinate con stesso number
+
+					// Cerca coordinate con lo stesso numero (colonna)
 					for (let i = 0; i < hitsOnBrd.length; i++) {
-						//se ci sono altre coord con stesso number di coordinata i,crea array
-						if (
-							hitsOnBrd.some((coord) => {
-								//la seconda condizione evita che restituisca true confrontando la coordinata con se stessa
-								coord[1] === hitsOnBrd[i][1] && coord[0] !== hitsOnBrd[i][0];
-							})
-						) {
-							// pusha coordinate con stesso number di hitsOnBrd[i]
-							hitsOnBrd.forEach((coord) => {
-								if (coord[1] === hitsOnBrd[i][1]) {
-									rowHit.push(coord);
-								}
-							});
+						// Filtra tutte le coordinate con lo stesso numero (hitsOnBrd[i][1])
+						const sameRow = hitsOnBrd.filter(
+							(coord) => coord[1] === hitsOnBrd[i][1]
+						);
+
+						// Se ci sono almeno 2 coordinate nella stessa riga, aggiungile a rowHit
+						if (sameRow.length > 1) {
+							rowHit = sameRow;
 							break;
 						}
 					}
+
 					return rowHit;
 				})();
 				//contiene hit in colonna
 				const columnHit = (() => {
-					//inizializza
+					// Inizializza l'array per le coordinate
 					let columnHit = [];
-					//loop deve pushare coordinate con stessa lettera
-					for (let i = 0; i < array.hitsOnBrd; i++) {
-						//se lettera della coordinata attuale è condivisa da almeno un altra cooridnata
-						if (
-							hitsOnBrd.some((coord) => {
-								//condizione evita che restituisca true confrontandosi con se stessa
-								coord[0] === hitsOnBrd[i][0] && coord[1] !== hitsOnBrd[i][1];
-							})
-						) {
-							//pusha elementi che hanno stessla lettera di hitsOnBrd[i]
-							hitsOnBrd.forEach((coord) => {
-								if (coord[0] === hitsOnBrd[i][0]) {
-									columnHit.push(coord);
-								}
-							});
+
+					// Cerca coordinate con la stessa lettera (colonna)
+					for (let i = 0; i < hitsOnBrd.length; i++) {
+						// Filtra tutte le coordinate con la stessa lettera (hitsOnBrd[i][0])
+						const sameColumn = hitsOnBrd.filter(
+							(coord) => coord[0] === hitsOnBrd[i][0]
+						);
+
+						// Se ci sono almeno 2 coordinate nella stessa colonna, aggiungile a columnHit
+						if (sameColumn.length > 1) {
+							columnHit = sameColumn;
 							break;
 						}
 					}
+
 					return columnHit;
 				})();
-				//restituisce coord su asse libero
-				const viableCoord = (() => {
-					//hit piu a sinistra
-					const sxHit = (() => {
-						//determino coordinata piu a sinistra prendendo coordinata con index lettera piu basso
-						let lowestI;
-						let lowInCoord;
-						//aggiorna lowestI e lowincoord
-						rowHit.forEach((coord) => {
-							//index della lettera dell'attuale coord
-							let cLetterIndex = letters.indexOf(coord[0]);
-							//la prima coordinata verrà usata come riferimento
-							if (lowestI === undefined && lowInCoord === undefined) {
-								lowestI = cLetterIndex;
-								lowInCoord = coord;
-							} else if (cLetterIndex < lowestI) {
-								lowestI = cLetterIndex;
-								lowInCoord = coord;
-							}
-						});
-						return lowInCoord;
-					})();
-					//hit piu a destra
-					const dxHit = (() => {
-						//determino coordinata piu a sinistra prendendo coordinata con index lettera piu basso
-						let highestIndex;
-						let highInCoord;
-						//aggiorna lowestindex e lowincoord
-						rowHit.forEach((coord) => {
-							//index della lettera dell'attuale coord
-							let letterIndex = letters.indexOf(coord[0]);
-							//la prima coordinata viene assegnata di default
-							if (highestIndex === undefined && highInCoord === undefined) {
-								highestIndex = letterIndex;
-								highInCoord = coord;
-							} else if (letterIndex > highestIndex) {
-								highestIndex = letterIndex;
-								highInCoord = coord;
-							}
-						});
-						return highInCoord;
-					})();
-					//coordinata a sinistra di hit + a sinistra o undefined (quando è già "a")
-					const leftSxHit = (() => {
-						if (sxHit[0] === "a") {
-							return;
-						} else {
-							return [letters[letters.indexOf(sxHit[0]) - 1], sxHit[1]];
+				console.log("ROWHIT", rowHit);
+				//hit + a sinistra
+				const sxHit = (() => {
+					//determino coordinata piu a sinistra prendendo coordinata con index lettera piu basso
+					let lowestI;
+					let lowInCoord;
+					//aggiorna lowestI e lowincoord
+					rowHit.forEach((coord) => {
+						//index della lettera dell'attuale coord
+						let cLetterIndex = letters.indexOf(coord[0]);
+						//la prima coordinata verrà usata come riferimento
+						if (lowestI === undefined && lowInCoord === undefined) {
+							lowestI = cLetterIndex;
+							lowInCoord = coord;
+						} else if (cLetterIndex < lowestI) {
+							lowestI = cLetterIndex;
+							lowInCoord = coord;
 						}
-					})();
-					//coordinata a destra di hit + a destra o undefined (quando è già "j")
-					const rightDxHit = (() => {
-						if (dxHit[0] === "j") {
-							return;
-						} else {
-							return [letters[letters.indexOf(dxHit[0]) + 1], dxHit[1]];
-						}
-					})();
-					//restituisce coord/s valide o undefined
-					const purifLatCoords = (() => {
-						const nastyLateral = [leftSxHit, rightDxHit];
-						//rimuove coordinate presenti in exluded coords
-						const purifLat = nastyLateral.filter(
-							(coord) =>
-								!excludedCoords.some(
-									(excluded) =>
-										excluded[0] === coord[0] && excluded[1] === coord[1]
-								)
-						);
-						return purifLat;
-					})();
-					if (purifLatCoords) {
-						//le gioca
-					}
-					//riga non giocabile gioca colonna
+					});
+					return lowInCoord;
 				})();
-				//se la riga è bloccata gioca in colonna
+				//hit + a destra
+				const dxHit = (() => {
+					//determino coordinata piu a sinistra prendendo coordinata con index lettera piu basso
+					let highestIndex;
+					let highInCoord;
+					//aggiorna lowestindex e lowincoord
+					rowHit.forEach((coord) => {
+						//index della lettera dell'attuale coord
+						let letterIndex = letters.indexOf(coord[0]);
+						//la prima coordinata viene assegnata di default
+						if (highestIndex === undefined && highInCoord === undefined) {
+							highestIndex = letterIndex;
+							highInCoord = coord;
+						} else if (letterIndex > highestIndex) {
+							highestIndex = letterIndex;
+							highInCoord = coord;
+						}
+					});
+					return highInCoord;
+				})();
+				//coordinata a sinistra di hit + a sinistra o undefined (quando è già "a")
+				const leftSxHit = (() => {
+					if (sxHit[0] === "a") {
+						return;
+					} else {
+						return [letters[letters.indexOf(sxHit[0]) - 1], sxHit[1]];
+					}
+				})();
+				//coordinata a destra di hit + a destra o undefined (quando è già "j")
+				const rightDxHit = (() => {
+					if (dxHit[0] === "j") {
+						return;
+					} else {
+						return [letters[letters.indexOf(dxHit[0]) + 1], dxHit[1]];
+					}
+				})();
+				//array con coordinate o vuoto se coord sono undefined (fuoribordo)
+				const avaibleHorizCoord = (() => {
+					let avaibleHorizCoord = [];
+					//inserisce la variabile solo se è vera (ha restituito una cordinata e non undefine)
+					if (leftSxHit) {
+						avaibleHorizCoord.push(leftSxHit);
+					}
+					if (rightDxHit) {
+						avaibleHorizCoord.push(rightDxHit);
+					}
+					return avaibleHorizCoord;
+				})();
+				//restituisce coord/s valide o undefined
+				const purifHorizCoords = (() => {
+					//rimuove coordinate presenti in exluded coords
+					const purifHorizCoords = avaibleHorizCoord.filter(
+						(coord) =>
+							!excludedCoords.some(
+								(excluded) =>
+									excluded[0] === coord[0] && excluded[1] === coord[1]
+							)
+					);
+					return purifHorizCoords;
+				})();
 
-				//se la colonna è bloccata gioca in riga
+				//hit + in alto
+				const topHit = (() => {
+					let lowestY;
+					let topCoord;
+					columnHit.forEach((coord) => {
+						if (lowestY === undefined && topCoord === undefined) {
+							lowestY = coord[1];
+							topCoord = coord;
+						} else if (coord[1] < lowestY) {
+							lowestY = coord[1];
+							topCoord = coord;
+						}
+					});
+					return topCoord;
+				})();
+				//hit + in basso
+				const bottomHit = (() => {
+					let highestY;
+					let bottomCoord;
+					columnHit.forEach((coord) => {
+						if (highestY === undefined && bottomCoord === undefined) {
+							highestY = coord[1];
+							bottomCoord = coord;
+						} else if (coord[1] > highestY) {
+							highestY = coord[1];
+							bottomCoord = coord;
+						}
+					});
+					return bottomCoord;
+				})();
+				//prendo coordinata piu sotto e ricavo cordinata sotto essa
+				//se la cordinata sotto è gia 10 no
+				const underBottomHit = (() => {
+					if (bottomHit[1] === 10) {
+						return;
+					} else {
+						return [bottomHit[0], bottomHit[1] + 1];
+					}
+				})();
+				//coordinata sopra l'hit +in alto
+				//se la cordinata sopra è gia 1 no
+				const aboveTopHit = (() => {
+					if (topHit[1] === 1) {
+						return;
+					} else {
+						return [topHit[0], topHit[1] - 1];
+					}
+				})();
+
+				//array con coordinate o vuoto se coord sono undefined (fuoribordo)
+				const avaibleVertCoord = (() => {
+					let avaibleVertCoord = [];
+					//inserisce la variabile solo se è vera (ha restituito una cordinata e non undefine)
+					if (underBottomHit) {
+						avaibleVertCoord.push(underBottomHit);
+					}
+					if (aboveTopHit) {
+						avaibleVertCoord.push(aboveTopHit);
+					}
+					return avaibleVertCoord;
+				})();
+
+				//rimuove coordinate presenti in exluded coords
+				const purifiedVertCoords = (() => {
+					const purifiedVertCoords = avaibleVertCoord.filter(
+						(coord) =>
+							!excludedCoords.some(
+								(excluded) =>
+									excluded[0] === coord[0] && excluded[1] === coord[1]
+							)
+					);
+					return purifiedVertCoords;
+				})();
+
+				//usa le coordinate nella direzione che lo consente
+				if (purifHorizCoords.length >= 1) {
+					possibleCs = purifHorizCoords;
+				} else if (purifiedVertCoords.length >= 1) {
+					possibleCs = purifiedVertCoords;
+				}
 			}
 		}
 		// 0 hit sul campo
