@@ -306,8 +306,7 @@ class Gameboard {
 					});
 					return highInCoord;
 				})();
-				//coordinata a sinistra di hit + a sinistra
-				//se cordinata piu a sinistra è già "a" no
+				//coordinata a sx di sxhit o undefined (se sxhit è già "a" )
 				const leftSxHit = (() => {
 					if (sxHit[0] === "a") {
 						return;
@@ -315,8 +314,7 @@ class Gameboard {
 						return [letters[letters.indexOf(sxHit[0]) - 1], sxHit[1]];
 					}
 				})();
-				//coordinata a destra di hit + a destra
-				//se cordinata piu a destra è già "j" no
+				//coordinata a dx di dxhit o undefined (se dxhit è già "j" )
 				const rightDxHit = (() => {
 					if (dxHit[0] === "j") {
 						return;
@@ -325,23 +323,72 @@ class Gameboard {
 					}
 				})();
 
-				//array con le coordinate da filtrare
-				const toPurify = (() => {
-					let toPurify = [];
+				//solo coordinate,undefined non inseriti (undefined sono fuoribordo)
+				const avaibleCoord = (() => {
+					let avaibleCoord = [];
 					//inserisce solo se coordinate restituite sono definite
 					if (leftSxHit) {
-						toPurify.push(leftSxHit);
+						avaibleCoord.push(leftSxHit);
 					}
 					if (rightDxHit) {
-						toPurify.push(rightDxHit);
+						avaibleCoord.push(rightDxHit);
 					}
-					return toPurify;
+					return avaibleCoord;
 				})();
 
-				//imposta possibleCs
-				possibleCs = toPurify;
+				//rimuove coordinate presenti in exluded coords
+				const purifiedCoords = (() => {
+					const filtered = avaibleCoord.filter(
+						(coord) =>
+							!excludedCoords.some(
+								(excluded) =>
+									excluded[0] === coord[0] && excluded[1] === coord[1]
+							)
+					);
+					return filtered;
+				})();
+
+				//imposta possibleCs con purifiedCoords o con coordinate sopra/sotto il primo hit
+				if (purifiedCoords.length >= 1) {
+					possibleCs = purifiedCoords;
+				} else if (purifiedCoords.length === 0) {
+					console.log("sopra sotto 1°hit in riga");
+					const FirstHit = hitsOnBrd[0];
+					//coord sotto FirstHit o undefined
+					const underFirstHit = (() => {
+						//fuori
+						if (FirstHit[1] === 10) {
+							return;
+						} else {
+							return [FirstHit[0], FirstHit[1] + 1];
+						}
+					})();
+					//coord sopra FirstHit o undefined
+					const aboveFirstHit = (() => {
+						//fuori
+						if (FirstHit[1] === 1) {
+							return;
+						} else {
+							return [FirstHit[0], FirstHit[1] - 1];
+						}
+					})();
+					//solo coordinate,undefined non inseriti (undefined sono fuoribordo)
+					const avaibleCoord = (() => {
+						let avaibleCoord = [];
+						//inserisce la variabile solo se è vera (ha restituito una cordinata e non undefine)
+						if (underFirstHit) {
+							avaibleCoord.push(underFirstHit);
+						}
+						if (aboveFirstHit) {
+							avaibleCoord.push(aboveFirstHit);
+						}
+						return avaibleCoord;
+					})();
+					//imposta possibleCs
+					possibleCs = avaibleCoord;
+				}
 			}
-			// 1 colonna hit (tutte cord presenti hanno stessa lettera )
+			// 1 colonna hit (tutti hit stessa lettera)
 			else if (hitsOnBrd.every((coord) => coord[0] === hitsOnBrd[0][0])) {
 				console.log("in colonna");
 				//hit + in alto
@@ -393,21 +440,68 @@ class Gameboard {
 					}
 				})();
 
-				//array con le coordinate da filtrare
-				const toPurify = (() => {
-					let toPurify = [];
+				//solo coordinate,undefined non inseriti (undefined sono fuoribordo)
+				const avaibleCoord = (() => {
+					let avaibleCoord = [];
 					//inserisce la variabile solo se è vera (ha restituito una cordinata e non undefine)
 					if (underBottomHit) {
-						toPurify.push(underBottomHit);
+						avaibleCoord.push(underBottomHit);
 					}
 					if (aboveTopHit) {
-						toPurify.push(aboveTopHit);
+						avaibleCoord.push(aboveTopHit);
 					}
-					return toPurify;
+					return avaibleCoord;
 				})();
 
-				//imposta possibleCs
-				possibleCs = toPurify;
+				//rimuove coordinate presenti in exluded coords
+				const purifiedCoords = (() => {
+					const filtered = avaibleCoord.filter(
+						(coord) =>
+							!excludedCoords.some(
+								(excluded) =>
+									excluded[0] === coord[0] && excluded[1] === coord[1]
+							)
+					);
+					return filtered;
+				})();
+
+				//imposta possibleCs con purifiedCoords o con coordinate sopra/sotto il primo hit
+				if (purifiedCoords.length >= 1) {
+					possibleCs = purifiedCoords;
+				} else if (purifiedCoords.length === 0) {
+					console.log("sx dx 1°hit in colonna");
+					const FirstHit = hitsOnBrd[0];
+					//coord sotto FirstHit o undefined
+					const sxFirstHit = (() => {
+						if (FirstHit[0] === "a") {
+							return;
+						} else {
+							return [letters[letters.indexOf(FirstHit[0]) - 1], FirstHit[1]];
+						}
+					})();
+					//coord sopra FirstHit o undefined
+					const dxFirstHit = (() => {
+						if (FirstHit[0] === "j") {
+							return;
+						} else {
+							return [letters[letters.indexOf(FirstHit[0]) + 1], FirstHit[1]];
+						}
+					})();
+					//solo coordinate,undefined non inseriti (undefined sono fuoribordo)
+					const avaibleCoord = (() => {
+						let avaibleCoord = [];
+						//inserisce la variabile solo se è vera (ha restituito una cordinata e non undefine)
+						if (sxFirstHit) {
+							avaibleCoord.push(sxFirstHit);
+						}
+						if (dxFirstHit) {
+							avaibleCoord.push(dxFirstHit);
+						}
+						return avaibleCoord;
+					})();
+					//imposta possibleCs
+					possibleCs = avaibleCoord;
+				}
 			}
 			// 1 riga e 1 colonna
 			else {
@@ -530,11 +624,10 @@ class Gameboard {
 						);
 						return purifLat;
 					})();
-					if (purifLatCoords){
+					if (purifLatCoords) {
 						//le gioca
 					}
 					//riga non giocabile gioca colonna
-					
 				})();
 				//se la riga è bloccata gioca in colonna
 
@@ -573,9 +666,10 @@ class Gameboard {
 		const drawnCoord =
 			purifiedCoords[Math.floor(Math.random() * purifiedCoords.length)];
 		//chiama received attack con coordinata estratta
+		game.player.gameboard.receiveAttack(drawnCoord);
+		//console log
 		console.log("possibleCs", possibleCs);
 		console.log("purifiedCoords", purifiedCoords);
 		console.log("drawnCoord", drawnCoord);
-		game.player.gameboard.receiveAttack(drawnCoord);
 	}
 }
