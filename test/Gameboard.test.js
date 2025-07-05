@@ -1,5 +1,5 @@
-import { Gameboard } from "../Gameboard";
-import { Ship } from "../Ship";
+import { Gameboard } from "../src/Gameboard";
+import { Ship } from "../src/Ship";
 
 let gameboard;
 
