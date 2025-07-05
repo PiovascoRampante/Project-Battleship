@@ -179,7 +179,7 @@ class Gameboard {
 	}
 
 	attackPlayer() {
-		let letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
+		const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
 
 		//coordinate miss
 		let missCoords = game.player.gameboard.miss;
