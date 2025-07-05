@@ -1,4 +1,4 @@
-export { cFormCheck };
+export { cFormCheck, nextLtNextRt };
 
 function cFormCheck(coord) {
     if (
@@ -16,5 +16,89 @@ function cFormCheck(coord) {
         typeof coord[0] === "string" ||
         typeof coord[1] === "number") {
         return true
+    }
+}
+
+function nextLtNextRt(array) {
+    if (array.length >= 2 &&
+        array.every(subArr => Array.isArray(subArr) && subArr.length >= 2) &&
+        array.every(subArr => subArr[1] === array[0][1])
+    ) {
+        const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
+
+        //hit piu a sinistra
+        const sxHit = (() => {
+            //determino coordinata piu a sinistra prendendo coordinata con index lettera piu basso
+            let lowestI;
+            let lowInCoord;
+            //aggiorna lowestI e lowincoord
+            array.forEach((coord) => {
+                //index della lettera dell'attuale coord
+                let cLetterIndex = letters.indexOf(coord[0]);
+                //la prima coordinata verrà usata come riferimento
+                if (lowestI === undefined && lowInCoord === undefined) {
+                    lowestI = cLetterIndex;
+                    lowInCoord = coord;
+                } else if (cLetterIndex < lowestI) {
+                    lowestI = cLetterIndex;
+                    lowInCoord = coord;
+                }
+            });
+            return lowInCoord;
+        })();
+        //hit piu a destra
+        const dxHit = (() => {
+            //determino coordinata piu a sinistra prendendo coordinata con index lettera piu basso
+            let highestIndex;
+            let highInCoord;
+            //aggiorna lowestindex e lowincoord
+            array.forEach((coord) => {
+                //index della lettera dell'attuale coord
+                let letterIndex = letters.indexOf(coord[0]);
+                //la prima coordinata viene assegnata di default
+                if (highestIndex === undefined && highInCoord === undefined) {
+                    highestIndex = letterIndex;
+                    highInCoord = coord;
+                } else if (letterIndex > highestIndex) {
+                    highestIndex = letterIndex;
+                    highInCoord = coord;
+                }
+            });
+            return highInCoord;
+        })();
+        //nuova coord + a sx
+        const nextSxHit = (() => {
+            if (sxHit[0] === "a") {
+                return;
+            } else {
+                return [letters[letters.indexOf(sxHit[0]) - 1], sxHit[1]];
+            }
+        })();
+        //nuova coord + a dx
+        const nextDxHit = (() => {
+            if (dxHit[0] === "j") {
+                return;
+            } else {
+                return [letters[letters.indexOf(dxHit[0]) + 1], dxHit[1]];
+            }
+        })();
+        //solo coordinate esistenti,undefined fuori a/j non inseriti
+        const avaibleCoord = (() => {
+            let avaibleCoord = [];
+            //inserisce solo se coordinate restituite sono definite
+            if (nextSxHit) {
+                avaibleCoord.push(nextSxHit);
+            }
+            if (nextDxHit) {
+                avaibleCoord.push(nextDxHit);
+            }
+            return avaibleCoord;
+        })();
+        return avaibleCoord
+    }
+    //array non conforme
+    else {
+        throw new Error("passed array isnt a row of hit");
+
     }
 }
