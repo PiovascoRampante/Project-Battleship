@@ -1,4 +1,4 @@
-export { cFormCheck, nextLtNextRt };
+export { cFormCheck, nextLtNextRt, nextTpNextBt };
 
 function cFormCheck(coord) {
     if (
@@ -99,6 +99,82 @@ function nextLtNextRt(array) {
     //array non conforme
     else {
         throw new Error("passed array isnt a row of hit");
+
+    }
+}
+
+function nextTpNextBt(array) {
+    if (array.length >= 2 &&
+        array.every(subArr => Array.isArray(subArr) && subArr.length >= 2) &&
+        array.every(subArr => subArr[0] === array[0][0])
+    ) {
+        //hit + in alto
+        const topHit = (() => {
+            let lowestY;
+            let topCoord;
+            array.forEach((coord) => {
+                if (lowestY === undefined && topCoord === undefined) {
+                    lowestY = coord[1];
+                    topCoord = coord;
+                } else if (coord[1] < lowestY) {
+                    lowestY = coord[1];
+                    topCoord = coord;
+                }
+            });
+            return topCoord;
+        })();
+        //hit + in basso
+        const bottomHit = (() => {
+            let highestY;
+            let bottomCoord;
+            array.forEach((coord) => {
+                if (highestY === undefined && bottomCoord === undefined) {
+                    highestY = coord[1];
+                    bottomCoord = coord;
+                } else if (coord[1] > highestY) {
+                    highestY = coord[1];
+                    bottomCoord = coord;
+                }
+            });
+            return bottomCoord;
+        })();
+        //prendo coordinata piu sotto e ricavo cordinata sotto essa
+        //se la cordinata sotto è gia 10 no
+        const underBottomHit = (() => {
+            if (bottomHit[1] === 10) {
+                return;
+            } else {
+                return [bottomHit[0], bottomHit[1] + 1];
+            }
+        })();
+        //coordinata sopra l'hit +in alto
+        //se la cordinata sopra è gia 1 no
+        const aboveTopHit = (() => {
+            if (topHit[1] === 1) {
+                return;
+            } else {
+                return [topHit[0], topHit[1] - 1];
+            }
+        })();
+
+        //solo coordinate,undefined non inseriti (undefined sono fuoribordo)
+        const avaibleCoord = (() => {
+            let avaibleCoord = [];
+            //inserisce la variabile solo se è vera (ha restituito una cordinata e non undefine)
+            if (aboveTopHit) {
+                avaibleCoord.push(aboveTopHit);
+            }
+            if (underBottomHit) {
+                avaibleCoord.push(underBottomHit);
+            }
+            return avaibleCoord;
+        })();
+
+        return avaibleCoord
+    }
+    //array non conforme
+    else {
+        throw new Error("passed array isnt a column of hit");
 
     }
 }
