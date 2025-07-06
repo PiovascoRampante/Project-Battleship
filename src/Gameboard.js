@@ -1,6 +1,6 @@
 import { game } from "./main.js";
 import { Ship } from "./Ship.js";
-import { allCoord, nextAround, nextLtNextRt, nextTpNextBt } from "./tools.js";
+import { allCoords, nextAround, nextLtNextRt, nextTpNextBt } from "./tools.js";
 export { Gameboard };
 
 class Gameboard {
@@ -423,9 +423,9 @@ class Gameboard {
 		else if (hitsOnBrd.length === 0) {
 			console.log("0hitsuboard");
 			// crea un array con tutte le coordinate della tabella
-			const allCoord = allCoord()
+			const allCs = allCoords()
 			//imposta possibleCs
-			possibleCs = allCoord;
+			possibleCs = allCs;
 		}
 		//purifica coords (esclude coord)
 		const purifiedCoords = (() => {

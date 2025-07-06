@@ -1,4 +1,4 @@
-export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoord, nextAround };
+export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround };
 //import { game } from "./main.js";
 
 function cFormCheck(coord) {
@@ -178,12 +178,12 @@ function nextTpNextBt(array) {
     }
 }
 
-function allCoord() {
+function allCoords() {
 
     const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
 
 
-    const allCoord = (() => {
+    const allCoords = (() => {
         let array = [];
         for (let i = 0; i < letters.length; i++) {
             for (let j = 1; j <= 10; j++) {
@@ -192,7 +192,7 @@ function allCoord() {
         }
         return array;
     })();
-    return allCoord
+    return allCoords
 }
 
 function nextAround(coord) {
