@@ -7,15 +7,15 @@ import { cFormCheck, nextLtNextRt, nextTpNextBt, allCoord, nextAround } from "..
 
 
 describe("cFormCheck", () => {
-    test("when argumen has correct format return true", () => {
+    test("cood has correct format return true", () => {
         expect(cFormCheck(["a", 1])).toBe(true);
     })
-    test("when argumen has incorrect format throw error", () => {
+    test("coord has incorrect format throw error", () => {
         expect(() => (cFormCheck(["a", "43"]))).toThrow("Invalid coord format");
     })
 })
 
-describe("nextRtNextLt", () => {
+describe("nextLtNextRt", () => {
 
     test("the passed array contain coords on different row", () => {
         expect(() => (nextLtNextRt([["b", 3], ["c", 4]]))).toThrow("passed array isnt a row of hit");
@@ -34,7 +34,7 @@ describe("nextRtNextLt", () => {
     })
 })
 
-describe("nextUpNextDown", () => {
+describe("nextTpNextBt", () => {
 
     test("the passed array contain coords on different columns", () => {
         expect(() => (nextTpNextBt([["b", 3], ["c", 4]]))).toThrow("passed array isnt a column of hit");

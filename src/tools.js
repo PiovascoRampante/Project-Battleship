@@ -21,8 +21,7 @@ function cFormCheck(coord) {
 }
 
 function nextLtNextRt(array) {
-    if (array.length >= 2 &&
-        array.every(subArr => Array.isArray(subArr) && subArr.length >= 2) &&
+    if (array.every(subArr => Array.isArray(subArr) && subArr.length >= 2) &&
         array.every(subArr => subArr[1] === array[0][1])
     ) {
         const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
@@ -83,7 +82,7 @@ function nextLtNextRt(array) {
                 return [letters[letters.indexOf(dxHit[0]) + 1], dxHit[1]];
             }
         })();
-        //solo coordinate esistenti,undefined fuori a/j non inseriti
+        //solo coordinate esistenti o vuoto,undefined fuori a/j non inseriti
         const avaibleCoord = (() => {
             let avaibleCoord = [];
             //inserisce solo se coordinate restituite sono definite
@@ -105,8 +104,7 @@ function nextLtNextRt(array) {
 }
 
 function nextTpNextBt(array) {
-    if (array.length >= 2 &&
-        array.every(subArr => Array.isArray(subArr) && subArr.length >= 2) &&
+    if (array.every(subArr => Array.isArray(subArr) && subArr.length >= 2) &&
         array.every(subArr => subArr[0] === array[0][0])
     ) {
         //hit + in alto
@@ -158,7 +156,7 @@ function nextTpNextBt(array) {
             }
         })();
 
-        //solo coordinate,undefined non inseriti (undefined sono fuoribordo)
+        //solo coordinate,o vuoto undefined non inseriti (undefined sono fuoribordo)
         const avaibleCoord = (() => {
             let avaibleCoord = [];
             //inserisce la variabile solo se è vera (ha restituito una cordinata e non undefine)
