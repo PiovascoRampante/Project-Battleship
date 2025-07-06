@@ -1,11 +1,17 @@
-import { cFormCheck, nextLtNextRt, nextTpNextBt } from "../src/tools.js"
+import { cFormCheck, nextLtNextRt, nextTpNextBt, allCoord, nextAround } from "../src/tools.js"
+
+// //mock game
+// jest.mock("../src/main.js")
+// import { game } from "../src/main.js";
+// game.player.miss = [["a", 1]]
+
 
 describe("cFormCheck", () => {
     test("when argumen has correct format return true", () => {
         expect(cFormCheck(["a", 1])).toBe(true);
     })
     test("when argumen has incorrect format throw error", () => {
-        expect(() => (cFormCheck(["a", "43"]))).toThrow("Invalid coors format");
+        expect(() => (cFormCheck(["a", "43"]))).toThrow("Invalid coord format");
     })
 })
 
@@ -23,7 +29,7 @@ describe("nextRtNextLt", () => {
         expect(nextLtNextRt([["a", 1], ["c", 1]])).toEqual([["d", 1]]);
     })
 
-        test("the passed array contain a coord on 'j' column ", () => {
+    test("the passed array contain a coord on 'j' column ", () => {
         expect(nextLtNextRt([["i", 1], ["j", 1]])).toEqual([["h", 1]]);
     })
 })
@@ -42,7 +48,55 @@ describe("nextUpNextDown", () => {
         expect(nextTpNextBt([["a", 1], ["a", 2]])).toEqual([["a", 3]]);
     })
 
-        test("the passed array contain a coord on row 10", () => {
+    test("the passed array contain a coord on row 10", () => {
         expect(nextTpNextBt([["e", 9], ["e", 10]])).toEqual([["e", 8]]);
     })
 })
+
+describe("allCoord", () => {
+
+    test("return an array of valid coord", () => {
+
+        const result = allCoord()
+
+        expect(result).toEqual(
+            expect.arrayContaining([
+                expect.arrayContaining([
+                    expect.stringMatching(/^[a-j]$/),
+                    expect.any(Number)
+                ])
+            ])
+        );
+
+        result.forEach(item => {
+            expect(item[1]).toBeGreaterThanOrEqual(1);
+            expect(item[1]).toBeLessThanOrEqual(10);
+        });
+    });
+})
+
+describe("nextAround", () => {
+
+    test("return coords on left,right,top,bottom", () => {
+        expect(nextAround(["e", 3])).toEqual([["d", 3], ["f", 3], ["e", 2], ["e", 4]])
+    })
+
+    test("return coords on right,bottom", () => {
+        expect(nextAround(["a", 1])).toEqual([["b", 1], ["a", 2]])
+    })
+
+    test("return coords on left,top", () => {
+        expect(nextAround(["j", 10])).toEqual([["i", 10], ["j", 9]])
+    })
+})
+
+
+
+
+
+
+
+
+
+
+

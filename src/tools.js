@@ -1,4 +1,5 @@
-export { cFormCheck, nextLtNextRt, nextTpNextBt };
+export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoord, nextAround };
+//import { game } from "./main.js";
 
 function cFormCheck(coord) {
     if (
@@ -8,7 +9,7 @@ function cFormCheck(coord) {
         typeof coord[1] !== "number"
     ) {
         throw new Error(
-            "Invalid coors format"
+            "Invalid coord format"
         );
     }
     else if (Array.isArray(coord) ||
@@ -178,3 +179,98 @@ function nextTpNextBt(array) {
 
     }
 }
+
+function allCoord() {
+
+    const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
+
+
+    const allCoord = (() => {
+        let array = [];
+        for (let i = 0; i < letters.length; i++) {
+            for (let j = 1; j <= 10; j++) {
+                array.push([letters[i], j]);
+            }
+        }
+        return array;
+    })();
+    return allCoord
+}
+
+function nextAround(coord) {
+
+    const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
+
+    if (cFormCheck(coord)) {
+        //nuova coord + a sx
+        const nextSxCoord = (() => {
+            if (coord[0] === "a") {
+                return;
+            } else {
+                return [letters[letters.indexOf(coord[0]) - 1], coord[1]];
+            }
+        })();
+        //nuova coord + a dx
+        const nextDxCoord = (() => {
+            if (coord[0] === "j") {
+                return;
+            } else {
+                return [letters[letters.indexOf(coord[0]) + 1], coord[1]];
+            }
+        })();
+        //nuova coord + in alto
+        const nextTpCoord = (() => {
+            if (coord[1] === 1) {
+                return;
+            } else {
+                return [coord[0], coord[1] - 1];
+            }
+        })();
+        //nuova coord + in basso
+        const nextBtCoord = (() => {
+            if (coord[1] === 10) {
+                return;
+            } else {
+                return [coord[0], coord[1] + 1];
+            }
+        })();
+
+        //solo coordinate esistenti,undefined fuori
+        const avaibleCoord = (() => {
+            let avaibleCoord = [];
+            //inserisce solo se coordinate restituite sono definite
+            if (nextSxCoord) {
+                avaibleCoord.push(nextSxCoord);
+            }
+            if (nextDxCoord) {
+                avaibleCoord.push(nextDxCoord);
+            }
+            if (nextTpCoord) {
+                avaibleCoord.push(nextTpCoord);
+            }
+            if (nextBtCoord) {
+                avaibleCoord.push(nextBtCoord);
+            }
+            return avaibleCoord;
+        })();
+
+        return avaibleCoord
+
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
