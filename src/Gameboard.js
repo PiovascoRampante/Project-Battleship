@@ -1,5 +1,6 @@
 import { game } from "./main.js";
 import { Ship } from "./Ship.js";
+import { allCoord, nextAround, nextLtNextRt, nextTpNextBt } from "./tools.js";
 export { Gameboard };
 
 class Gameboard {
@@ -179,7 +180,6 @@ class Gameboard {
 	}
 
 	attackPlayer() {
-		const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
 
 		//coordinate miss
 		let missCoords = game.player.gameboard.miss;
@@ -203,7 +203,6 @@ class Gameboard {
 			});
 			return hitsOnBrd;
 		})();
-
 		//coordinate escluse (miss sunk hit)
 		const excludedCoords = (() => {
 			let excludedCoords = [];
@@ -218,127 +217,17 @@ class Gameboard {
 		// 1 hit sul campo
 		if (hitsOnBrd.length === 1) {
 			console.log("only1");
-			const hitPresent = hitsOnBrd[0]; //cordinata hit presente sul board
-			const hitLetter = hitPresent[0]; //la lettera della coordinata hit
-			const hitNumber = hitPresent[1]; //il numero della coordinata hit
-			//lateralCoords è un array con le coordinate laterali esistenti (no-overflow)
-			const lateralCoords = (() => {
-				const letterIndex = letters.indexOf(hitLetter);
-				const nextLetter = letters[letterIndex + 1];
-				const previousLetter = letters[letterIndex - 1];
-				if (hitLetter === "a") {
-					//ritorna solo coordinata a destra
-					return [[nextLetter, hitNumber]];
-				} else if (hitLetter === "j") {
-					//restituisce solo coordinata a sinistra
-					return [[previousLetter, hitNumber]];
-				} else {
-					//restituisce cordinata destra e sinistra
-					return [
-						[previousLetter, hitNumber],
-						[nextLetter, hitNumber],
-					];
-				}
-			})();
-			//verticalCoords è un array con le coordinate verticali esistenti (no-overflow)
-			const verticalCoords = (() => {
-				if (hitNumber === 1) {
-					//ritorna solo coordinata sotto
-					return [[hitLetter, hitNumber + 1]];
-				} else if (hitNumber === 10) {
-					//ritorna solo coordinata sopra
-					return [[hitLetter, hitNumber - 1]];
-				} else {
-					//ritorna coordinata sopra e sotto
-					return [
-						[hitLetter, hitNumber - 1],
-						[hitLetter, hitNumber + 1],
-					];
-				}
-			})();
-			//contiene tutte cordinate possibili
-			const aroundCoords = [lateralCoords, verticalCoords].flat();
-			//imposta possibleCs
-			possibleCs = aroundCoords;
+			possibleCs = nextAround(hitsOnBrd[0]);
 		}
 		// + di 1 hit sul campo
 		else if (hitsOnBrd.length > 1) {
 			// 1 riga hit (tutti hit stesso numero)
 			if (hitsOnBrd.every((coord) => coord[1] === hitsOnBrd[0][1])) {
 				console.log("in riga");
-				//hit piu a sinistra
-				const sxHit = (() => {
-					//determino coordinata piu a sinistra prendendo coordinata con index lettera piu basso
-					let lowestI;
-					let lowInCoord;
-					//aggiorna lowestI e lowincoord
-					hitsOnBrd.forEach((coord) => {
-						//index della lettera dell'attuale coord
-						let cLetterIndex = letters.indexOf(coord[0]);
-						//la prima coordinata verrà usata come riferimento
-						if (lowestI === undefined && lowInCoord === undefined) {
-							lowestI = cLetterIndex;
-							lowInCoord = coord;
-						} else if (cLetterIndex < lowestI) {
-							lowestI = cLetterIndex;
-							lowInCoord = coord;
-						}
-					});
-					return lowInCoord;
-				})();
-				//hit piu a destra
-				const dxHit = (() => {
-					//determino coordinata piu a sinistra prendendo coordinata con index lettera piu basso
-					let highestIndex;
-					let highInCoord;
-					//aggiorna lowestindex e lowincoord
-					hitsOnBrd.forEach((coord) => {
-						//index della lettera dell'attuale coord
-						let letterIndex = letters.indexOf(coord[0]);
-						//la prima coordinata viene assegnata di default
-						if (highestIndex === undefined && highInCoord === undefined) {
-							highestIndex = letterIndex;
-							highInCoord = coord;
-						} else if (letterIndex > highestIndex) {
-							highestIndex = letterIndex;
-							highInCoord = coord;
-						}
-					});
-					return highInCoord;
-				})();
-				//coordinata a sx di sxhit o undefined (se sxhit è già "a" )
-				const leftSxHit = (() => {
-					if (sxHit[0] === "a") {
-						return;
-					} else {
-						return [letters[letters.indexOf(sxHit[0]) - 1], sxHit[1]];
-					}
-				})();
-				//coordinata a dx di dxhit o undefined (se dxhit è già "j" )
-				const rightDxHit = (() => {
-					if (dxHit[0] === "j") {
-						return;
-					} else {
-						return [letters[letters.indexOf(dxHit[0]) + 1], dxHit[1]];
-					}
-				})();
-
-				//solo coordinate,undefined non inseriti (undefined sono fuoribordo)
-				const avaibleCoord = (() => {
-					let avaibleCoord = [];
-					//inserisce solo se coordinate restituite sono definite
-					if (leftSxHit) {
-						avaibleCoord.push(leftSxHit);
-					}
-					if (rightDxHit) {
-						avaibleCoord.push(rightDxHit);
-					}
-					return avaibleCoord;
-				})();
-
+				const toPurify = nextLtNextRt(hitsOnBrd)
 				//rimuove coordinate presenti in exluded coords
 				const purifiedCoords = (() => {
-					const filtered = avaibleCoord.filter(
+					const filtered = toPurify.filter(
 						(coord) =>
 							!excludedCoords.some(
 								(excluded) =>
@@ -348,10 +237,12 @@ class Gameboard {
 					return filtered;
 				})();
 
-				//imposta possibleCs con purifiedCoords o con coordinate sopra/sotto il primo hit
+				//imposta possibleCs con purifiedCoords
 				if (purifiedCoords.length >= 1) {
 					possibleCs = purifiedCoords;
-				} else if (purifiedCoords.length === 0) {
+				}
+				//imposta possibleCs con coordinate sopra/sotto il primo hit
+				else if (purifiedCoords.length === 0) {
 					console.log("sopra sotto 1°hit in riga");
 					const FirstHit = hitsOnBrd[0];
 					//coord sotto FirstHit o undefined
@@ -391,71 +282,11 @@ class Gameboard {
 			// 1 colonna hit (tutti hit stessa lettera)
 			else if (hitsOnBrd.every((coord) => coord[0] === hitsOnBrd[0][0])) {
 				console.log("in colonna");
-				//hit + in alto
-				const topHit = (() => {
-					let lowestY;
-					let topCoord;
-					hitsOnBrd.forEach((coord) => {
-						if (lowestY === undefined && topCoord === undefined) {
-							lowestY = coord[1];
-							topCoord = coord;
-						} else if (coord[1] < lowestY) {
-							lowestY = coord[1];
-							topCoord = coord;
-						}
-					});
-					return topCoord;
-				})();
-				//hit + in basso
-				const bottomHit = (() => {
-					let highestY;
-					let bottomCoord;
-					hitsOnBrd.forEach((coord) => {
-						if (highestY === undefined && bottomCoord === undefined) {
-							highestY = coord[1];
-							bottomCoord = coord;
-						} else if (coord[1] > highestY) {
-							highestY = coord[1];
-							bottomCoord = coord;
-						}
-					});
-					return bottomCoord;
-				})();
-				//prendo coordinata piu sotto e ricavo cordinata sotto essa
-				//se la cordinata sotto è gia 10 no
-				const underBottomHit = (() => {
-					if (bottomHit[1] === 10) {
-						return;
-					} else {
-						return [bottomHit[0], bottomHit[1] + 1];
-					}
-				})();
-				//coordinata sopra l'hit +in alto
-				//se la cordinata sopra è gia 1 no
-				const aboveTopHit = (() => {
-					if (topHit[1] === 1) {
-						return;
-					} else {
-						return [topHit[0], topHit[1] - 1];
-					}
-				})();
-
-				//solo coordinate,undefined non inseriti (undefined sono fuoribordo)
-				const avaibleCoord = (() => {
-					let avaibleCoord = [];
-					//inserisce la variabile solo se è vera (ha restituito una cordinata e non undefine)
-					if (underBottomHit) {
-						avaibleCoord.push(underBottomHit);
-					}
-					if (aboveTopHit) {
-						avaibleCoord.push(aboveTopHit);
-					}
-					return avaibleCoord;
-				})();
+				const toPurify = nextTpNextBt(hitsOnBrd)
 
 				//rimuove coordinate presenti in exluded coords
 				const purifiedCoords = (() => {
-					const filtered = avaibleCoord.filter(
+					const filtered = toPurify.filter(
 						(coord) =>
 							!excludedCoords.some(
 								(excluded) =>
@@ -465,10 +296,12 @@ class Gameboard {
 					return filtered;
 				})();
 
-				//imposta possibleCs con purifiedCoords o con coordinate sopra/sotto il primo hit
+				//imposta possibleCs con purifiedCoords 
 				if (purifiedCoords.length >= 1) {
 					possibleCs = purifiedCoords;
-				} else if (purifiedCoords.length === 0) {
+				}
+				//imposta possibleCs con coordinate sopra/sotto il primo hit
+				else if (purifiedCoords.length === 0) {
 					console.log("sx dx 1°hit in colonna");
 					const FirstHit = hitsOnBrd[0];
 					//coord sotto FirstHit o undefined
@@ -547,75 +380,12 @@ class Gameboard {
 
 					return columnHit;
 				})();
-				console.log("ROWHIT", rowHit);
-				//hit + a sinistra
-				const sxHit = (() => {
-					//determino coordinata piu a sinistra prendendo coordinata con index lettera piu basso
-					let lowestI;
-					let lowInCoord;
-					//aggiorna lowestI e lowincoord
-					rowHit.forEach((coord) => {
-						//index della lettera dell'attuale coord
-						let cLetterIndex = letters.indexOf(coord[0]);
-						//la prima coordinata verrà usata come riferimento
-						if (lowestI === undefined && lowInCoord === undefined) {
-							lowestI = cLetterIndex;
-							lowInCoord = coord;
-						} else if (cLetterIndex < lowestI) {
-							lowestI = cLetterIndex;
-							lowInCoord = coord;
-						}
-					});
-					return lowInCoord;
-				})();
-				//hit + a destra
-				const dxHit = (() => {
-					//determino coordinata piu a sinistra prendendo coordinata con index lettera piu basso
-					let highestIndex;
-					let highInCoord;
-					//aggiorna lowestindex e lowincoord
-					rowHit.forEach((coord) => {
-						//index della lettera dell'attuale coord
-						let letterIndex = letters.indexOf(coord[0]);
-						//la prima coordinata viene assegnata di default
-						if (highestIndex === undefined && highInCoord === undefined) {
-							highestIndex = letterIndex;
-							highInCoord = coord;
-						} else if (letterIndex > highestIndex) {
-							highestIndex = letterIndex;
-							highInCoord = coord;
-						}
-					});
-					return highInCoord;
-				})();
-				//coordinata a sinistra di hit + a sinistra o undefined (quando è già "a")
-				const leftSxHit = (() => {
-					if (sxHit[0] === "a") {
-						return;
-					} else {
-						return [letters[letters.indexOf(sxHit[0]) - 1], sxHit[1]];
-					}
-				})();
-				//coordinata a destra di hit + a destra o undefined (quando è già "j")
-				const rightDxHit = (() => {
-					if (dxHit[0] === "j") {
-						return;
-					} else {
-						return [letters[letters.indexOf(dxHit[0]) + 1], dxHit[1]];
-					}
-				})();
-				//array con coordinate o vuoto se coord sono undefined (fuoribordo)
-				const avaibleHorizCoord = (() => {
-					let avaibleHorizCoord = [];
-					//inserisce la variabile solo se è vera (ha restituito una cordinata e non undefine)
-					if (leftSxHit) {
-						avaibleHorizCoord.push(leftSxHit);
-					}
-					if (rightDxHit) {
-						avaibleHorizCoord.push(rightDxHit);
-					}
-					return avaibleHorizCoord;
-				})();
+				//array con coordinate o vuoto
+				const avaibleHorizCoord = nextLtNextRt(rowHit)
+
+				//array con coordinate o vuoto 
+				const avaibleVertCoord = nextTpNextBt(columnHit)
+				
 				//restituisce coord/s valide o undefined
 				const purifHorizCoords = (() => {
 					//rimuove coordinate presenti in exluded coords
@@ -627,68 +397,6 @@ class Gameboard {
 							)
 					);
 					return purifHorizCoords;
-				})();
-
-				//hit + in alto
-				const topHit = (() => {
-					let lowestY;
-					let topCoord;
-					columnHit.forEach((coord) => {
-						if (lowestY === undefined && topCoord === undefined) {
-							lowestY = coord[1];
-							topCoord = coord;
-						} else if (coord[1] < lowestY) {
-							lowestY = coord[1];
-							topCoord = coord;
-						}
-					});
-					return topCoord;
-				})();
-				//hit + in basso
-				const bottomHit = (() => {
-					let highestY;
-					let bottomCoord;
-					columnHit.forEach((coord) => {
-						if (highestY === undefined && bottomCoord === undefined) {
-							highestY = coord[1];
-							bottomCoord = coord;
-						} else if (coord[1] > highestY) {
-							highestY = coord[1];
-							bottomCoord = coord;
-						}
-					});
-					return bottomCoord;
-				})();
-				//prendo coordinata piu sotto e ricavo cordinata sotto essa
-				//se la cordinata sotto è gia 10 no
-				const underBottomHit = (() => {
-					if (bottomHit[1] === 10) {
-						return;
-					} else {
-						return [bottomHit[0], bottomHit[1] + 1];
-					}
-				})();
-				//coordinata sopra l'hit +in alto
-				//se la cordinata sopra è gia 1 no
-				const aboveTopHit = (() => {
-					if (topHit[1] === 1) {
-						return;
-					} else {
-						return [topHit[0], topHit[1] - 1];
-					}
-				})();
-
-				//array con coordinate o vuoto se coord sono undefined (fuoribordo)
-				const avaibleVertCoord = (() => {
-					let avaibleVertCoord = [];
-					//inserisce la variabile solo se è vera (ha restituito una cordinata e non undefine)
-					if (underBottomHit) {
-						avaibleVertCoord.push(underBottomHit);
-					}
-					if (aboveTopHit) {
-						avaibleVertCoord.push(aboveTopHit);
-					}
-					return avaibleVertCoord;
 				})();
 
 				//rimuove coordinate presenti in exluded coords
@@ -715,15 +423,7 @@ class Gameboard {
 		else if (hitsOnBrd.length === 0) {
 			console.log("0hitsuboard");
 			// crea un array con tutte le coordinate della tabella
-			const allCoord = (() => {
-				let array = [];
-				for (let i = 0; i < letters.length; i++) {
-					for (let j = 1; j <= 10; j++) {
-						array.push([letters[i], j]);
-					}
-				}
-				return array;
-			})();
+			const allCoord = allCoord()
 			//imposta possibleCs
 			possibleCs = allCoord;
 		}
