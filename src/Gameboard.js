@@ -715,7 +715,7 @@ class Gameboard {
 		else if (hitsOnBrd.length === 0) {
 			console.log("0hitsuboard");
 			// crea un array con tutte le coordinate della tabella
-			let allCoord = (() => {
+			const allCoord = (() => {
 				let array = [];
 				for (let i = 0; i < letters.length; i++) {
 					for (let j = 1; j <= 10; j++) {
