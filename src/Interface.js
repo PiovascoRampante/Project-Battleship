@@ -456,8 +456,11 @@ function enemyBoardInteraction() {
 				let coordToAttack = [];
 				coordToAttack.push(coordAsString[0]);
 				coordToAttack.push(+coordAsString.substring(1));
-				//chiamata  aggiornamento display
+				//chiamata  receiveattack con coord 
 				game.enemy.gameboard.receiveAttack(coordToAttack);
+				//chiama attacco enemy
+				game.enemy.gameboard.attackPlayer()
+				//chiamata  aggiornamento display
 				displayTables(game.player, game.enemy);
 			});
 		}
