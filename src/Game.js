@@ -1,5 +1,6 @@
 import { Enemy, Player } from "./Player.js";
 import { game } from "./main.js";
+import { launchModal } from "./tools.js";
 export { Game };
 
 class Game {
@@ -13,10 +14,10 @@ class Game {
 	changeTurn() {
 		if (game.player.gameboard.fleetDestroyed()) {
 
-			alert("enemy win")
+			launchModal("Enemy")
 		}
 		else if (game.enemy.gameboard.fleetDestroyed()) {
-			alert("player win")
+			launchModal("Player")
 		}
 		else {
 			this.turn = this.turn === "player" ? "enemy" : "player"
