@@ -1,17 +1,17 @@
 export { appendTables, displayTables };
 
-import hit from "./hit.gif";
-import miss from "./miss.png";
-import sight from "./sight.png";
+import hit from "./icon/hit.gif";
+import miss from "./icon/miss.png";
+import sight from "./icon/sight.png";
 
-import ship2o from "./ship2o.png";
-import ship2v from "./ship2v.png";
-import ship3o from "./ship3o.png";
-import ship3v from "./ship3v.png";
-import ship4o from "./ship4o.png";
-import ship4v from "./ship4v.png";
-import ship5o from "./ship5o.png";
-import ship5v from "./ship5v.png";
+import ship2o from "./icon/ship2o.png";
+import ship2v from "./icon/ship2v.png";
+import ship3o from "./icon/ship3o.png";
+import ship3v from "./icon/ship3v.png";
+import ship4o from "./icon/ship4o.png";
+import ship4v from "./icon/ship4v.png";
+import ship5o from "./icon/ship5o.png";
+import ship5v from "./icon/ship5v.png";
 import { Enemy, Player } from "./Player.js";
 import { game } from "./main.js";
 
