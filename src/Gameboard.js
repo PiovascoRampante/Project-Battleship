@@ -181,6 +181,9 @@ class Gameboard {
 
 	attackPlayer() {
 
+		const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
+
+
 		//coordinate miss
 		let missCoords = game.player.gameboard.miss;
 		//coordinate sunked ship
@@ -385,7 +388,7 @@ class Gameboard {
 
 				//array con coordinate o vuoto 
 				const avaibleVertCoord = nextTpNextBt(columnHit)
-				
+
 				//restituisce coord/s valide o undefined
 				const purifHorizCoords = (() => {
 					//rimuove coordinate presenti in exluded coords
