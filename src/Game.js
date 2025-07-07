@@ -1,4 +1,5 @@
 import { Enemy, Player } from "./Player.js";
+import { game } from "./main.js";
 export { Game };
 
 class Game {
@@ -10,6 +11,15 @@ class Game {
 		})();
 	}
 	changeTurn() {
-		this.turn = this.turn === "player" ? "enemy" : "player"
+		if (game.player.gameboard.fleetDestroyed()) {
+
+			alert("enemy win")
+		}
+		else if (game.enemy.gameboard.fleetDestroyed()) {
+			alert("player win")
+		}
+		else {
+			this.turn = this.turn === "player" ? "enemy" : "player"
+		}
 	}
 }
