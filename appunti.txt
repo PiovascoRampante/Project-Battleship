@@ -1,49 +1,16 @@
+tasto start new game
 
-assegnare interazioni a board avversario
-  all'inizio tutti sq sono vuoti,cliccabili hanno evento click manda attacco
-    quando clickato in quel sq non deve essere piu clicabile
-    quel sq contiene un icona miss o un icona hit
-    se nave è affondata si vede icona nave affondata quindi prima toglie hit se ce ne sono
-
-la table è creata solo una volta e le interazioni la modificano
-
-la table è ricreata in toto ad ogni interazione,quindi interazioni salvano info con cui sarà ricreata
+  start new game
 
 
+tasto random completa posizione
+tasto cambia direzione navi da mettere
 
-game segna il turno
-turno cambia ad ogni receivedattack
-se turno è di enemy enemy board è 
-cambia turno chiama displayTables(  )
+quando posiziona nave a mano 
+  scompare enemy board
+  al posto di enemy board ci sono icone navi da posizionare quando posizionate scompaiono
+  navi cambiano di orientamento in base al tasto
+  appaiono in ordine decrescente
+  si trascinano
 
-quando è il turno di enemy,enemy attacca
-
-
-
-0hit g6
-1hit h6
-1hit f6
-2riga e6
-2riga ->ha come coord potenziali da filtrare e6,h6
-      ->le filtra e non rimane un cazzo
-
-
-ATTACK PLAYER
- -excludedCoords = miss+ location navi sunked
- -hitCoords = hitsTaken di navi non affondate
- -coordsToAttack = inizializzata
-
- -1 hit
-
- -+ di 1 hit
-
-
-
- -0 hit
-    array con tutte coordinate tabella
-    rimuove le excludedCoords
-    coordinate rimaste diventano coordsToAttack
-
- scelta una coordinata a caso da coordsToAttack
- viene chiamata receivedattack con coordinata   
-
+quando finite navi da posizonare si vede enemy table

@@ -1,7 +1,8 @@
 import { game } from "./main.js";
+import { Enemy, Player } from "./Player.js";
+import { displayTables } from "./Interface.js"
 
 export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchModal };
-//import { game } from "./main.js";
 
 function cFormCheck(coord) {
     if (
@@ -276,9 +277,20 @@ function launchModal(winner) {
     btContainer.appendChild(bNo)
     bYes.textContent = "yes"
     bNo.textContent = "no"
-    bNo.addEventListener("click",()=>{modal.close()})
-    bYes.addEventListener("click",()=>{
-        alert("new game")})
+    bNo.addEventListener("click", () => { modal.close() })
+    bYes.addEventListener("click", () => {
+        game.player = new Player()
+        game.enemy = new Enemy()
+        game.player.gameboard.randomandomShips();
+        game.enemy.gameboard.randomandomShips();
+        if (game.turn === "enemy") {
+            game.enemy.gameboard.attackPlayer()
+        }
+        displayTables(game.player, game.enemy);
+        modal.close()
+
+    })
+
     modal.showModal()
 }
 

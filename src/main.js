@@ -6,46 +6,60 @@ import { createTable, displayTables, appendTables } from "./Interface.js";
 
 export { game };
 
-import "./style.css";
+import "./css/modal.css"
+import "./css/style.css";
 
-const game = new Game();
+let game = new Game();
+game.player.gameboard.randomandomShips();
+game.enemy.gameboard.randomandomShips();
+if (game.turn === "enemy") {
+    game.enemy.gameboard.attackPlayer()
+}
 
-//game.player.gameboard.changeDirection()
-game.player.gameboard.placeShips(5, ["a", 1])
-game.player.gameboard.placeShips(5, ["b", 1])
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
+    game.enemy.gameboard.attackPlayer()
 
-game.player.gameboard.receiveAttack(["a", 3])
-game.player.gameboard.receiveAttack(["b", 3])
 
 
-//game.player.gameboard.randomandomShips();
-
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-// game.enemy.gameboard.attackPlayer();
-
-const ugo = document.createElement("button");
-document.querySelector("#playerBoard").appendChild(ugo);
-ugo.addEventListener("click", () => {
-	game.enemy.gameboard.attackPlayer();
-	displayTables(game.player, game.enemy);
-});
 
 displayTables(game.player, game.enemy);
