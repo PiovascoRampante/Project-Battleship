@@ -1,4 +1,4 @@
-export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround };
+export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchModal };
 //import { game } from "./main.js";
 
 function cFormCheck(coord) {
@@ -255,6 +255,26 @@ function nextAround(coord) {
         return avaibleCoord
 
     }
+}
+
+function launchModal(winner) {
+    const modal = document.createElement("dialog")
+    document.body.appendChild(modal)
+    const winMsg = document.createElement("p")
+    modal.appendChild(winMsg)
+    winMsg.textContent = `${winner} WIN!`
+    const question = document.createElement("p")
+    modal.appendChild(question)
+    question.textContent = "Do you want play again?"
+    const btContainer = document.createElement("div")
+    modal.appendChild(btContainer)
+    const bYes = document.createElement("button")
+    const bNo = document.createElement("button")
+    btContainer.appendChild(bYes)
+    btContainer.appendChild(bNo)
+    bYes.textContent = "yes"
+    bNo.textContent = "no"
+    modal.showModal()
 }
 
 
