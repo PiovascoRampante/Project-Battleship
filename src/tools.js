@@ -1,3 +1,5 @@
+import { game } from "./main.js";
+
 export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchModal };
 //import { game } from "./main.js";
 
@@ -274,6 +276,9 @@ function launchModal(winner) {
     btContainer.appendChild(bNo)
     bYes.textContent = "yes"
     bNo.textContent = "no"
+    bNo.addEventListener("click",()=>{modal.close()})
+    bYes.addEventListener("click",()=>{
+        alert("new game")})
     modal.showModal()
 }
 
