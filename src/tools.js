@@ -24,7 +24,8 @@ function cFormCheck(coord) {
 }
 
 function nextLtNextRt(array) {
-    if (array.every(subArr => Array.isArray(subArr) && subArr.length >= 2) &&
+    console.log("array ltrt", array)
+    if (array.every(subArr => Array.isArray(subArr) && subArr.length === 2) &&
         array.every(subArr => subArr[1] === array[0][1])
     ) {
         const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
@@ -107,7 +108,8 @@ function nextLtNextRt(array) {
 }
 
 function nextTpNextBt(array) {
-    if (array.every(subArr => Array.isArray(subArr) && subArr.length >= 2) &&
+    console.log("arraytpbt", array)
+    if (array.every(subArr => Array.isArray(subArr) && subArr.length === 2) &&
         array.every(subArr => subArr[0] === array[0][0])
     ) {
         //hit + in alto
