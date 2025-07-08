@@ -1,4 +1,86 @@
-tasto start new game
+tasto start al centro schermo avvia modale
+
+dialog modale
+  1 player
+  2 player
+  chiusa modale deve svuotare gamecontainer
+
+funzione clearContainer
+
+funzione crea container x assegnazione navi
+    left side table
+    right side tasto assegna random, assegna casualmente le restanti navi
+                tasto ruota, cambia direzione ship
+                icone navi ordine descrescente
+                icone trascinate dag and drop
+
+
+
+  -1player
+      a sinistra board player1,
+      a destra  tasto assegna random, assegna casualmente le restanti navi
+                tasto ruota, cambia direzione ship
+                icone navi ordine descrescente
+                icone trascinate dag and drop
+      navi enemy random          
+      quando navi player messe,mostra board enemy
+
+  -2player
+      sceglire pass p1 e pass p2 
+      chiede pass p1
+        corretta
+                a sinistra board player1,
+                a destra  tasto assegna random, assegna casualmente le restanti navi
+                tasto ruota, cambia direzione ship
+                icone navi ordine descrescente
+                icone trascinate dag and drop
+        quando navi player1 messe
+      chiede pass p2
+        corretta
+                a sinistra board player2
+                a destra  tasto assegna random, assegna casualmente le restanti navi
+                tasto ruota, cambia direzione ship
+                icone navi ordine descrescente
+                icone trascinate dag and drop
+        quando navi p2 messe
+      game ha un turno random
+      quando turno p1 chiede pass,mostra board p1,p1 attacca,timer 2 secondi poi cambia turno
+      quando turno p2 chiede pass,mostra board p2,p2 attacca,timer 2 secondi poi cambia turno
+     
+
+  voglio 3 tipi di gamecontainer
+    
+    gamecontainer contiene sempre ltSide rtSide  
+    
+    gamecontainer per disporre navi
+
+    gamecontainer table p1 a sinistra e hit miss sunk p2 a destra
+    gamecontainer table p2 a sinistra e hit miss sunk p1 a destra
+
+    gamecontainer table p1 a sinistra e hit miss sunk enemy a destra
+
+    container per disposizione navi utile per salvare coordiate occupate da nai stop
+
+    poi avute tutte le posizioni
+    se p1 p2
+      in base al turno cè visualizzazione
+      di left con navi possessore  turno
+      left con hit miss sunk fatti
+
+    se p1 enemy
+      sempre 
+      left con navi possessore  turno
+      left con hit miss sunk fatti
+
+
+
+
+
+
+
+
+
+
 
   start new game
 
