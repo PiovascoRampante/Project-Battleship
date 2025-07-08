@@ -313,18 +313,18 @@ function launchDialogPlayer() {
     bP1.addEventListener("click", () => {
         //COSE  
         modal.close()
-        cleanBody()
+        cleanGameContainer()
     })
     bP2.addEventListener("click", () => {
         //COSE
         modal.close()
-        cleanBody()
+        cleanGameContainer()
     })
 
     modal.showModal()
 }
 
-function cleanBody() {
+function cleanGameContainer() {
     const gameContainer = document.querySelector(".gameContainer")
     while (gameContainer.firstChild) {
         gameContainer.removeChild(gameContainer.firstChild);
