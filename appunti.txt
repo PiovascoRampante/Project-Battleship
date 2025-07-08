@@ -96,3 +96,15 @@ quando posiziona nave a mano
   si trascinano
 
 quando finite navi da posizonare si vede enemy table
+
+
+
+
+
+1 player crea game con 1 player e 1 enemy
+
+2 player crea game con 2 player
+
+
+quando crea gam si determina il turno 
+  in base al turno fara posizionare prima il p1 o il p2 

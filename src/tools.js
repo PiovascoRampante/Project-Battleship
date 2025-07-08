@@ -312,7 +312,7 @@ function launchDialogPlayer() {
     bP1.addEventListener("click", () => {
         //COSE  
         modal.close()
-        gConAssignment()
+        gameConPlacement()
     })
     bP2.addEventListener("click", () => {
         //COSE

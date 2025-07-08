@@ -507,6 +507,8 @@ function gameConPlacement() {
 	const gameContainer = document.querySelector(".gameContainer")
 	gameContainer.appendChild(ltSide)
 	gameContainer.appendChild(rtSide)
+	//do direction a gamecontainer
+	gameContainer.dataset.info = "horizontal"
 	//table
 	const table = createTable()
 	ltSide.appendChild(table)
@@ -521,10 +523,23 @@ function gameConPlacement() {
 	const btChgDir = document.createElement("button")
 	btChgDir.id = "btChgDir"
 	btChgDir.textContent = "Change Direction"
+	btChgDir.addEventListener("click", () => {
+		gameContainer.dataset.info = gameContainer.dataset.info === "horizontal" ? "vertical" : "horizontal";
+	})
+	btsContainer.appendChild(btChgDir)
+
 	const btAutoPlace = document.createElement("button")
 	btAutoPlace.id = "btAutoPlace"
 	btAutoPlace.textContent = "Automatic Placecement"
-	btsContainer.appendChild(btChgDir)
+	btAutoPlace.addEventListener("click", () => {
+		if (game.turn === "player1") {
+			game.player1.gameboard.placeRandom()
+		}
+		else if (game.turn === "player2") {
+			game.player2.gameboard.placeRandom()
+
+		}
+	})
 	btsContainer.appendChild(btAutoPlace)
 
 

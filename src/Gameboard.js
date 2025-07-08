@@ -7,8 +7,6 @@ class Gameboard {
 	constructor(parameters) {
 		this.ships = [];
 		this.miss = []; //contiene i miss dell'altro player
-		//orientamento con cui appaiono navi
-		this.direction = "vertical";
 	}
 
 	changeDirection() {
@@ -77,7 +75,7 @@ class Gameboard {
 		}
 	}
 
-	randomandomShips() {
+	placeRandom() {
 		//array con le lenght delle barche da piazzare
 		let lengthToUse = [2, 3, 3, 4, 5];
 
