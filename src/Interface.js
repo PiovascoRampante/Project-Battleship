@@ -1,5 +1,5 @@
-export { appendTables, displayTables };
-import {launchDialogPlayer} from "./tools.js"
+export { appendTables, displayTables, cleanGameContainer, gameConPlacement };
+import { launchDialogPlayer } from "./tools.js"
 
 import hit from "./icon/hit.gif";
 import miss from "./icon/miss.png";
@@ -487,4 +487,46 @@ function displayTables(player, enemy) {
 	showHit(enemy);
 
 	enemyBoardInteraction();
+}
+
+function cleanGameContainer() {
+	const gameContainer = document.querySelector(".gameContainer")
+	while (gameContainer.firstChild) {
+		gameContainer.removeChild(gameContainer.firstChild);
+	}
+}
+
+function gameConPlacement() {
+	//svuota gamecontainer
+	cleanGameContainer()
+	//ltside rtside
+	const ltSide = document.createElement("div")
+	ltSide.id = "ltSide"
+	const rtSide = document.createElement("div")
+	rtSide.id = "rtSide"
+	const gameContainer = document.querySelector(".gameContainer")
+	gameContainer.appendChild(ltSide)
+	gameContainer.appendChild(rtSide)
+	//table
+	const table = createTable()
+	ltSide.appendChild(table)
+	//btscontainer iconscontainer
+	const btsContainer = document.createElement("div")
+	btsContainer.id = "btsContainer"
+	const iconsContainer = document.createElement("div")
+	iconsContainer.id = "iconContainer"
+	rtSide.appendChild(btsContainer)
+	rtSide.appendChild(iconsContainer)
+	//2 buttons
+	const btChgDir = document.createElement("button")
+	btChgDir.id = "btChgDir"
+	btChgDir.textContent = "Change Direction"
+	const btAutoPlace = document.createElement("button")
+	btAutoPlace.id = "btAutoPlace"
+	btAutoPlace.textContent = "Automatic Placecement"
+	btsContainer.appendChild(btChgDir)
+	btsContainer.appendChild(btAutoPlace)
+
+
+
 }

@@ -1,7 +1,6 @@
 import { game } from "./main.js";
 import { Enemy, Player } from "./Player.js";
-import { displayTables } from "./Interface.js"
-
+import { displayTables, cleanGameContainer, gameConPlacement } from "./Interface.js"
 export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchModal, launchDialogPlayer };
 
 function cFormCheck(coord) {
@@ -313,7 +312,7 @@ function launchDialogPlayer() {
     bP1.addEventListener("click", () => {
         //COSE  
         modal.close()
-        cleanGameContainer()
+        gConAssignment()
     })
     bP2.addEventListener("click", () => {
         //COSE
@@ -323,14 +322,6 @@ function launchDialogPlayer() {
 
     modal.showModal()
 }
-
-function cleanGameContainer() {
-    const gameContainer = document.querySelector(".gameContainer")
-    while (gameContainer.firstChild) {
-        gameContainer.removeChild(gameContainer.firstChild);
-    }
-}
-
 
 
 

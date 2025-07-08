@@ -3,7 +3,7 @@ tasto start al centro schermo avvia modale
 dialog modale
   1 player
   2 player
-  chiusa modale deve svuotare gamecontainer
+  chiusa dialog modale deve svuotare gamecontainer
 
 funzione clearContainer
 
