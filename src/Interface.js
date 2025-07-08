@@ -1,4 +1,5 @@
 export { appendTables, displayTables };
+import {launchDialogPlayer} from "./tools.js"
 
 import hit from "./icon/hit.gif";
 import miss from "./icon/miss.png";
@@ -14,6 +15,14 @@ import ship5o from "./icon/ship5o.png";
 import ship5v from "./icon/ship5v.png";
 import { Enemy, Player } from "./Player.js";
 import { game } from "./main.js";
+
+//se c'è bt start da elistener
+(() => {
+	if (document.querySelector("#btStart")) {
+		const btStart = document.querySelector("#btStart");
+		btStart.addEventListener("click", () => { launchDialogPlayer() })
+	}
+})()
 
 function showShips(player) {
 	if (player instanceof Player) {
@@ -421,51 +430,51 @@ function showHit(player) {
 //fa chiamare receive attack cliccando
 //solo se turn è di player
 function enemyBoardInteraction() {
-	if(game.turn === "player"){
-	const squares = document.querySelectorAll("#enemyBoard .square");
-	squares.forEach((sq) => {
-		//imposta mirino solo se div non ha child (miss,hit,sunked ship)
-		if (!sq.hasChildNodes()) {
-			//toglie sempre il cursore
-			sq.style.cursor = "none";
-			//crea immagine
-			const image = document.createElement("img");
-			//rule div
-			sq.style.position = "relative";
-			//rule image
-			image.src = sight;
-			image.style.width = "140%";
-			image.style.height = "140%";
-			image.style.position = "absolute";
-			image.style.top = "50%";
-			image.style.left = "50%";
-			image.style.transform = "translate(-50%, -50%)";
-			//event mirino
-			sq.addEventListener("mouseover", () => {
-				sq.appendChild(image);
-			});
-			sq.addEventListener("mouseleave", () => {
-				sq.removeChild(image);
-			});
+	if (game.turn === "player") {
+		const squares = document.querySelectorAll("#enemyBoard .square");
+		squares.forEach((sq) => {
+			//imposta mirino solo se div non ha child (miss,hit,sunked ship)
+			if (!sq.hasChildNodes()) {
+				//toglie sempre il cursore
+				sq.style.cursor = "none";
+				//crea immagine
+				const image = document.createElement("img");
+				//rule div
+				sq.style.position = "relative";
+				//rule image
+				image.src = sight;
+				image.style.width = "140%";
+				image.style.height = "140%";
+				image.style.position = "absolute";
+				image.style.top = "50%";
+				image.style.left = "50%";
+				image.style.transform = "translate(-50%, -50%)";
+				//event mirino
+				sq.addEventListener("mouseover", () => {
+					sq.appendChild(image);
+				});
+				sq.addEventListener("mouseleave", () => {
+					sq.removeChild(image);
+				});
 
-			//event chiama hit
-			sq.addEventListener("click", () => {
-				//ricava dalla classe square le coordinate nel formato esatto
-				const SqClassName = sq.className;
-				const coordAsString = SqClassName.split(" ")[1];
-				let coordToAttack = [];
-				coordToAttack.push(coordAsString[0]);
-				coordToAttack.push(+coordAsString.substring(1));
-				//chiamata  receiveattack con coord 
-				game.enemy.gameboard.receiveAttack(coordToAttack);
-				//chiama attacco enemy
-				game.enemy.gameboard.attackPlayer()
-				//chiamata  aggiornamento display
-				displayTables(game.player, game.enemy);
-			});
-		}
-	});
-}
+				//event chiama hit
+				sq.addEventListener("click", () => {
+					//ricava dalla classe square le coordinate nel formato esatto
+					const SqClassName = sq.className;
+					const coordAsString = SqClassName.split(" ")[1];
+					let coordToAttack = [];
+					coordToAttack.push(coordAsString[0]);
+					coordToAttack.push(+coordAsString.substring(1));
+					//chiamata  receiveattack con coord 
+					game.enemy.gameboard.receiveAttack(coordToAttack);
+					//chiama attacco enemy
+					game.enemy.gameboard.attackPlayer()
+					//chiamata  aggiornamento display
+					displayTables(game.player, game.enemy);
+				});
+			}
+		});
+	}
 }
 
 function displayTables(player, enemy) {
