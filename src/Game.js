@@ -12,15 +12,15 @@ class Game {
 		})();
 	}
 	changeTurn() {
-		if (game.player.gameboard.fleetDestroyed()) {
+		// if (game.player.gameboard.fleetDestroyed()) {
 
-			launchModal("Enemy")
-		}
-		else if (game.enemy.gameboard.fleetDestroyed()) {
-			launchModal("Player")
-		}
-		else {
+		// 	launchModal("Enemy")
+		// }
+		// else if (game.enemy.gameboard.fleetDestroyed()) {
+		// 	launchModal("Player")
+		// }
+		// else {
 			this.turn = this.turn === "player" ? "enemy" : "player"
-		}
+		//}
 	}
 }
