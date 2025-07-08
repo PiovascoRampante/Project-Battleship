@@ -2,7 +2,7 @@ import { game } from "./main.js";
 import { Enemy, Player } from "./Player.js";
 import { displayTables } from "./Interface.js"
 
-export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchModal };
+export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchModal, launchDialogPlayer };
 
 function cFormCheck(coord) {
     if (
@@ -296,7 +296,40 @@ function launchModal(winner) {
     modal.showModal()
 }
 
+function launchDialogPlayer() {
+    const modal = document.createElement("dialog")
+    document.body.appendChild(modal)
+    const playerMsg = document.createElement("p")
+    modal.appendChild(playerMsg)
+    playerMsg.textContent = `how many player?`
+    const btContainer = document.createElement("div")
+    modal.appendChild(btContainer)
+    const bP1 = document.createElement("button")
+    const bP2 = document.createElement("button")
+    btContainer.appendChild(bP1)
+    btContainer.appendChild(bP2)
+    bP1.textContent = "1 P"
+    bP2.textContent = "2 P"
+    bP1.addEventListener("click", () => {
+        //COSE  
+        modal.close()
+        cleanBody()
+    })
+    bP2.addEventListener("click", () => {
+        //COSE
+        modal.close()
+        cleanBody()
+    })
 
+    modal.showModal()
+}
+
+function cleanBody() {
+    const gameContainer = document.querySelector(".gameContainer")
+    while (gameContainer.firstChild) {
+        gameContainer.removeChild(gameContainer.firstChild);
+    }
+}
 
 
 
