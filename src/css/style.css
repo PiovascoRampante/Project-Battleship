@@ -1,4 +1,3 @@
-
 .table {
 	display: grid;
 	grid-template-columns: repeat(11, 30px);
@@ -17,6 +16,7 @@
 		"9 a9 b9 c9 d9 e9 f9 g9 h9 i9 j9 "
 		"10 a10 b10 c10 d10 e10 f10 g10 h10 i10 j10 ";
 }
+
 /*intestazione irghe colonne*/
 div .number,
 div .letter {
@@ -28,15 +28,19 @@ div .letter {
 .square {
 	border: dashed black 0.5px;
 }
+
 .square[class$="1"] {
 	border-top: solid rgb(0, 0, 0) 2px;
 }
+
 .square[class$="10"] {
 	border-bottom: solid rgb(0, 0, 0) 2px;
 }
+
 .square[class*=" a"] {
 	border-left: solid rgb(0, 0, 0) 2px;
 }
+
 .square[class*=" j"] {
 	border-right: solid rgb(0, 0, 0) 2px;
 }
