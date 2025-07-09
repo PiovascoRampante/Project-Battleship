@@ -1,5 +1,7 @@
 export { appendTables, displayTables, cleanGameContainer, gameConPlacement };
 import { launchDialogPlayer } from "./tools.js"
+import { Enemy, Player } from "./Player.js";
+import { game } from "./main.js";
 
 import hit from "./icon/hit.gif";
 import miss from "./icon/miss.png";
@@ -13,8 +15,7 @@ import ship4o from "./icon/ship4o.png";
 import ship4v from "./icon/ship4v.png";
 import ship5o from "./icon/ship5o.png";
 import ship5v from "./icon/ship5v.png";
-import { Enemy, Player } from "./Player.js";
-import { game } from "./main.js";
+
 
 //se c'è bt start da elistener
 (() => {
@@ -497,6 +498,7 @@ function cleanGameContainer() {
 }
 
 function gameConPlacement() {
+	//CONTIENE TUTTE REGOLE CSS DEL COMPONENTE
 	//svuota gamecontainer
 	cleanGameContainer()
 	//ltside rtside
@@ -516,18 +518,26 @@ function gameConPlacement() {
 	const btsContainer = document.createElement("div")
 	btsContainer.id = "btsContainer"
 	const iconsContainer = document.createElement("div")
-	iconsContainer.id = "iconContainer"
+	iconsContainer.id = "iconsContainer"
+	iconsContainer.style.display = "flex"
+	iconsContainer.style.flexDirection = gameContainer.dataset.info === "horizontal" ? "column" : "row"
+	iconsContainer.style.justifyContent = "start"
+	iconsContainer.style.alignContent = "start"
+
 	rtSide.appendChild(btsContainer)
 	rtSide.appendChild(iconsContainer)
 	//2 buttons
+	//bt change direction
 	const btChgDir = document.createElement("button")
 	btChgDir.id = "btChgDir"
 	btChgDir.textContent = "Change Direction"
 	btChgDir.addEventListener("click", () => {
 		gameContainer.dataset.info = gameContainer.dataset.info === "horizontal" ? "vertical" : "horizontal";
+		iconsContainer.style.flexDirection = gameContainer.dataset.info === "horizontal" ? "column" : "row";
+		showPlacementShips()
 	})
 	btsContainer.appendChild(btChgDir)
-
+	//bt autoplace
 	const btAutoPlace = document.createElement("button")
 	btAutoPlace.id = "btAutoPlace"
 	btAutoPlace.textContent = "Automatic Placecement"
@@ -541,7 +551,80 @@ function gameConPlacement() {
 		}
 	})
 	btsContainer.appendChild(btAutoPlace)
+	//contenitori singoli
+	const iconCont5 = document.createElement("div")
+	const iconCont4 = document.createElement("div")
+	const iconCont3 = document.createElement("div")
+	const iconCont2 = document.createElement("div")
+	const iconCont1 = document.createElement("div")
+	iconsContainer.appendChild(iconCont5)
+	iconsContainer.appendChild(iconCont4)
+	iconsContainer.appendChild(iconCont3)
+	iconsContainer.appendChild(iconCont2)
+	iconsContainer.appendChild(iconCont1)
 
+	const ship5 = document.createElement("img")
+	const ship4 = document.createElement("img")
+	const ship3 = document.createElement("img")
+	const ship2 = document.createElement("img")
+	const ship1 = document.createElement("img")
 
+	ship5.id = "ship5"
+	ship4.id = "ship4"
+	ship3.id = "ship3"
+	ship2.id = "ship2"
+	ship1.id = "ship1"
 
+	iconCont5.appendChild(ship5)
+	iconCont4.appendChild(ship4)
+	iconCont3.appendChild(ship3)
+	iconCont2.appendChild(ship2)
+	iconCont1.appendChild(ship1)
+
+	showPlacementShips()
+}
+
+function showPlacementShips() {
+	const iconsContainer = document.querySelector("#iconsContainer")
+	const ship5 = document.querySelector("#ship5")
+	const ship4 = document.querySelector("#ship4")
+	const ship3 = document.querySelector("#ship3")
+	const ship2 = document.querySelector("#ship2")
+	const ship1 = document.querySelector("#ship1")
+	if (iconsContainer.style.flexDirection === "column") {
+		ship5.src = ship5o
+		ship4.src = ship4o
+		ship3.src = ship3o
+		ship2.src = ship3o
+		ship1.src = ship2o
+
+		ship5.style.width = "150px"
+		ship5.style.height = "30px"
+		ship4.style.width = "120px"
+		ship4.style.height = "30px"
+		ship3.style.width = "90px"
+		ship3.style.height = "30px"
+		ship2.style.width = "90px"
+		ship2.style.height = "30px"
+		ship1.style.width = "60px"
+		ship1.style.height = "30px"
+	}
+	else if (iconsContainer.style.flexDirection === "row") {
+		ship5.src = ship5v
+		ship4.src = ship4v
+		ship3.src = ship3v
+		ship2.src = ship3v
+		ship1.src = ship2v
+
+		ship5.style.width = "30px"
+		ship5.style.height = "150px"
+		ship4.style.width = "30px"
+		ship4.style.height = "120px"
+		ship3.style.width = "30px"
+		ship3.style.height = "90px"
+		ship2.style.width = "30px"
+		ship2.style.height = "90px"
+		ship1.style.width = "30px"
+		ship1.style.height = "60px"
+	}
 }

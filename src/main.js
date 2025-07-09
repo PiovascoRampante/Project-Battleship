@@ -9,56 +9,7 @@ export { game };
 import "./css/modal.css"
 import "./css/style.css";
 
-let game = new Game();
-game.player.gameboard.randomandomShips();
-game.enemy.gameboard.randomandomShips();
-if (game.turn === "enemy") {
-    game.enemy.gameboard.attackPlayer()
-}
-
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-    game.enemy.gameboard.attackPlayer()
-
+let game = new Game(1);
 
 
 
