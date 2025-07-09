@@ -108,3 +108,28 @@ quando finite navi da posizonare si vede enemy table
 
 quando crea gam si determina il turno 
   in base al turno fara posizionare prima il p1 o il p2 
+
+
+
+cambio direzione porta a cambio flex direction nel contenitore icone ed anche 
+pulsante direzione bambia sia direction container icone e lanzia"funzione rivisualizza conteiner"
+
+
+DRAG AND DROP
+obiettivo drag and drop termina con chiamata per posizionare ship
+
+tengo premuto nave 
+immagine nave rimossa
+nave diventa cursore
+nave smette di essere cursore quando entro in tabella
+in tabella....
+soluzione senza cursore....0 idee
+
+
+cliccando o finchè si tiene premuto l'immagine diventa il cursore 
+se il cursore diventato grande fa over su piu sq
+si considera le caselle estreme overate
+al click /relase cè chiamata a place ship con length nave e caselle
+
+
+ce evento drag 
