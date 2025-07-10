@@ -510,7 +510,7 @@ function gameConPlacement() {
 	gameContainer.appendChild(ltSide)
 	gameContainer.appendChild(rtSide)
 	//do direction a gamecontainer
-	gameContainer.dataset.info = "horizontal"
+	gameContainer.dataset.direction = "horizontal"
 	//table
 	const table = createTable()
 	ltSide.appendChild(table)
@@ -520,7 +520,7 @@ function gameConPlacement() {
 	const iconsContainer = document.createElement("div")
 	iconsContainer.id = "iconsContainer"
 	iconsContainer.style.display = "flex"
-	iconsContainer.style.flexDirection = gameContainer.dataset.info === "horizontal" ? "column" : "row"
+	iconsContainer.style.flexDirection = gameContainer.dataset.direction === "horizontal" ? "column" : "row"
 	iconsContainer.style.justifyContent = "start"
 	iconsContainer.style.alignContent = "start"
 
@@ -532,8 +532,8 @@ function gameConPlacement() {
 	btChgDir.id = "btChgDir"
 	btChgDir.textContent = "Change Direction"
 	btChgDir.addEventListener("click", () => {
-		gameContainer.dataset.info = gameContainer.dataset.info === "horizontal" ? "vertical" : "horizontal";
-		iconsContainer.style.flexDirection = gameContainer.dataset.info === "horizontal" ? "column" : "row";
+		gameContainer.dataset.direction = gameContainer.dataset.direction === "horizontal" ? "vertical" : "horizontal";
+		iconsContainer.style.flexDirection = gameContainer.dataset.direction === "horizontal" ? "column" : "row";
 		showPlacementShips()
 	})
 	btsContainer.appendChild(btChgDir)
