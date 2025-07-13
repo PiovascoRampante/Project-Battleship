@@ -119,13 +119,49 @@ DRAG AND DROP
 -immagine durante il drag è trasparente e non si riesce a risolvere-AMEN
 
 
--evento over lancia funzione 
+-evento over ,funzione 
     leggo nome ship draggata -> lunghezza ship
-    direzione iconcontainer -> direzione ship
-    calcola se nave dispari,
-      ricava cella cursore calcola se ci sono n-1 /2 celle a destra e a sinistra
+    direzione iconscontainer -> direzione ship
+
+    calcolo celle necessarie dipende da combinazione
+    length nave, direzione nave, e posizione cella
+
+    lenght : dispari,2,4
+    posizione cella: colonna a j, riga 1 10
+    direzione: orizzontale verticale
+
+    dispari && horizontal
+      n-1 /2 a sinistra e destra
+      calcola celle a destra e sinistra (strabordo undefined non inserito)
+      se array ha n elementi
+        se celle vuote
+          appende img verde trasparente du dimensioni corrette,a cella sinistra
+        se almeno 1 piena
+          casella rossa trasparente
+      se array ha < di n elementi
+          casella rossa trasparente
+
+    dispari && verticalal
+      n-1 /2 a sopra e sotto
+      calcola celle a sopra e sotto (strabordo undefined non inserito)
+      se array ha n elementi
+        se celle vuote
+          appende img verde trasparente du dimensioni corrette,a cella sinistra
+        se almeno 1 piena
+          casella rossa trasparente
+      se array ha < di n elementi
+          casella rossa trasparente     
+
+    pari && horizontal
+      n/2 a sinisra e n-1 /2 (parte intera) [se n2 a sinistra è 0 va gestito]
+
+
+
+    se nave dispari
+      ricava cella cursore,posizione cella determina quante celle avere lt rt tp bt
+      calcola se ci sono n-1 /2 celle a destra e a sinistra
         se si mette in array
-    calcola se nave pari,
+    se nave pari
       se 2 1 cursore 1 destra,
       se 4 1 sinistra 1 cursore 2 destra
         se si le mette in array
