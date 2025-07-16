@@ -1,5 +1,5 @@
 export { appendTables, displayTables, cleanGameContainer, gameConPlacement };
-import { launchDialogPlayer } from "./tools.js"
+import { launchDialogPlayer } from "./tools.js";
 import { Enemy, Player } from "./Player.js";
 import { game } from "./main.js";
 
@@ -16,14 +16,15 @@ import ship4v from "./icon/ship4v.png";
 import ship5o from "./icon/ship5o.png";
 import ship5v from "./icon/ship5v.png";
 
-
 //se c'è bt start da elistener
 (() => {
 	if (document.querySelector("#btStart")) {
 		const btStart = document.querySelector("#btStart");
-		btStart.addEventListener("click", () => { launchDialogPlayer() })
+		btStart.addEventListener("click", () => {
+			launchDialogPlayer();
+		});
 	}
-})()
+})();
 
 function showShips(player) {
 	if (player instanceof Player) {
@@ -298,7 +299,8 @@ function createTable() {
 			// Calcola l'indice del div nella griglia (escludendo la prima riga e colonna)
 			const index = (row + 1) * 11 + (col + 2);
 			const div = table.querySelector(`:nth-child(${index})`);
-			div.className = `square ${alphabet[col]}${row + 1}`;
+			div.className = "square";
+			div.dataset.coord = `${alphabet[col]}${row + 1}`;
 			div.style.gridArea = ` ${alphabet[col]}${row + 1}`;
 		}
 	}
@@ -331,9 +333,10 @@ function showMiss(player) {
 	if (player instanceof Player) {
 		player.gameboard.miss.forEach((coord) => {
 			//select square
-			const sqClass = coord.toString().replace(",", "");
-			console.log(coord)
-			const sq = document.querySelector(`#playerBoard .${sqClass}`);
+			const sqDataCoord = coord.toString().replace(",", "");
+			const sq = document.querySelector(
+				`#playerBoard [data-coord="${sqDataCoord}"]`
+			);
 			//crea image
 			const image = document.createElement("img");
 			//append image
@@ -352,8 +355,8 @@ function showMiss(player) {
 	} else if (player instanceof Enemy) {
 		player.gameboard.miss.forEach((coord) => {
 			//select square
-			const sqClass = coord.toString().replace(",", "");
-			const sq = document.querySelector(`#enemyBoard .${sqClass}`);
+			const sqDataCoord = coord.toString().replace(",", "");
+			const sq = document.querySelector(`#enemyBoard [data-coord="${sqDataCoord}"]`);
 			//crea image
 			const image = document.createElement("img");
 			//append image
@@ -378,8 +381,8 @@ function showHit(player) {
 			if (ship.hitsTaken.length > 0 && !ship.sunk) {
 				ship.hitsTaken.forEach((coord) => {
 					//select square
-					const sqClass = coord.toString().replace(",", "");
-					const sq = document.querySelector(`#playerBoard .${sqClass}`);
+					const sqDataCoord = coord.toString().replace(",", "");
+					const sq = document.querySelector(`#playerBoard [data-coord="${sqDataCoord}"]`);
 					//crea image
 					const image = document.createElement("img");
 					//append image
@@ -405,8 +408,8 @@ function showHit(player) {
 				//itera su ogni coordinata di colpo preso
 				ship.hitsTaken.forEach((coord) => {
 					//select square
-					const sqClass = coord.toString().replace(",", "");
-					const sq = document.querySelector(`#enemyBoard .${sqClass}`);
+					const sqDataCoord = coord.toString().replace(",", "");
+					const sq = document.querySelector(`#enemyBoard [data-coord="${sqDataCoord}"]`);
 					//crea image
 					const image = document.createElement("img");
 					//append image
@@ -460,16 +463,12 @@ function enemyBoardInteraction() {
 
 				//event chiama hit
 				sq.addEventListener("click", () => {
-					//ricava dalla classe square le coordinate nel formato esatto
-					const SqClassName = sq.className;
-					const coordAsString = SqClassName.split(" ")[1];
-					let coordToAttack = [];
-					coordToAttack.push(coordAsString[0]);
-					coordToAttack.push(+coordAsString.substring(1));
-					//chiamata  receiveattack con coord 
+					//ricava da square data le coordinate nel formato esatto
+					let coordToAttack = fromStringToCoord(sq.dataset.coord)
+					//chiamata  receiveattack con coord
 					game.enemy.gameboard.receiveAttack(coordToAttack);
 					//chiama attacco enemy
-					game.enemy.gameboard.attackPlayer()
+					game.enemy.gameboard.attackPlayer();
 					//chiamata  aggiornamento display
 					displayTables(game.player, game.enemy);
 				});
@@ -491,7 +490,7 @@ function displayTables(player, enemy) {
 }
 
 function cleanGameContainer() {
-	const gameContainer = document.querySelector(".gameContainer")
+	const gameContainer = document.querySelector(".gameContainer");
 	while (gameContainer.firstChild) {
 		gameContainer.removeChild(gameContainer.firstChild);
 	}
@@ -500,138 +499,140 @@ function cleanGameContainer() {
 function gameConPlacement() {
 	//CONTIENE TUTTE REGOLE CSS DEL COMPONENTE
 	//svuota gamecontainer
-	cleanGameContainer()
+	cleanGameContainer();
 	//ltside rtside
-	const ltSide = document.createElement("div")
-	ltSide.id = "ltSide"
-	const rtSide = document.createElement("div")
-	rtSide.id = "rtSide"
-	const gameContainer = document.querySelector(".gameContainer")
-	gameContainer.appendChild(ltSide)
-	gameContainer.appendChild(rtSide)
+	const ltSide = document.createElement("div");
+	ltSide.id = "ltSide";
+	const rtSide = document.createElement("div");
+	rtSide.id = "rtSide";
+	const gameContainer = document.querySelector(".gameContainer");
+	gameContainer.appendChild(ltSide);
+	gameContainer.appendChild(rtSide);
 	//do direction a gamecontainer
-	gameContainer.dataset.direction = "horizontal"
+	gameContainer.dataset.direction = "horizontal";
 	//table
-	const table = createTable()
-	ltSide.appendChild(table)
+	const table = createTable();
+	ltSide.appendChild(table);
 	//btscontainer iconscontainer
-	const btsContainer = document.createElement("div")
-	btsContainer.id = "btsContainer"
-	const iconsContainer = document.createElement("div")
-	iconsContainer.id = "iconsContainer"
-	iconsContainer.style.display = "flex"
-	iconsContainer.style.flexDirection = gameContainer.dataset.direction === "horizontal" ? "column" : "row"
-	iconsContainer.style.justifyContent = "start"
-	iconsContainer.style.alignContent = "start"
+	const btsContainer = document.createElement("div");
+	btsContainer.id = "btsContainer";
+	const iconsContainer = document.createElement("div");
+	iconsContainer.id = "iconsContainer";
+	iconsContainer.style.display = "flex";
+	iconsContainer.style.flexDirection =
+		gameContainer.dataset.direction === "horizontal" ? "column" : "row";
+	iconsContainer.style.justifyContent = "start";
+	iconsContainer.style.alignContent = "start";
 
-	rtSide.appendChild(btsContainer)
-	rtSide.appendChild(iconsContainer)
+	rtSide.appendChild(btsContainer);
+	rtSide.appendChild(iconsContainer);
 	//2 buttons
 	//bt change direction
-	const btChgDir = document.createElement("button")
-	btChgDir.id = "btChgDir"
-	btChgDir.textContent = "Change Direction"
+	const btChgDir = document.createElement("button");
+	btChgDir.id = "btChgDir";
+	btChgDir.textContent = "Change Direction";
 	btChgDir.addEventListener("click", () => {
-		gameContainer.dataset.direction = gameContainer.dataset.direction === "horizontal" ? "vertical" : "horizontal";
-		iconsContainer.style.flexDirection = gameContainer.dataset.direction === "horizontal" ? "column" : "row";
-		showPlacementShips()
-	})
-	btsContainer.appendChild(btChgDir)
+		gameContainer.dataset.direction =
+			gameContainer.dataset.direction === "horizontal"
+				? "vertical"
+				: "horizontal";
+		iconsContainer.style.flexDirection =
+			gameContainer.dataset.direction === "horizontal" ? "column" : "row";
+		showPlacementShips();
+	});
+	btsContainer.appendChild(btChgDir);
 	//bt autoplace
-	const btAutoPlace = document.createElement("button")
-	btAutoPlace.id = "btAutoPlace"
-	btAutoPlace.textContent = "Automatic Placecement"
+	const btAutoPlace = document.createElement("button");
+	btAutoPlace.id = "btAutoPlace";
+	btAutoPlace.textContent = "Automatic Placecement";
 	btAutoPlace.addEventListener("click", () => {
 		if (game.turn === "player1") {
-			game.player1.gameboard.placeRandom()
+			game.player1.gameboard.placeRandom();
+		} else if (game.turn === "player2") {
+			game.player2.gameboard.placeRandom();
 		}
-		else if (game.turn === "player2") {
-			game.player2.gameboard.placeRandom()
-
-		}
-	})
-	btsContainer.appendChild(btAutoPlace)
+	});
+	btsContainer.appendChild(btAutoPlace);
 	//contenitori singoli
-	const iconCont5 = document.createElement("div")
-	const iconCont4 = document.createElement("div")
-	const iconCont3 = document.createElement("div")
-	const iconCont2 = document.createElement("div")
-	const iconCont1 = document.createElement("div")
-	iconsContainer.appendChild(iconCont5)
-	iconsContainer.appendChild(iconCont4)
-	iconsContainer.appendChild(iconCont3)
-	iconsContainer.appendChild(iconCont2)
-	iconsContainer.appendChild(iconCont1)
+	const iconCont5 = document.createElement("div");
+	const iconCont4 = document.createElement("div");
+	const iconCont3 = document.createElement("div");
+	const iconCont2 = document.createElement("div");
+	const iconCont1 = document.createElement("div");
+	iconsContainer.appendChild(iconCont5);
+	iconsContainer.appendChild(iconCont4);
+	iconsContainer.appendChild(iconCont3);
+	iconsContainer.appendChild(iconCont2);
+	iconsContainer.appendChild(iconCont1);
 
-	const ship5 = document.createElement("img")
-	const ship4 = document.createElement("img")
-	const ship3 = document.createElement("img")
-	const ship2 = document.createElement("img")
-	const ship1 = document.createElement("img")
+	const ship5 = document.createElement("img");
+	const ship4 = document.createElement("img");
+	const ship3 = document.createElement("img");
+	const ship2 = document.createElement("img");
+	const ship1 = document.createElement("img");
 
-	ship5.id = "ship5"
-	ship4.id = "ship4"
-	ship3.id = "ship3"
-	ship2.id = "ship2"
-	ship1.id = "ship1"
+	ship5.id = "ship5";
+	ship4.id = "ship4";
+	ship3.id = "ship3";
+	ship2.id = "ship2";
+	ship1.id = "ship1";
 
-	iconCont5.appendChild(ship5)
-	iconCont4.appendChild(ship4)
-	iconCont3.appendChild(ship3)
-	iconCont2.appendChild(ship2)
-	iconCont1.appendChild(ship1)
+	iconCont5.appendChild(ship5);
+	iconCont4.appendChild(ship4);
+	iconCont3.appendChild(ship3);
+	iconCont2.appendChild(ship2);
+	iconCont1.appendChild(ship1);
 
-	showPlacementShips()
+	showPlacementShips();
 }
 
 function showPlacementShips() {
-	const iconsContainer = document.querySelector("#iconsContainer")
-	const ship5 = document.querySelector("#ship5")
-	const ship4 = document.querySelector("#ship4")
-	const ship3 = document.querySelector("#ship3")
-	const ship2 = document.querySelector("#ship2")
-	const ship1 = document.querySelector("#ship1")
+	const iconsContainer = document.querySelector("#iconsContainer");
+	const ship5 = document.querySelector("#ship5");
+	const ship4 = document.querySelector("#ship4");
+	const ship3 = document.querySelector("#ship3");
+	const ship2 = document.querySelector("#ship2");
+	const ship1 = document.querySelector("#ship1");
 	if (iconsContainer.style.flexDirection === "column") {
-		ship5.src = ship5o
-		ship4.src = ship4o
-		ship3.src = ship3o
-		ship2.src = ship3o
-		ship1.src = ship2o
+		ship5.src = ship5o;
+		ship4.src = ship4o;
+		ship3.src = ship3o;
+		ship2.src = ship3o;
+		ship1.src = ship2o;
 
-		ship5.style.width = "150px"
-		ship5.style.height = "30px"
-		ship4.style.width = "120px"
-		ship4.style.height = "30px"
-		ship3.style.width = "90px"
-		ship3.style.height = "30px"
-		ship2.style.width = "90px"
-		ship2.style.height = "30px"
-		ship1.style.width = "60px"
-		ship1.style.height = "30px"
-	}
-	else if (iconsContainer.style.flexDirection === "row") {
-		ship5.src = ship5v
-		ship4.src = ship4v
-		ship3.src = ship3v
-		ship2.src = ship3v
-		ship1.src = ship2v
+		ship5.style.width = "150px";
+		ship5.style.height = "30px";
+		ship4.style.width = "120px";
+		ship4.style.height = "30px";
+		ship3.style.width = "90px";
+		ship3.style.height = "30px";
+		ship2.style.width = "90px";
+		ship2.style.height = "30px";
+		ship1.style.width = "60px";
+		ship1.style.height = "30px";
+	} else if (iconsContainer.style.flexDirection === "row") {
+		ship5.src = ship5v;
+		ship4.src = ship4v;
+		ship3.src = ship3v;
+		ship2.src = ship3v;
+		ship1.src = ship2v;
 
-		ship5.style.width = "30px"
-		ship5.style.height = "150px"
-		ship4.style.width = "30px"
-		ship4.style.height = "120px"
-		ship3.style.width = "30px"
-		ship3.style.height = "90px"
-		ship2.style.width = "30px"
-		ship2.style.height = "90px"
-		ship1.style.width = "30px"
-		ship1.style.height = "60px"
+		ship5.style.width = "30px";
+		ship5.style.height = "150px";
+		ship4.style.width = "30px";
+		ship4.style.height = "120px";
+		ship3.style.width = "30px";
+		ship3.style.height = "90px";
+		ship2.style.width = "30px";
+		ship2.style.height = "90px";
+		ship1.style.width = "30px";
+		ship1.style.height = "60px";
 	}
 }
 
 function dragDrop() {
 	const allShip = document.querySelectorAll('[id^="ship"]');
-	const allSquares = document.getElementsByClassName('[class^="square"]')
+	const allSquares = document.getElementsByClassName("square");
 
 	//ship draggata
 	let draggedShip;
@@ -639,59 +640,61 @@ function dragDrop() {
 	//evento drag
 	allShip.forEach((ship) => {
 		ship.addEventListener("drag", (e) => {
-			draggedShip = e.target
-		})
-	})
+			draggedShip = e.target;
+		});
+	});
 
 	//evento over
 	allSquares.forEach((sq) => {
 		sq.addEventListener("dragover", (e) => {
-			//
-			const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"]
+			//lettere
+			const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
 
 			function sqOnLeft(nlef) {
-				//argomento è il numero di celle da calcolare 
+				//argomento è il numero di celle da calcolare
 				// segno index lettera dell'sq event
 				//calcolo 1 sq a sinistra prendendo index lettera sq event -1;il number inariato
-				//pusho in array				
+				//pusho in array
 
+				const letterOfSqOvered = (() => {})();
+				for (let index = 0; index < array.length; index++) {
+					const element = array[index];
+				}
 			}
 			const n = (() => {
 				switch (draggedShip.id) {
 					case "ship5":
-						return 5
+						return 5;
 						break;
 					case "ship4":
-						return 4
+						return 4;
 						break;
 					case "ship3" || "ship2":
-						return 3
+						return 3;
 						break;
 					case "ship2":
-						return 2
+						return 2;
 						break;
-
 				}
 			})();
 			const shipDirection = (() => {
 				const gameContainer = document.getElementById("gameContainer");
-				return gameContainer.dataset.direction
-			})()
+				return gameContainer.dataset.direction;
+			})();
 
 			const evenOdd = (() => {
-				return n % 2 === 0 ? "even" : "odd"
-			})()
-			if (evenOdd === "odd" && shipDirection === "horizontal") { }
+				return n % 2 === 0 ? "even" : "odd";
+			})();
+			if (evenOdd === "odd" && shipDirection === "horizontal") {
+			}
 			const nOnLeft = (() => {
-				return (n - 1) / 2
-			})()
+				return (n - 1) / 2;
+			})();
 			const nOnRight = (() => {
-				return (n - 1) / 2
-			})()
-
-		})
-	})
-
+				return (n - 1) / 2;
+			})();
+		});
+	});
 }
 
 //restituisce numeri gridline dell'area da assegnare alla nave
@@ -750,15 +753,14 @@ function calculateArea(ship) {
 
 	return fromLinesToMacroL();
 }
-
+//prende una string restituisce la coord
 function fromStringToCoord(string) {
-	
 	let letter = str[0];
 	let number = str.slice(1);
 
-	return [letter, Number(number)]
+	return [letter, Number(number)];
 }
-
-function fromCoordToString(coord){
-	return coord[0]+coord[1]
+//prende una coord e restituisce la strina
+function fromCoordToString(coord) {
+	return coord[0] + coord[1];
 }
