@@ -695,8 +695,20 @@ function dragDrop() {
 				return sqsOnRight;
 			}
 			//controlla se tutte coord sono vuote
-			function freeCoords(array){
-				
+			function freeCoords(array) {
+				if (game.turn === "player1") {
+					//per ogni ship
+					game.player1.gameboard.ships.forEach((ship) => {
+						//per ogni element in ship location
+						ship.location.forEach((element) => {
+							//se un elemento di array
+							array.some((coord) => {
+								coord[0] === element[0] && coord[1] === element[1];
+							});
+						});
+					});
+				} else if (game.turn === "player2") {
+				}
 			}
 
 			//lenght ship draggata
@@ -733,14 +745,19 @@ function dragDrop() {
 					return Math.trunc((n - 1) / 2);
 				})();
 				//almeno 1 lato non ha lunghezza atesa
-				if(sqsOnLeft(nOnLeft).length !== nOnLeft || sqsOnRight(nOnRight) !== nOnRight){
+				if (
+					sqsOnLeft(nOnLeft).length !== nOnLeft ||
+					sqsOnRight(nOnRight) !== nOnRight
+				) {
 					//a celle lati e cella overata da colore rosso
 				}
 				//entrambi lengt attesa
-				else if(sqsOnLeft(nOnLeft).length === nOnLeft || sqsOnRight(nOnRight) === nOnRight){
+				else if (
+					sqsOnLeft(nOnLeft).length === nOnLeft ||
+					sqsOnRight(nOnRight) === nOnRight
+				) {
 					//controlla celle piene o no
 				}
-				
 			}
 		});
 	});

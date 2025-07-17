@@ -7,9 +7,15 @@ dialog modale
 
 funzione clearContainer
 
+
+
+
+
+
+
 funzione crea container x assegnazione navi
-    left side table
-    right side tasto assegna random, assegna casualmente le restanti navi
+    left side-> table
+    right side-> tasto assegna random, assegna casualmente le restanti navi
                 tasto ruota, cambia direzione ship
                 icone navi ordine descrescente
                 icone trascinate dag and drop
@@ -24,6 +30,23 @@ funzione crea container x assegnazione navi
                 icone trascinate dag and drop
       navi enemy random          
       quando navi player messe,mostra board enemy
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   -2player
       sceglire pass p1 e pass p2 
@@ -132,14 +155,15 @@ DRAG AND DROP
 
     dispari && horizontal
       n-1 /2 a sinistra e destra
-      calcola celle a destra e sinistra (strabordo undefined non inserito)
-      se array ha n elementi
+      calcola celle a destra e sinistra
+      se entrambi i lati hanno length attesa
         se celle vuote
           appende img verde trasparente du dimensioni corrette,a cella sinistra
         se almeno 1 piena
           casella rossa trasparente
-      se array ha < di n elementi
+      se almeno 1 parte non ha lenght attesa       
           casella rossa trasparente
+
 
     dispari && verticalal
       n-1 /2 a sopra e sotto
