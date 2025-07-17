@@ -356,7 +356,9 @@ function showMiss(player) {
 		player.gameboard.miss.forEach((coord) => {
 			//select square
 			const sqDataCoord = coord.toString().replace(",", "");
-			const sq = document.querySelector(`#enemyBoard [data-coord="${sqDataCoord}"]`);
+			const sq = document.querySelector(
+				`#enemyBoard [data-coord="${sqDataCoord}"]`
+			);
 			//crea image
 			const image = document.createElement("img");
 			//append image
@@ -382,7 +384,9 @@ function showHit(player) {
 				ship.hitsTaken.forEach((coord) => {
 					//select square
 					const sqDataCoord = coord.toString().replace(",", "");
-					const sq = document.querySelector(`#playerBoard [data-coord="${sqDataCoord}"]`);
+					const sq = document.querySelector(
+						`#playerBoard [data-coord="${sqDataCoord}"]`
+					);
 					//crea image
 					const image = document.createElement("img");
 					//append image
@@ -409,7 +413,9 @@ function showHit(player) {
 				ship.hitsTaken.forEach((coord) => {
 					//select square
 					const sqDataCoord = coord.toString().replace(",", "");
-					const sq = document.querySelector(`#enemyBoard [data-coord="${sqDataCoord}"]`);
+					const sq = document.querySelector(
+						`#enemyBoard [data-coord="${sqDataCoord}"]`
+					);
 					//crea image
 					const image = document.createElement("img");
 					//append image
@@ -464,7 +470,7 @@ function enemyBoardInteraction() {
 				//event chiama hit
 				sq.addEventListener("click", () => {
 					//ricava da square data le coordinate nel formato esatto
-					let coordToAttack = fromStringToCoord(sq.dataset.coord)
+					let coordToAttack = fromStringToCoord(sq.dataset.coord);
 					//chiamata  receiveattack con coord
 					game.enemy.gameboard.receiveAttack(coordToAttack);
 					//chiama attacco enemy
@@ -649,18 +655,51 @@ function dragDrop() {
 		sq.addEventListener("dragover", (e) => {
 			//lettere
 			const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
-
-			function sqOnLeft(nlef) {
-				//argomento è il numero di celle da calcolare
-				// segno index lettera dell'sq event
-				//calcolo 1 sq a sinistra prendendo index lettera sq event -1;il number inariato
-				//pusho in array
-
-				const letterOfSqOvered = (() => {})();
-				for (let index = 0; index < array.length; index++) {
-					const element = array[index];
+			//restiyuisce array con n coordinate a sinistra
+			//lettera sq overato
+			const overedLetter = (() => {
+				const datac = e.dataset.coord;
+				return datac[0];
+			})();
+			//index lettera overed
+			const indexOveredL = letters.indexOf(overedLetter);
+			//number sq overato
+			const overedNumber = (() => {
+				const datac = e.dataset.coord;
+				return toNumber(datac.slice(1));
+			})();
+			//restituisce un array con nleft coordinate a sinistra o undefined
+			function sqsOnLeft(nLeft) {
+				//array coord a sinistra
+				let sqsOnLeft = [];
+				//pusha coord a sinistra
+				for (let i = nLeft; i > 0; i--) {
+					if (indexOveredL - i >= 0) {
+						const newSqL = letters[indexOveredL - i];
+						sqsOnLeft.push([newSqL, overedNumber]);
+					}
 				}
+				return sqsOnLeft;
 			}
+			//restituisce un array con nleft coordinate a destra o undefined
+			function sqsOnRight(nRight) {
+				//array coord a destra
+				let sqsOnRight = [];
+				//pusha coord a destra
+				for (let i = nRight; i > 0; i--) {
+					if (indexOveredL + i <= letters.length - 1) {
+						const newSqR = letters[indexOveredL + i];
+						sqsOnRight.push([newSqR, overedNumber]);
+					}
+				}
+				return sqsOnRight;
+			}
+			//controlla se tutte coord sono vuote
+			function freeCoords(array){
+				
+			}
+
+			//lenght ship draggata
 			const n = (() => {
 				switch (draggedShip.id) {
 					case "ship5":
@@ -677,22 +716,32 @@ function dragDrop() {
 						break;
 				}
 			})();
+			//direzione ship
 			const shipDirection = (() => {
 				const gameContainer = document.getElementById("gameContainer");
 				return gameContainer.dataset.direction;
 			})();
-
+			//restituisce even odd in base a n
 			const evenOdd = (() => {
 				return n % 2 === 0 ? "even" : "odd";
 			})();
 			if (evenOdd === "odd" && shipDirection === "horizontal") {
+				const nOnLeft = (() => {
+					return Math.trunc((n - 1) / 2);
+				})();
+				const nOnRight = (() => {
+					return Math.trunc((n - 1) / 2);
+				})();
+				//almeno 1 lato non ha lunghezza atesa
+				if(sqsOnLeft(nOnLeft).length !== nOnLeft || sqsOnRight(nOnRight) !== nOnRight){
+					//a celle lati e cella overata da colore rosso
+				}
+				//entrambi lengt attesa
+				else if(sqsOnLeft(nOnLeft).length === nOnLeft || sqsOnRight(nOnRight) === nOnRight){
+					//controlla celle piene o no
+				}
+				
 			}
-			const nOnLeft = (() => {
-				return (n - 1) / 2;
-			})();
-			const nOnRight = (() => {
-				return (n - 1) / 2;
-			})();
 		});
 	});
 }
