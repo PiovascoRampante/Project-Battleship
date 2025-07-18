@@ -1092,6 +1092,223 @@ function dragDrop() {
 			}
 		});
 	});
+
+	//evento leave
+	allSquares.forEach((sq) => {
+		sq.addEventListener("dragleave", (e) => {
+			//lettere
+			const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
+			//lettera sq overato
+			const overedLetter = (() => {
+				const datac = e.target.dataset.coord;
+				return datac[0];
+			})();
+			//index lettera overed
+			const indexOveredL = letters.indexOf(overedLetter);
+			//number sq overato
+			const overedNumber = (() => {
+				const datac = e.target.dataset.coord;
+				return Number(datac.slice(1));
+			})();
+			//restituisce un array con nleft coordinate esistenti
+			function coordsOnLeft(nLeft) {
+				//array coord a sinistra
+				let sqsOnLeft = [];
+				//pusha coord a sinistra
+				for (let i = nLeft; i > 0; i--) {
+					if (indexOveredL - i >= 0) {
+						const newSqL = letters[indexOveredL - i];
+						sqsOnLeft.push([newSqL, overedNumber]);
+					}
+				}
+				return sqsOnLeft;
+			}
+			//restituisce un array con nleft coordinate esistenti
+			function coordsOnRight(nRight) {
+				//array coord a destra
+				let sqsOnRight = [];
+				//pusha coord a destra
+				for (let i = nRight; i > 0; i--) {
+					if (indexOveredL + i <= letters.length - 1) {
+						const newSqR = letters[indexOveredL + i];
+						sqsOnRight.push([newSqR, overedNumber]);
+					}
+				}
+				return sqsOnRight;
+			}
+			//restituisce un array con nTop coordinate esistenti
+			function coordsOnTop(nTop) {
+				//array coord sopra
+				let sqsOnTop = [];
+				//pusha coord sopra
+				for (let i = nTop; i > 0; i--) {
+					if (overedNumber - i >= 1) {
+						sqsOnTop.push([overedLetter, overedNumber - i]);
+					}
+				}
+				return sqsOnTop;
+			}
+			//restituisce un array con nBottom coordinate esistenti
+			function coordsOnBottom(nBottom) {
+				//array coord sotto
+				let sqsOnBottom = [];
+				//pusha coord sotto
+				for (let i = nBottom; i > 0; i--) {
+					if (overedNumber + i <= 10) {
+						sqsOnBottom.push([overedLetter, overedNumber + i]);
+					}
+				}
+				return sqsOnBottom;
+			}
+			//se una coord nell'array è occupata restituisce true se no false
+			function occupiedCoords(array) {
+				if (game.turn === "player1") {
+					let occupied = false;
+					//per ogni ship
+					game.player1.gameboard.ships.forEach((ship) => {
+						//per ogni element in ship location
+						ship.location.forEach((element) => {
+							if (
+								array.some(
+									(coord) => coord[0] === element[0] && coord[1] === element[1]
+								)
+							) {
+								occupied = true;
+							}
+						});
+					});
+					return occupied;
+				} else if (game.turn === "player2") {
+					let occupied = false;
+					//per ogni ship
+					game.player2.gameboard.ships.forEach((ship) => {
+						//per ogni element in ship location
+						ship.location.forEach((element) => {
+							if (
+								array.some(
+									(coord) => coord[0] === element[0] && coord[1] === element[1]
+								)
+							) {
+								occupied = true;
+							}
+						});
+					});
+					return occupied;
+				}
+			}
+
+			//lenght ship draggata
+			const n = (() => {
+				switch (draggedShip.id) {
+					case "ship5":
+						return 5;
+						break;
+					case "ship4":
+						return 4;
+						break;
+					case "ship3":
+					case "ship2":
+						return 3;
+						break;
+					case "ship1":
+						return 2;
+						break;
+				}
+			})();
+			//direzione ship
+			const shipDirection = (() => {
+				const gameContainer = document.querySelector(".gameContainer");
+				return gameContainer.dataset.direction;
+			})();
+			//restituisce even odd in base a n
+			const evenOdd = (() => {
+				return n % 2 === 0 ? "even" : "odd";
+			})();
+
+			//casi
+			if (evenOdd === "odd" && shipDirection === "horizontal") {
+				const nOnLeft = (() => {
+					return Math.trunc((n - 1) / 2);
+				})();
+				const nOnRight = (() => {
+					return Math.trunc((n - 1) / 2);
+				})();
+				//sq overata + laterali rimosso colore background
+				const overedSqNode = e.target;
+				const leftSqNodes = (() => {
+					//contiene elementi sq
+					let nodeList = [];
+					//contiene coordinate
+					const aCoords = coordsOnLeft(nOnLeft);
+					//contiene stringhe
+					const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+					//pusha nodo in nodelist
+					aStrings.forEach((string) => {
+						const node = document.querySelector(`div[data-coord="${string}"]`);
+						nodeList.push(node);
+					});
+					return nodeList;
+				})();
+				const rightSqNodes = (() => {
+					//contiene elementi sq
+					let nodeList = [];
+					//contiene coordinate
+					const aCoords = coordsOnRight(nOnRight);
+					//contiene stringhe
+					const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+					//pusha nodo in nodelist
+					aStrings.forEach((string) => {
+						const node = document.querySelector(`div[data-coord="${string}"]`);
+						nodeList.push(node);
+					});
+					return nodeList;
+				})();
+				overedSqNode.style.background = "";
+				leftSqNodes.forEach((node) => (node.style.background = ""));
+				rightSqNodes.forEach((node) => (node.style.background = ""));
+			} else if (evenOdd === "odd" && shipDirection === "vertical") {
+				const nOnTop = (() => {
+					return Math.trunc((n - 1) / 2);
+				})();
+				const nOnBottom = (() => {
+					return Math.trunc((n - 1) / 2);
+				})();
+				//sq overata + laterali rimosso colore background
+				const overedSqNode = e.target;
+				const topSqNodes = (() => {
+					//contiene elementi sq
+					let nodeList = [];
+					//contiene coordinate
+					const aCoords = coordsOnTop(nOnTop);
+					//contiene stringhe
+					const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+					//pusha nodo in nodelist
+					aStrings.forEach((string) => {
+						const node = document.querySelector(`div[data-coord="${string}"]`);
+						nodeList.push(node);
+					});
+					return nodeList;
+				})();
+				const bottomSqNodes = (() => {
+					//contiene elementi sq
+					let nodeList = [];
+					//contiene coordinate
+					const aCoords = coordsOnBottom(nOnBottom);
+					//contiene stringhe
+					const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+					//pusha nodo in nodelist
+					aStrings.forEach((string) => {
+						const node = document.querySelector(`div[data-coord="${string}"]`);
+						nodeList.push(node);
+					});
+					return nodeList;
+				})();
+				overedSqNode.style.background = "";
+				topSqNodes.forEach((node) => (node.style.background = ""));
+				bottomSqNodes.forEach((node) => (node.style.background = ""));
+			}
+		});
+	});
 }
 
 //restituisce numeri gridline dell'area da assegnare alla nave
