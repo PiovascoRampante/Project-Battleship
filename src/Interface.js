@@ -589,6 +589,7 @@ function gameConPlacement() {
 	iconCont2.appendChild(ship2);
 	iconCont1.appendChild(ship1);
 
+	dragDrop();
 	showPlacementShips();
 }
 
@@ -638,8 +639,7 @@ function showPlacementShips() {
 
 function dragDrop() {
 	const allShip = document.querySelectorAll('[id^="ship"]');
-	const allSquares = document.getElementsByClassName("square");
-
+	const allSquares = document.querySelectorAll(".square");
 	//ship draggata
 	let draggedShip;
 
@@ -655,21 +655,20 @@ function dragDrop() {
 		sq.addEventListener("dragover", (e) => {
 			//lettere
 			const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
-			//restiyuisce array con n coordinate a sinistra
 			//lettera sq overato
 			const overedLetter = (() => {
-				const datac = e.dataset.coord;
+				const datac = e.target.dataset.coord;
 				return datac[0];
 			})();
 			//index lettera overed
 			const indexOveredL = letters.indexOf(overedLetter);
 			//number sq overato
 			const overedNumber = (() => {
-				const datac = e.dataset.coord;
-				return toNumber(datac.slice(1));
+				const datac = e.target.dataset.coord;
+				return Number(datac.slice(1));
 			})();
-			//restituisce un array con nleft coordinate a sinistra o undefined
-			function sqsOnLeft(nLeft) {
+			//restituisce un array con nleft coordinate esistenti
+			function coordsOnLeft(nLeft) {
 				//array coord a sinistra
 				let sqsOnLeft = [];
 				//pusha coord a sinistra
@@ -681,8 +680,8 @@ function dragDrop() {
 				}
 				return sqsOnLeft;
 			}
-			//restituisce un array con nleft coordinate a destra o undefined
-			function sqsOnRight(nRight) {
+			//restituisce un array con nleft coordinate esistenti
+			function coordsOnRight(nRight) {
 				//array coord a destra
 				let sqsOnRight = [];
 				//pusha coord a destra
@@ -694,20 +693,64 @@ function dragDrop() {
 				}
 				return sqsOnRight;
 			}
-			//controlla se tutte coord sono vuote
-			function freeCoords(array) {
+			//restituisce un array con nTop coordinate esistenti
+			function coordsOnTop(nTop) {
+				//array coord sopra
+				let sqsOnTop = [];
+				//pusha coord sopra
+				for (let i = nTop; i > 0; i--) {
+					if (overedNumber - i >= 1) {
+						sqsOnTop.push([overedLetter, overedNumber - i]);
+					}
+				}
+				return sqsOnTop;
+			}
+			//restituisce un array con nBottom coordinate esistenti
+			function coordsOnBottom(nBottom) {
+				//array coord sotto
+				let sqsOnBottom = [];
+				//pusha coord sotto
+				for (let i = nBottom; i > 0; i--) {
+					if (overedNumber + i <= 10) {
+						sqsOnBottom.push([overedLetter, overedNumber + i]);
+					}
+				}
+				return sqsOnBottom;
+			}
+			//se una coord nell'array è occupata restituisce true se no false
+			function occupiedCoords(array) {
 				if (game.turn === "player1") {
+					let occupied = false;
 					//per ogni ship
 					game.player1.gameboard.ships.forEach((ship) => {
 						//per ogni element in ship location
 						ship.location.forEach((element) => {
-							//se un elemento di array
-							array.some((coord) => {
-								coord[0] === element[0] && coord[1] === element[1];
-							});
+							if (
+								array.some(
+									(coord) => coord[0] === element[0] && coord[1] === element[1]
+								)
+							) {
+								occupied = true;
+							}
 						});
 					});
+					return occupied;
 				} else if (game.turn === "player2") {
+					let occupied = false;
+					//per ogni ship
+					game.player2.gameboard.ships.forEach((ship) => {
+						//per ogni element in ship location
+						ship.location.forEach((element) => {
+							if (
+								array.some(
+									(coord) => coord[0] === element[0] && coord[1] === element[1]
+								)
+							) {
+								occupied = true;
+							}
+						});
+					});
+					return occupied;
 				}
 			}
 
@@ -720,23 +763,26 @@ function dragDrop() {
 					case "ship4":
 						return 4;
 						break;
-					case "ship3" || "ship2":
+					case "ship3":
+					case "ship2":
 						return 3;
 						break;
-					case "ship2":
+					case "ship1":
 						return 2;
 						break;
 				}
 			})();
 			//direzione ship
 			const shipDirection = (() => {
-				const gameContainer = document.getElementById("gameContainer");
+				const gameContainer = document.querySelector(".gameContainer");
 				return gameContainer.dataset.direction;
 			})();
 			//restituisce even odd in base a n
 			const evenOdd = (() => {
 				return n % 2 === 0 ? "even" : "odd";
 			})();
+
+			//casi
 			if (evenOdd === "odd" && shipDirection === "horizontal") {
 				const nOnLeft = (() => {
 					return Math.trunc((n - 1) / 2);
@@ -744,19 +790,304 @@ function dragDrop() {
 				const nOnRight = (() => {
 					return Math.trunc((n - 1) / 2);
 				})();
-				//almeno 1 lato non ha lunghezza atesa
+				//almeno 1 lato non ha lunghezza attesa (fuori table)
 				if (
-					sqsOnLeft(nOnLeft).length !== nOnLeft ||
-					sqsOnRight(nOnRight) !== nOnRight
+					coordsOnLeft(nOnLeft).length !== nOnLeft ||
+					coordsOnRight(nOnRight).length !== nOnRight
 				) {
-					//a celle lati e cella overata da colore rosso
+					//sq overata + laterali colorate di rosso
+					const overedSqNode = e.target;
+					const leftSqNodes = (() => {
+						//contiene elementi sq
+						let nodeList = [];
+						//contiene coordinate
+						const aCoords = coordsOnLeft(nOnLeft);
+						//contiene stringhe
+						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+						//pusha nodo in nodelist
+						aStrings.forEach((string) => {
+							const node = document.querySelector(
+								`div[data-coord="${string}"]`
+							);
+							nodeList.push(node);
+						});
+						return nodeList;
+					})();
+					const rightSqNodes = (() => {
+						//contiene elementi sq
+						let nodeList = [];
+						//contiene coordinate
+						const aCoords = coordsOnRight(nOnRight);
+						//contiene stringhe
+						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+						//pusha nodo in nodelist
+						aStrings.forEach((string) => {
+							const node = document.querySelector(
+								`div[data-coord="${string}"]`
+							);
+							nodeList.push(node);
+						});
+						return nodeList;
+					})();
+					overedSqNode.style.background = "rgba(255, 0, 0, 0.5)";
+					leftSqNodes.forEach(
+						(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+					);
+					rightSqNodes.forEach(
+						(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+					);
 				}
 				//entrambi lengt attesa
 				else if (
-					sqsOnLeft(nOnLeft).length === nOnLeft ||
-					sqsOnRight(nOnRight) === nOnRight
+					coordsOnLeft(nOnLeft).length === nOnLeft ||
+					coordsOnRight(nOnRight) === nOnRight
 				) {
-					//controlla celle piene o no
+					//crea un array con tutte coord
+					let allCoords = [];
+					coordsOnLeft(nOnLeft).forEach((coord) => allCoords.push(coord));
+					coordsOnRight(nOnRight).forEach((coord) => allCoords.push(coord));
+					allCoords.push(fromStringToCoord(e.target.dataset.coord));
+					//tutte coord libere
+					if (!occupiedCoords(allCoords)) {
+						//sq overata + laterali colorate di rosso
+						const overedSqNode = e.target;
+						const leftSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnLeft(nOnLeft);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						const rightSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnRight(nOnRight);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						overedSqNode.style.background = "rgba(9, 255, 0, 0.5)";
+						leftSqNodes.forEach(
+							(node) => (node.style.background = "rgba(9, 255, 0, 0.5)")
+						);
+						rightSqNodes.forEach(
+							(node) => (node.style.background = "rgba(9, 255, 0, 0.5)")
+						);
+					}
+					//1o+ occupata
+					else if (occupiedCoords(allCoords)) {
+						//sq overata + laterali colorate di rosso
+						const overedSqNode = e.target;
+						const leftSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnLeft(nOnLeft);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						const rightSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnRight(nOnRight);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						overedSqNode.style.background = "rgba(255, 0, 0, 0.5)";
+						leftSqNodes.forEach(
+							(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+						);
+						rightSqNodes.forEach(
+							(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+						);
+					}
+				}
+			} else if (evenOdd === "odd" && shipDirection === "vertical") {
+				const nOnTop = (() => {
+					return Math.trunc((n - 1) / 2);
+				})();
+				const nOnBottom = (() => {
+					return Math.trunc((n - 1) / 2);
+				})();
+				//almeno 1 lato non ha lunghezza attesa (fuori table)
+				if (
+					coordsOnTop(nOnTop).length !== nOnTop ||
+					coordsOnBottom(nOnBottom).length !== nOnBottom
+				) {
+					//sq overata + laterali colorate di rosso
+					const overedSqNode = e.target;
+					const topSqNodes = (() => {
+						//contiene elementi sq
+						let nodeList = [];
+						//contiene coordinate
+						const aCoords = coordsOnTop(nOnTop);
+						//contiene stringhe
+						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+						//pusha nodo in nodelist
+						aStrings.forEach((string) => {
+							const node = document.querySelector(
+								`div[data-coord="${string}"]`
+							);
+							nodeList.push(node);
+						});
+						return nodeList;
+					})();
+					const bottomSqNodes = (() => {
+						//contiene elementi sq
+						let nodeList = [];
+						//contiene coordinate
+						const aCoords = coordsOnBottom(nOnBottom);
+						//contiene stringhe
+						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+						//pusha nodo in nodelist
+						aStrings.forEach((string) => {
+							const node = document.querySelector(
+								`div[data-coord="${string}"]`
+							);
+							nodeList.push(node);
+						});
+						return nodeList;
+					})();
+					overedSqNode.style.background = "rgba(255, 0, 0, 0.5)";
+					topSqNodes.forEach(
+						(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+					);
+					bottomSqNodes.forEach(
+						(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+					);
+				}
+				//entrambi lenght attesa
+				else if (
+					coordsOnTop(nOnTop).length === nOnTop &&
+					coordsOnBottom(nOnBottom).length === nOnBottom
+				) {
+					//crea un array con tutte coord
+					let allCoords = [];
+					coordsOnTop(nOnTop).forEach((coord) => allCoords.push(coord));
+					coordsOnBottom(nOnBottom).forEach((coord) => allCoords.push(coord));
+					allCoords.push(fromStringToCoord(e.target.dataset.coord));
+					//tutte coord libere
+					if (!occupiedCoords(allCoords)) {
+						//sq overata + laterali colorate di rosso
+						const overedSqNode = e.target;
+						const topSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnTop(nOnTop);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						const bottomSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnBottom(nOnBottom);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						overedSqNode.style.background = "rgba(9, 255, 0, 0.5)";
+						topSqNodes.forEach(
+							(node) => (node.style.background = "rgba(9, 255, 0, 0.5)")
+						);
+						bottomSqNodes.forEach(
+							(node) => (node.style.background = "rgba(9, 255, 0, 0.5)")
+						);
+					}
+					//1o+ occupata
+					else if (occupiedCoords(allCoords)) {
+						//sq overata + laterali colorate di rosso
+						const overedSqNode = e.target;
+						const topSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnTop(nOnTop);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						const bottomSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnBottom(nOnBottom);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						overedSqNode.style.background = "rgba(255, 0, 0, 0.5)";
+						topSqNodes.forEach(
+							(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+						);
+						bottomSqNodes.forEach(
+							(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+						);
+					}
 				}
 			}
 		});
@@ -821,8 +1152,8 @@ function calculateArea(ship) {
 }
 //prende una string restituisce la coord
 function fromStringToCoord(string) {
-	let letter = str[0];
-	let number = str.slice(1);
+	let letter = string[0];
+	let number = string.slice(1);
 
 	return [letter, Number(number)];
 }

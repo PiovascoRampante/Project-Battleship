@@ -12,5 +12,4 @@ import "./css/style.css";
 let game = new Game(1);
 
 
-
-displayTables(game.player, game.enemy);
+//displayTables(game.player, game.enemy);
