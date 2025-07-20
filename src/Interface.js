@@ -1601,7 +1601,7 @@ function dragDrop() {
 			})();
 
 			//traccia se drop avvenuto
-			let dropped = "false";
+			let dropped = false;
 			//casi
 			if (evenOdd === "odd" && shipDirection === "horizontal") {
 				const nOnLeft = (() => {
@@ -1612,58 +1612,78 @@ function dragDrop() {
 				})();
 				//entrambi lengt attesa
 				if (
-					coordsOnLeft(nOnLeft).length === nOnLeft ||
-					coordsOnRight(nOnRight) === nOnRight
+					coordsOnLeft(nOnLeft).length === nOnLeft &&
+					coordsOnRight(nOnRight).length === nOnRight
 				) {
-					//imposta direzione gameboard e chiama placeship
-					game[currentPlayer].gameboard.direction = shipDirection;
-					game[currentPlayer].gameboard.placeShips(n, coordsOnLeft(nOnLeft)[0]);
-					dropped = "true";
-					// //crea un array con tutte coord
+					//crea un array con tutte coord
 					let allCoords = [];
 					coordsOnLeft(nOnLeft).forEach((coord) => allCoords.push(coord));
 					coordsOnRight(nOnRight).forEach((coord) => allCoords.push(coord));
 					allCoords.push(fromStringToCoord(e.target.dataset.coord));
-					//sq overata + laterali rimuove colore background
-					const overedSqNode = e.target;
-					const leftSqNodes = (() => {
-						//contiene elementi sq
-						let nodeList = [];
-						//contiene coordinate
-						const aCoords = coordsOnLeft(nOnLeft);
-						//contiene stringhe
-						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
-						//pusha nodo in nodelist
-						aStrings.forEach((string) => {
-							const node = document.querySelector(
-								`div[data-coord="${string}"]`
-							);
-							nodeList.push(node);
-						});
-						return nodeList;
-					})();
-					const rightSqNodes = (() => {
-						//contiene elementi sq
-						let nodeList = [];
-						//contiene coordinate
-						const aCoords = coordsOnRight(nOnRight);
-						//contiene stringhe
-						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
-						//pusha nodo in nodelist
-						aStrings.forEach((string) => {
-							const node = document.querySelector(
-								`div[data-coord="${string}"]`
-							);
-							nodeList.push(node);
-						});
-						return nodeList;
-					})();
-					overedSqNode.style.background = "";
-					leftSqNodes.forEach((node) => (node.style.background = ""));
-					rightSqNodes.forEach((node) => (node.style.background = ""));
-					//prova append
-					leftSqNodes[0].appendChild(draggedShip);
+					//tutte coord libere
+					if (!occupiedCoords(allCoords)) {
+						//imposta direzione gameboard e chiama placeship
+						game[currentPlayer].gameboard.direction = shipDirection;
+						game[currentPlayer].gameboard.placeShips(
+							n,
+							coordsOnLeft(nOnLeft)[0]
+						);
+						dropped = true;
+						//ricava left per poi append
+						const overedSqNode = e.target;
+						const leftSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnLeft(nOnLeft);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						// append a sq + a sinistra
+						leftSqNodes[0].appendChild(draggedShip);
+					}
 				}
+				//rimuove colore background
+				const overedSqNode = e.target;
+				const leftSqNodes = (() => {
+					//contiene elementi sq
+					let nodeList = [];
+					//contiene coordinate
+					const aCoords = coordsOnLeft(nOnLeft);
+					//contiene stringhe
+					const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+					//pusha nodo in nodelist
+					aStrings.forEach((string) => {
+						const node = document.querySelector(`div[data-coord="${string}"]`);
+						nodeList.push(node);
+					});
+					return nodeList;
+				})();
+				const rightSqNodes = (() => {
+					//contiene elementi sq
+					let nodeList = [];
+					//contiene coordinate
+					const aCoords = coordsOnRight(nOnRight);
+					//contiene stringhe
+					const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+					//pusha nodo in nodelist
+					aStrings.forEach((string) => {
+						const node = document.querySelector(`div[data-coord="${string}"]`);
+						nodeList.push(node);
+					});
+					return nodeList;
+				})();
+				overedSqNode.style.background = "";
+				leftSqNodes.forEach((node) => (node.style.background = ""));
+				rightSqNodes.forEach((node) => (node.style.background = ""));
 			} else if (evenOdd === "odd" && shipDirection === "vertical") {
 				const nOnTop = (() => {
 					return Math.trunc((n - 1) / 2);
