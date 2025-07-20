@@ -76,6 +76,7 @@ class Gameboard {
 	}
 
 	placeRandom() {
+		this.ships = [];
 		//array con le lenght delle barche da piazzare
 		let lengthToUse = [2, 3, 3, 4, 5];
 
@@ -178,9 +179,7 @@ class Gameboard {
 	}
 
 	attackPlayer() {
-
 		const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
-
 
 		//coordinate miss
 		let missCoords = game.player.gameboard.miss;
@@ -225,7 +224,7 @@ class Gameboard {
 			// 1 riga hit (tutti hit stesso numero)
 			if (hitsOnBrd.every((coord) => coord[1] === hitsOnBrd[0][1])) {
 				console.log("in riga");
-				const toPurify = nextLtNextRt(hitsOnBrd)
+				const toPurify = nextLtNextRt(hitsOnBrd);
 				//rimuove coordinate presenti in exluded coords
 				const purifiedCoords = (() => {
 					const filtered = toPurify.filter(
@@ -283,7 +282,7 @@ class Gameboard {
 			// 1 colonna hit (tutti hit stessa lettera)
 			else if (hitsOnBrd.every((coord) => coord[0] === hitsOnBrd[0][0])) {
 				console.log("in colonna");
-				const toPurify = nextTpNextBt(hitsOnBrd)
+				const toPurify = nextTpNextBt(hitsOnBrd);
 
 				//rimuove coordinate presenti in exluded coords
 				const purifiedCoords = (() => {
@@ -297,7 +296,7 @@ class Gameboard {
 					return filtered;
 				})();
 
-				//imposta possibleCs con purifiedCoords 
+				//imposta possibleCs con purifiedCoords
 				if (purifiedCoords.length >= 1) {
 					possibleCs = purifiedCoords;
 				}
@@ -382,10 +381,10 @@ class Gameboard {
 					return columnHit;
 				})();
 				//array con coordinate o vuoto
-				const avaibleHorizCoord = nextLtNextRt(rowHit)
+				const avaibleHorizCoord = nextLtNextRt(rowHit);
 
-				//array con coordinate o vuoto 
-				const avaibleVertCoord = nextTpNextBt(columnHit)
+				//array con coordinate o vuoto
+				const avaibleVertCoord = nextTpNextBt(columnHit);
 
 				//restituisce coord/s valide o undefined
 				const purifHorizCoords = (() => {
@@ -424,7 +423,7 @@ class Gameboard {
 		else if (hitsOnBrd.length === 0) {
 			console.log("0hitsuboard");
 			// crea un array con tutte le coordinate della tabella
-			const allCs = allCoords()
+			const allCs = allCoords();
 			//imposta possibleCs
 			possibleCs = allCs;
 		}

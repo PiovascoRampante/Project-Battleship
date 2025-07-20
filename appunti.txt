@@ -33,21 +33,6 @@ funzione crea container x assegnazione navi
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   -2player
       sceglire pass p1 e pass p2 
       chiede pass p1
@@ -194,3 +179,12 @@ DRAG AND DROP
     -se  non disponibile
             appende immagine "rossa" dalla prima cella sinistra cursore 50% trasparente
 
+  event drop
+    se gruppo sq libere
+      controllo direzione ?placeship come funziona?
+      drop chiama place ship con lenght di nave e prima cella imposta
+      piazzamenti successivi leggeranno coord occupate
+      dysplay ship per il componente placement?
+      rimuove colore backgound dopo place ship?
+    se gruppo non libere
+      niente

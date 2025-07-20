@@ -544,7 +544,7 @@ function gameConPlacement() {
 				: "horizontal";
 		iconsContainer.style.flexDirection =
 			gameContainer.dataset.direction === "horizontal" ? "column" : "row";
-		showPlacementShips();
+		showShipsToPlace();
 	});
 	btsContainer.appendChild(btChgDir);
 	//bt autoplace
@@ -552,11 +552,12 @@ function gameConPlacement() {
 	btAutoPlace.id = "btAutoPlace";
 	btAutoPlace.textContent = "Automatic Placecement";
 	btAutoPlace.addEventListener("click", () => {
-		if (game.turn === "player1") {
-			game.player1.gameboard.placeRandom();
-		} else if (game.turn === "player2") {
-			game.player2.gameboard.placeRandom();
-		}
+		//restituisce game turn
+		const currentPlayer = (() => {
+			return game.turn;
+		})();
+		game[currentPlayer].gameboard.placeRandom();
+		showShipsPlaced();
 	});
 	btsContainer.appendChild(btAutoPlace);
 	//contenitori singoli
@@ -590,56 +591,205 @@ function gameConPlacement() {
 	iconCont1.appendChild(ship1);
 
 	dragDrop();
-	showPlacementShips();
+	showShipsToPlace();
 }
 
-function showPlacementShips() {
+function showShipsToPlace() {
 	const iconsContainer = document.querySelector("#iconsContainer");
-	const ship5 = document.querySelector("#ship5");
-	const ship4 = document.querySelector("#ship4");
-	const ship3 = document.querySelector("#ship3");
-	const ship2 = document.querySelector("#ship2");
-	const ship1 = document.querySelector("#ship1");
+	//discendeza evita che cambi anche immagini in table
+	const ship5 = document.querySelector("#iconsContainer #ship5");
+	const ship4 = document.querySelector("#iconsContainer #ship4");
+	const ship3 = document.querySelector("#iconsContainer #ship3");
+	const ship2 = document.querySelector("#iconsContainer #ship2");
+	const ship1 = document.querySelector("#iconsContainer #ship1");
 	if (iconsContainer.style.flexDirection === "column") {
-		ship5.src = ship5o;
-		ship4.src = ship4o;
-		ship3.src = ship3o;
-		ship2.src = ship3o;
-		ship1.src = ship2o;
+		if (ship5) {
+			ship5.src = ship5o;
+			ship5.style.width = "150px";
+			ship5.style.height = "30px";
+		}
+		if (ship4) {
+			ship4.src = ship4o;
+			ship4.style.width = "120px";
+			ship4.style.height = "30px";
+		}
+		if (ship3) {
+			ship3.src = ship3o;
+			ship3.style.width = "90px";
+			ship3.style.height = "30px";
+		}
+		if (ship2) {
+			ship2.src = ship3o;
+			ship2.style.width = "90px";
+			ship2.style.height = "30px";
+		}
 
-		ship5.style.width = "150px";
-		ship5.style.height = "30px";
-		ship4.style.width = "120px";
-		ship4.style.height = "30px";
-		ship3.style.width = "90px";
-		ship3.style.height = "30px";
-		ship2.style.width = "90px";
-		ship2.style.height = "30px";
-		ship1.style.width = "60px";
-		ship1.style.height = "30px";
+		if (ship1) {
+			ship1.src = ship2o;
+			ship1.style.width = "60px";
+			ship1.style.height = "30px";
+		}
 	} else if (iconsContainer.style.flexDirection === "row") {
-		ship5.src = ship5v;
-		ship4.src = ship4v;
-		ship3.src = ship3v;
-		ship2.src = ship3v;
-		ship1.src = ship2v;
+		if (ship5) {
+			ship5.src = ship5v;
+			ship5.style.width = "30px";
+			ship5.style.height = "150px";
+		}
+		if (ship4) {
+			ship4.src = ship4v;
+			ship4.style.width = "30px";
+			ship4.style.height = "120px";
+		}
 
-		ship5.style.width = "30px";
-		ship5.style.height = "150px";
-		ship4.style.width = "30px";
-		ship4.style.height = "120px";
-		ship3.style.width = "30px";
-		ship3.style.height = "90px";
-		ship2.style.width = "30px";
-		ship2.style.height = "90px";
-		ship1.style.width = "30px";
-		ship1.style.height = "60px";
+		if (ship3) {
+			ship3.src = ship3v;
+			ship3.style.width = "30px";
+			ship3.style.height = "90px";
+		}
+		if (ship2) {
+			ship2.src = ship3v;
+			ship2.style.width = "30px";
+			ship2.style.height = "90px";
+		}
+		if (ship1) {
+			ship1.src = ship2v;
+			ship1.style.width = "30px";
+			ship1.style.height = "60px";
+		}
 	}
 }
 
+function showShipsPlaced() {
+	//rimuove imgs presenti in table
+	const table = document.querySelector(".table");
+	table.querySelectorAll("img").forEach((img) => img.remove());
+
+	//restituisce game turn
+	const currentPlayer = (() => {
+		return game.turn;
+	})();
+	//appende imgs in base a gameboar.ships
+	game[currentPlayer].gameboard.ships.forEach((ship) => {
+		const image = document.createElement("img");
+		const table = document.querySelector("#ltSide .table");
+		table.appendChild(image);
+		//restituisce direzione ship
+		function checkDirection(ship) {
+			if (ship.location[0][0] === ship.location[1][0]) {
+				return "vertical";
+			} else if (ship.location[0][1] === ship.location[1][1]) {
+				return "horizontal";
+			}
+		}
+		//in base a length e direzione carica src immagine
+		function chooseImage() {
+			const shipDirection = checkDirection(ship);
+			switch (ship.length) {
+				case 2:
+					if (shipDirection === "vertical") {
+						image.src = ship2v;
+					} else if (shipDirection === "horizontal") {
+						image.src = ship2o;
+					}
+
+					break;
+				case 3:
+					if (shipDirection === "vertical") {
+						image.src = ship3v;
+					} else if (shipDirection === "horizontal") {
+						image.src = ship3o;
+					}
+					break;
+				case 4:
+					if (shipDirection === "vertical") {
+						image.src = ship4v;
+					} else if (shipDirection === "horizontal") {
+						image.src = ship4o;
+					}
+					break;
+				case 5:
+					if (shipDirection === "vertical") {
+						image.src = ship5v;
+					} else if (shipDirection === "horizontal") {
+						image.src = ship5o;
+					}
+					break;
+			}
+		}
+
+		//restituisce numeri gridline dell'area da assegnare alla nave
+		function calculateArea(ship) {
+			const startCoord = ship.location[0];
+			const endCoord = ship.location[ship.location.length - 1];
+
+			//restituisce gridlines di una coordinata
+			function fromCoordToLines(coord) {
+				const letters = {
+					a: ["2", "3"],
+					b: ["3", "4"],
+					c: ["4", "5"],
+					d: ["5", "6"],
+					e: ["6", "7"],
+					f: ["7", "8"],
+					g: ["8", "9"],
+					h: ["9", "10"],
+					i: ["10", "11"],
+					j: ["11", "12"],
+				};
+				const numbers = {
+					1: ["2", "3"],
+					2: ["3", "4"],
+					3: ["4", "5"],
+					4: ["5", "6"],
+					5: ["6", "7"],
+					6: ["7", "8"],
+					7: ["8", "9"],
+					8: ["9", "10"],
+					9: ["10", "11"],
+					10: ["11", "12"],
+				};
+				let lines = [];
+				lines.push(numbers[coord[1]][0]); //row start
+				lines.push(letters[coord[0]][0]); //column-start
+				lines.push(numbers[coord[1]][1]); //row-end
+				lines.push(letters[coord[0]][1]); //column-end
+				return lines;
+			}
+			//grid-area: row-start / column-start / row-end / column-end;
+
+			//restituisce gridlines di che occuperà la nave
+			function fromLinesToMacroL() {
+				let startLines = fromCoordToLines(startCoord);
+				let endLines = fromCoordToLines(endCoord);
+
+				let macroL = [
+					Math.min(startLines[0], endLines[0]), // Min row-start
+					Math.min(startLines[1], endLines[1]), // Min col-start
+					Math.max(startLines[2], endLines[2]), // Max row-end
+					Math.max(startLines[3], endLines[3]), // Max col-end
+				];
+				return macroL;
+			}
+
+			return fromLinesToMacroL();
+		}
+
+		chooseImage();
+		//assegna grid area e trasforma da array con numeri a stringa corretta
+		image.style.gridArea = calculateArea(ship).toString().replaceAll(",", "/");
+		image.style.width = "100%";
+		image.style.height = "100%";
+		//offusca se affondata
+		if (ship.sunk) {
+			image.style.filter = "brightness(10%)";
+		}
+	});
+}
+
 function dragDrop() {
-	const allShip = document.querySelectorAll('[id^="ship"]');
+	const allShip = document.querySelectorAll('#iconsContainer [id^="ship"]');
 	const allSquares = document.querySelectorAll(".square");
+
 	//ship draggata
 	let draggedShip;
 
@@ -653,6 +803,8 @@ function dragDrop() {
 	//evento over
 	allSquares.forEach((sq) => {
 		sq.addEventListener("dragover", (e) => {
+			// prevent default to allow drop
+			e.preventDefault();
 			//lettere
 			const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
 			//lettera sq overato
@@ -1306,6 +1458,379 @@ function dragDrop() {
 				overedSqNode.style.background = "";
 				topSqNodes.forEach((node) => (node.style.background = ""));
 				bottomSqNodes.forEach((node) => (node.style.background = ""));
+			}
+		});
+	});
+
+	//evento drop
+	allSquares.forEach((sq) => {
+		sq.addEventListener("drop", (e) => {
+			e.preventDefault();
+			//lettere
+			const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
+			//lettera sq overato
+			const overedLetter = (() => {
+				const datac = e.target.dataset.coord;
+				return datac[0];
+			})();
+			//index lettera overed
+			const indexOveredL = letters.indexOf(overedLetter);
+			//number sq overato
+			const overedNumber = (() => {
+				const datac = e.target.dataset.coord;
+				return Number(datac.slice(1));
+			})();
+			//restituisce un array con nleft coordinate esistenti
+			function coordsOnLeft(nLeft) {
+				//array coord a sinistra
+				let sqsOnLeft = [];
+				//pusha coord a sinistra
+				for (let i = nLeft; i > 0; i--) {
+					if (indexOveredL - i >= 0) {
+						const newSqL = letters[indexOveredL - i];
+						sqsOnLeft.push([newSqL, overedNumber]);
+					}
+				}
+				return sqsOnLeft;
+			}
+			//restituisce un array con nleft coordinate esistenti
+			function coordsOnRight(nRight) {
+				//array coord a destra
+				let sqsOnRight = [];
+				//pusha coord a destra
+				for (let i = nRight; i > 0; i--) {
+					if (indexOveredL + i <= letters.length - 1) {
+						const newSqR = letters[indexOveredL + i];
+						sqsOnRight.push([newSqR, overedNumber]);
+					}
+				}
+				return sqsOnRight;
+			}
+			//restituisce un array con nTop coordinate esistenti
+			function coordsOnTop(nTop) {
+				//array coord sopra
+				let sqsOnTop = [];
+				//pusha coord sopra
+				for (let i = nTop; i > 0; i--) {
+					if (overedNumber - i >= 1) {
+						sqsOnTop.push([overedLetter, overedNumber - i]);
+					}
+				}
+				return sqsOnTop;
+			}
+			//restituisce un array con nBottom coordinate esistenti
+			function coordsOnBottom(nBottom) {
+				//array coord sotto
+				let sqsOnBottom = [];
+				//pusha coord sotto
+				for (let i = nBottom; i > 0; i--) {
+					if (overedNumber + i <= 10) {
+						sqsOnBottom.push([overedLetter, overedNumber + i]);
+					}
+				}
+				return sqsOnBottom;
+			}
+			//se una coord nell'array è occupata restituisce true se no false
+			function occupiedCoords(array) {
+				if (game.turn === "player1") {
+					let occupied = false;
+					//per ogni ship
+					game.player1.gameboard.ships.forEach((ship) => {
+						//per ogni element in ship location
+						ship.location.forEach((element) => {
+							if (
+								array.some(
+									(coord) => coord[0] === element[0] && coord[1] === element[1]
+								)
+							) {
+								occupied = true;
+							}
+						});
+					});
+					return occupied;
+				} else if (game.turn === "player2") {
+					let occupied = false;
+					//per ogni ship
+					game.player2.gameboard.ships.forEach((ship) => {
+						//per ogni element in ship location
+						ship.location.forEach((element) => {
+							if (
+								array.some(
+									(coord) => coord[0] === element[0] && coord[1] === element[1]
+								)
+							) {
+								occupied = true;
+							}
+						});
+					});
+					return occupied;
+				}
+			}
+
+			//lenght ship draggata
+			const n = (() => {
+				switch (draggedShip.id) {
+					case "ship5":
+						return 5;
+						break;
+					case "ship4":
+						return 4;
+						break;
+					case "ship3":
+					case "ship2":
+						return 3;
+						break;
+					case "ship1":
+						return 2;
+						break;
+				}
+			})();
+			//direzione ship
+			const shipDirection = (() => {
+				const gameContainer = document.querySelector(".gameContainer");
+				return gameContainer.dataset.direction;
+			})();
+			//restituisce even odd in base a n
+			const evenOdd = (() => {
+				return n % 2 === 0 ? "even" : "odd";
+			})();
+
+			//restituisce player turn
+			const currentPlayer = (() => {
+				return game.turn;
+			})();
+
+			//traccia se drop avvenuto
+			let dropped = "false";
+			//casi
+			if (evenOdd === "odd" && shipDirection === "horizontal") {
+				const nOnLeft = (() => {
+					return Math.trunc((n - 1) / 2);
+				})();
+				const nOnRight = (() => {
+					return Math.trunc((n - 1) / 2);
+				})();
+				//entrambi lengt attesa
+				if (
+					coordsOnLeft(nOnLeft).length === nOnLeft ||
+					coordsOnRight(nOnRight) === nOnRight
+				) {
+					//imposta direzione gameboard e chiama placeship
+					game[currentPlayer].gameboard.direction = shipDirection;
+					game[currentPlayer].gameboard.placeShips(n, coordsOnLeft(nOnLeft)[0]);
+					dropped = "true";
+					// //crea un array con tutte coord
+					let allCoords = [];
+					coordsOnLeft(nOnLeft).forEach((coord) => allCoords.push(coord));
+					coordsOnRight(nOnRight).forEach((coord) => allCoords.push(coord));
+					allCoords.push(fromStringToCoord(e.target.dataset.coord));
+					//sq overata + laterali rimuove colore background
+					const overedSqNode = e.target;
+					const leftSqNodes = (() => {
+						//contiene elementi sq
+						let nodeList = [];
+						//contiene coordinate
+						const aCoords = coordsOnLeft(nOnLeft);
+						//contiene stringhe
+						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+						//pusha nodo in nodelist
+						aStrings.forEach((string) => {
+							const node = document.querySelector(
+								`div[data-coord="${string}"]`
+							);
+							nodeList.push(node);
+						});
+						return nodeList;
+					})();
+					const rightSqNodes = (() => {
+						//contiene elementi sq
+						let nodeList = [];
+						//contiene coordinate
+						const aCoords = coordsOnRight(nOnRight);
+						//contiene stringhe
+						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+						//pusha nodo in nodelist
+						aStrings.forEach((string) => {
+							const node = document.querySelector(
+								`div[data-coord="${string}"]`
+							);
+							nodeList.push(node);
+						});
+						return nodeList;
+					})();
+					overedSqNode.style.background = "";
+					leftSqNodes.forEach((node) => (node.style.background = ""));
+					rightSqNodes.forEach((node) => (node.style.background = ""));
+					//prova append
+					leftSqNodes[0].appendChild(draggedShip);
+				}
+			} else if (evenOdd === "odd" && shipDirection === "vertical") {
+				const nOnTop = (() => {
+					return Math.trunc((n - 1) / 2);
+				})();
+				const nOnBottom = (() => {
+					return Math.trunc((n - 1) / 2);
+				})();
+				//almeno 1 lato non ha lunghezza attesa (fuori table)
+				if (
+					coordsOnTop(nOnTop).length !== nOnTop ||
+					coordsOnBottom(nOnBottom).length !== nOnBottom
+				) {
+					//sq overata + laterali colorate di rosso
+					const overedSqNode = e.target;
+					const topSqNodes = (() => {
+						//contiene elementi sq
+						let nodeList = [];
+						//contiene coordinate
+						const aCoords = coordsOnTop(nOnTop);
+						//contiene stringhe
+						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+						//pusha nodo in nodelist
+						aStrings.forEach((string) => {
+							const node = document.querySelector(
+								`div[data-coord="${string}"]`
+							);
+							nodeList.push(node);
+						});
+						return nodeList;
+					})();
+					const bottomSqNodes = (() => {
+						//contiene elementi sq
+						let nodeList = [];
+						//contiene coordinate
+						const aCoords = coordsOnBottom(nOnBottom);
+						//contiene stringhe
+						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+						//pusha nodo in nodelist
+						aStrings.forEach((string) => {
+							const node = document.querySelector(
+								`div[data-coord="${string}"]`
+							);
+							nodeList.push(node);
+						});
+						return nodeList;
+					})();
+					overedSqNode.style.background = "rgba(255, 0, 0, 0.5)";
+					topSqNodes.forEach(
+						(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+					);
+					bottomSqNodes.forEach(
+						(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+					);
+				}
+				//entrambi lenght attesa
+				else if (
+					coordsOnTop(nOnTop).length === nOnTop &&
+					coordsOnBottom(nOnBottom).length === nOnBottom
+				) {
+					//crea un array con tutte coord
+					let allCoords = [];
+					coordsOnTop(nOnTop).forEach((coord) => allCoords.push(coord));
+					coordsOnBottom(nOnBottom).forEach((coord) => allCoords.push(coord));
+					allCoords.push(fromStringToCoord(e.target.dataset.coord));
+					//tutte coord libere
+					if (!occupiedCoords(allCoords)) {
+						//sq overata + laterali colorate di rosso
+						const overedSqNode = e.target;
+						const topSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnTop(nOnTop);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						const bottomSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnBottom(nOnBottom);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						overedSqNode.style.background = "rgba(9, 255, 0, 0.5)";
+						topSqNodes.forEach(
+							(node) => (node.style.background = "rgba(9, 255, 0, 0.5)")
+						);
+						bottomSqNodes.forEach(
+							(node) => (node.style.background = "rgba(9, 255, 0, 0.5)")
+						);
+					}
+					//1o+ occupata
+					else if (occupiedCoords(allCoords)) {
+						//sq overata + laterali colorate di rosso
+						const overedSqNode = e.target;
+						const topSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnTop(nOnTop);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						const bottomSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnBottom(nOnBottom);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						overedSqNode.style.background = "rgba(255, 0, 0, 0.5)";
+						topSqNodes.forEach(
+							(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+						);
+						bottomSqNodes.forEach(
+							(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+						);
+					}
+				}
+			}
+
+			//se è stata droppata
+			if (dropped) {
+				//la ship droppata non è più spostabile
+				draggedShip.draggable = false;
+				//rimuove immagine+div contenitore ship piazzata
+				// if (draggedShip.parentNode) {
+				// 	draggedShip.parentNode.removeChild(draggedShip);
+				// }
+				//avvia showShipsToPlace
+				//showShipsToPlace();
+				//avvia showShipsPlaced
+				//showShipsPlaced();
 			}
 		});
 	});
