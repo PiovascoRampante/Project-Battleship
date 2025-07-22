@@ -806,7 +806,7 @@ function dragDrop() {
 		});
 	});
 
-	//evento over
+	//evento over-->colora bg rosso verde in base a occupatafuori table
 	allSquares.forEach((sq) => {
 		sq.addEventListener("dragover", (e) => {
 			// prevent default to allow drop
@@ -1251,7 +1251,7 @@ function dragDrop() {
 		});
 	});
 
-	//evento leave
+	//evento leave-->rimuove colore bg
 	allSquares.forEach((sq) => {
 		sq.addEventListener("dragleave", (e) => {
 			//lettere
@@ -1424,7 +1424,9 @@ function dragDrop() {
 				overedSqNode.style.background = "";
 				leftSqNodes.forEach((node) => (node.style.background = ""));
 				rightSqNodes.forEach((node) => (node.style.background = ""));
-			} else if (evenOdd === "odd" && shipDirection === "vertical") {
+			}
+
+			else if (evenOdd === "odd" && shipDirection === "vertical") {
 				const nOnTop = (() => {
 					return Math.trunc((n - 1) / 2);
 				})();
@@ -1468,7 +1470,7 @@ function dragDrop() {
 		});
 	});
 
-	//evento drop
+	//evento drop-->rimuove sempre colore bg,se drop legittimo placeship e rende img non draggable
 	allSquares.forEach((sq) => {
 		sq.addEventListener("drop", (e) => {
 			e.preventDefault();
@@ -1690,62 +1692,18 @@ function dragDrop() {
 				overedSqNode.style.background = "";
 				leftSqNodes.forEach((node) => (node.style.background = ""));
 				rightSqNodes.forEach((node) => (node.style.background = ""));
-			} else if (evenOdd === "odd" && shipDirection === "vertical") {
+			}
+
+			else if (evenOdd === "odd" && shipDirection === "vertical") {
 				const nOnTop = (() => {
 					return Math.trunc((n - 1) / 2);
 				})();
 				const nOnBottom = (() => {
 					return Math.trunc((n - 1) / 2);
 				})();
-				//almeno 1 lato non ha lunghezza attesa (fuori table)
-				if (
-					coordsOnTop(nOnTop).length !== nOnTop ||
-					coordsOnBottom(nOnBottom).length !== nOnBottom
-				) {
-					//sq overata + laterali colorate di rosso
-					const overedSqNode = e.currentTarget;
-					const topSqNodes = (() => {
-						//contiene elementi sq
-						let nodeList = [];
-						//contiene coordinate
-						const aCoords = coordsOnTop(nOnTop);
-						//contiene stringhe
-						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
-						//pusha nodo in nodelist
-						aStrings.forEach((string) => {
-							const node = document.querySelector(
-								`div[data-coord="${string}"]`
-							);
-							nodeList.push(node);
-						});
-						return nodeList;
-					})();
-					const bottomSqNodes = (() => {
-						//contiene elementi sq
-						let nodeList = [];
-						//contiene coordinate
-						const aCoords = coordsOnBottom(nOnBottom);
-						//contiene stringhe
-						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
-						//pusha nodo in nodelist
-						aStrings.forEach((string) => {
-							const node = document.querySelector(
-								`div[data-coord="${string}"]`
-							);
-							nodeList.push(node);
-						});
-						return nodeList;
-					})();
-					overedSqNode.style.background = "rgba(255, 0, 0, 0.5)";
-					topSqNodes.forEach(
-						(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
-					);
-					bottomSqNodes.forEach(
-						(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
-					);
-				}
+
 				//entrambi lenght attesa
-				else if (
+				if (
 					coordsOnTop(nOnTop).length === nOnTop &&
 					coordsOnBottom(nOnBottom).length === nOnBottom
 				) {
@@ -1756,7 +1714,14 @@ function dragDrop() {
 					allCoords.push(fromStringToCoord(e.currentTarget.dataset.coord));
 					//tutte coord libere
 					if (!occupiedCoords(allCoords)) {
-						//sq overata + laterali colorate di rosso
+						//imposta direzione gameboard e chiama placeship
+						game[currentPlayer].gameboard.direction = shipDirection;
+						game[currentPlayer].gameboard.placeShips(
+							n,
+							coordsOnTop(nOnTop)[0]
+						);
+						dropped = true;
+						//ricava left per poi append
 						const overedSqNode = e.currentTarget;
 						const topSqNodes = (() => {
 							//contiene elementi sq
@@ -1774,89 +1739,54 @@ function dragDrop() {
 							});
 							return nodeList;
 						})();
-						const bottomSqNodes = (() => {
-							//contiene elementi sq
-							let nodeList = [];
-							//contiene coordinate
-							const aCoords = coordsOnBottom(nOnBottom);
-							//contiene stringhe
-							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
-							//pusha nodo in nodelist
-							aStrings.forEach((string) => {
-								const node = document.querySelector(
-									`div[data-coord="${string}"]`
-								);
-								nodeList.push(node);
-							});
-							return nodeList;
-						})();
-						overedSqNode.style.background = "rgba(9, 255, 0, 0.5)";
-						topSqNodes.forEach(
-							(node) => (node.style.background = "rgba(9, 255, 0, 0.5)")
-						);
-						bottomSqNodes.forEach(
-							(node) => (node.style.background = "rgba(9, 255, 0, 0.5)")
-						);
-					}
-					//1o+ occupata
-					else if (occupiedCoords(allCoords)) {
-						//sq overata + laterali colorate di rosso
-						const overedSqNode = e.currentTarget;
-						const topSqNodes = (() => {
-							//contiene elementi sq
-							let nodeList = [];
-							//contiene coordinate
-							const aCoords = coordsOnTop(nOnTop);
-							//contiene stringhe
-							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
-							//pusha nodo in nodelist
-							aStrings.forEach((string) => {
-								const node = document.querySelector(
-									`div[data-coord="${string}"]`
-								);
-								nodeList.push(node);
-							});
-							return nodeList;
-						})();
-						const bottomSqNodes = (() => {
-							//contiene elementi sq
-							let nodeList = [];
-							//contiene coordinate
-							const aCoords = coordsOnBottom(nOnBottom);
-							//contiene stringhe
-							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
-							//pusha nodo in nodelist
-							aStrings.forEach((string) => {
-								const node = document.querySelector(
-									`div[data-coord="${string}"]`
-								);
-								nodeList.push(node);
-							});
-							return nodeList;
-						})();
-						overedSqNode.style.background = "rgba(255, 0, 0, 0.5)";
-						topSqNodes.forEach(
-							(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
-						);
-						bottomSqNodes.forEach(
-							(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
-						);
+						// append a sq + a sinistra
+						topSqNodes[0].appendChild(draggedShip);
+
 					}
 				}
+				//rimuove colore background
+				const overedSqNode = e.currentTarget;
+				const topSqNodes = (() => {
+					//contiene elementi sq
+					let nodeList = [];
+					//contiene coordinate
+					const aCoords = coordsOnTop(nOnTop);
+					//contiene stringhe
+					const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+					//pusha nodo in nodelist
+					aStrings.forEach((string) => {
+						const node = document.querySelector(
+							`div[data-coord="${string}"]`
+						);
+						nodeList.push(node);
+					});
+					return nodeList;
+				})();
+				const bottomSqNodes = (() => {
+					//contiene elementi sq
+					let nodeList = [];
+					//contiene coordinate
+					const aCoords = coordsOnBottom(nOnBottom);
+					//contiene stringhe
+					const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+					//pusha nodo in nodelist
+					aStrings.forEach((string) => {
+						const node = document.querySelector(
+							`div[data-coord="${string}"]`
+						);
+						nodeList.push(node);
+					});
+					return nodeList;
+				})();
+				overedSqNode.style.background = "";
+				topSqNodes.forEach((node) => (node.style.background = ""));
+				bottomSqNodes.forEach((node) => (node.style.background = ""));
 			}
 
 			//se è stata droppata
 			if (dropped) {
 				//la ship droppata non è più spostabile
 				draggedShip.draggable = false;
-				//rimuove immagine+div contenitore ship piazzata
-				// if (draggedShip.parentNode) {
-				// 	draggedShip.parentNode.removeChild(draggedShip);
-				// }
-				//avvia showShipsToPlace
-				//showShipsToPlace();
-				//avvia showShipsPlaced
-				//showShipsPlaced();
 			}
 		});
 	});

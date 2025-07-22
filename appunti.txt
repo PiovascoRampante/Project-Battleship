@@ -189,5 +189,3 @@ DRAG AND DROP
     se gruppo non libere
       niente
 
-BUG: posiziono una nave,
-    se trascino una nave con il cursore che va sul primo sq della nave gia piazzata mi da errore
