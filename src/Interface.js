@@ -558,6 +558,10 @@ function gameConPlacement() {
 		})();
 		game[currentPlayer].gameboard.placeRandom();
 		showShipsPlaced();
+		//rimuove icons container
+		iconsContainer.remove()
+		//rimuove btChgDir
+		btChgDir.remove()
 	});
 	btsContainer.appendChild(btAutoPlace);
 	//contenitori singoli
