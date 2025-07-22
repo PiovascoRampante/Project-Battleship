@@ -796,7 +796,7 @@ function dragDrop() {
 	//evento drag
 	allShip.forEach((ship) => {
 		ship.addEventListener("drag", (e) => {
-			draggedShip = e.target;
+			draggedShip = e.currentTarget;
 		});
 	});
 
@@ -809,14 +809,14 @@ function dragDrop() {
 			const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
 			//lettera sq overato
 			const overedLetter = (() => {
-				const datac = e.target.dataset.coord;
+				const datac = e.currentTarget.dataset.coord;
 				return datac[0];
 			})();
 			//index lettera overed
 			const indexOveredL = letters.indexOf(overedLetter);
 			//number sq overato
 			const overedNumber = (() => {
-				const datac = e.target.dataset.coord;
+				const datac = e.currentTarget.dataset.coord;
 				return Number(datac.slice(1));
 			})();
 			//restituisce un array con nleft coordinate esistenti
@@ -948,7 +948,7 @@ function dragDrop() {
 					coordsOnRight(nOnRight).length !== nOnRight
 				) {
 					//sq overata + laterali colorate di rosso
-					const overedSqNode = e.target;
+					const overedSqNode = e.currentTarget;
 					const leftSqNodes = (() => {
 						//contiene elementi sq
 						let nodeList = [];
@@ -998,11 +998,11 @@ function dragDrop() {
 					let allCoords = [];
 					coordsOnLeft(nOnLeft).forEach((coord) => allCoords.push(coord));
 					coordsOnRight(nOnRight).forEach((coord) => allCoords.push(coord));
-					allCoords.push(fromStringToCoord(e.target.dataset.coord));
+					allCoords.push(fromStringToCoord(e.currentTarget.dataset.coord));
 					//tutte coord libere
 					if (!occupiedCoords(allCoords)) {
 						//sq overata + laterali colorate di rosso
-						const overedSqNode = e.target;
+						const overedSqNode = e.currentTarget;
 						const leftSqNodes = (() => {
 							//contiene elementi sq
 							let nodeList = [];
@@ -1046,7 +1046,7 @@ function dragDrop() {
 					//1o+ occupata
 					else if (occupiedCoords(allCoords)) {
 						//sq overata + laterali colorate di rosso
-						const overedSqNode = e.target;
+						const overedSqNode = e.currentTarget;
 						const leftSqNodes = (() => {
 							//contiene elementi sq
 							let nodeList = [];
@@ -1101,7 +1101,7 @@ function dragDrop() {
 					coordsOnBottom(nOnBottom).length !== nOnBottom
 				) {
 					//sq overata + laterali colorate di rosso
-					const overedSqNode = e.target;
+					const overedSqNode = e.currentTarget;
 					const topSqNodes = (() => {
 						//contiene elementi sq
 						let nodeList = [];
@@ -1151,11 +1151,11 @@ function dragDrop() {
 					let allCoords = [];
 					coordsOnTop(nOnTop).forEach((coord) => allCoords.push(coord));
 					coordsOnBottom(nOnBottom).forEach((coord) => allCoords.push(coord));
-					allCoords.push(fromStringToCoord(e.target.dataset.coord));
+					allCoords.push(fromStringToCoord(e.currentTarget.dataset.coord));
 					//tutte coord libere
 					if (!occupiedCoords(allCoords)) {
 						//sq overata + laterali colorate di rosso
-						const overedSqNode = e.target;
+						const overedSqNode = e.currentTarget;
 						const topSqNodes = (() => {
 							//contiene elementi sq
 							let nodeList = [];
@@ -1199,7 +1199,7 @@ function dragDrop() {
 					//1o+ occupata
 					else if (occupiedCoords(allCoords)) {
 						//sq overata + laterali colorate di rosso
-						const overedSqNode = e.target;
+						const overedSqNode = e.currentTarget;
 						const topSqNodes = (() => {
 							//contiene elementi sq
 							let nodeList = [];
@@ -1252,14 +1252,14 @@ function dragDrop() {
 			const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
 			//lettera sq overato
 			const overedLetter = (() => {
-				const datac = e.target.dataset.coord;
+				const datac = e.currentTarget.dataset.coord;
 				return datac[0];
 			})();
 			//index lettera overed
 			const indexOveredL = letters.indexOf(overedLetter);
 			//number sq overato
 			const overedNumber = (() => {
-				const datac = e.target.dataset.coord;
+				const datac = e.currentTarget.dataset.coord;
 				return Number(datac.slice(1));
 			})();
 			//restituisce un array con nleft coordinate esistenti
@@ -1386,7 +1386,7 @@ function dragDrop() {
 					return Math.trunc((n - 1) / 2);
 				})();
 				//sq overata + laterali rimosso colore background
-				const overedSqNode = e.target;
+				const overedSqNode = e.currentTarget;
 				const leftSqNodes = (() => {
 					//contiene elementi sq
 					let nodeList = [];
@@ -1426,7 +1426,7 @@ function dragDrop() {
 					return Math.trunc((n - 1) / 2);
 				})();
 				//sq overata + laterali rimosso colore background
-				const overedSqNode = e.target;
+				const overedSqNode = e.currentTarget;
 				const topSqNodes = (() => {
 					//contiene elementi sq
 					let nodeList = [];
@@ -1470,14 +1470,14 @@ function dragDrop() {
 			const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
 			//lettera sq overato
 			const overedLetter = (() => {
-				const datac = e.target.dataset.coord;
+				const datac = e.currentTarget.dataset.coord;
 				return datac[0];
 			})();
 			//index lettera overed
 			const indexOveredL = letters.indexOf(overedLetter);
 			//number sq overato
 			const overedNumber = (() => {
-				const datac = e.target.dataset.coord;
+				const datac = e.currentTarget.dataset.coord;
 				return Number(datac.slice(1));
 			})();
 			//restituisce un array con nleft coordinate esistenti
@@ -1619,7 +1619,7 @@ function dragDrop() {
 					let allCoords = [];
 					coordsOnLeft(nOnLeft).forEach((coord) => allCoords.push(coord));
 					coordsOnRight(nOnRight).forEach((coord) => allCoords.push(coord));
-					allCoords.push(fromStringToCoord(e.target.dataset.coord));
+					allCoords.push(fromStringToCoord(e.currentTarget.dataset.coord));
 					//tutte coord libere
 					if (!occupiedCoords(allCoords)) {
 						//imposta direzione gameboard e chiama placeship
@@ -1630,7 +1630,7 @@ function dragDrop() {
 						);
 						dropped = true;
 						//ricava left per poi append
-						const overedSqNode = e.target;
+						const overedSqNode = e.currentTarget;
 						const leftSqNodes = (() => {
 							//contiene elementi sq
 							let nodeList = [];
@@ -1652,7 +1652,7 @@ function dragDrop() {
 					}
 				}
 				//rimuove colore background
-				const overedSqNode = e.target;
+				const overedSqNode = e.currentTarget;
 				const leftSqNodes = (() => {
 					//contiene elementi sq
 					let nodeList = [];
@@ -1697,7 +1697,7 @@ function dragDrop() {
 					coordsOnBottom(nOnBottom).length !== nOnBottom
 				) {
 					//sq overata + laterali colorate di rosso
-					const overedSqNode = e.target;
+					const overedSqNode = e.currentTarget;
 					const topSqNodes = (() => {
 						//contiene elementi sq
 						let nodeList = [];
@@ -1747,11 +1747,11 @@ function dragDrop() {
 					let allCoords = [];
 					coordsOnTop(nOnTop).forEach((coord) => allCoords.push(coord));
 					coordsOnBottom(nOnBottom).forEach((coord) => allCoords.push(coord));
-					allCoords.push(fromStringToCoord(e.target.dataset.coord));
+					allCoords.push(fromStringToCoord(e.currentTarget.dataset.coord));
 					//tutte coord libere
 					if (!occupiedCoords(allCoords)) {
 						//sq overata + laterali colorate di rosso
-						const overedSqNode = e.target;
+						const overedSqNode = e.currentTarget;
 						const topSqNodes = (() => {
 							//contiene elementi sq
 							let nodeList = [];
@@ -1795,7 +1795,7 @@ function dragDrop() {
 					//1o+ occupata
 					else if (occupiedCoords(allCoords)) {
 						//sq overata + laterali colorate di rosso
-						const overedSqNode = e.target;
+						const overedSqNode = e.currentTarget;
 						const topSqNodes = (() => {
 							//contiene elementi sq
 							let nodeList = [];
