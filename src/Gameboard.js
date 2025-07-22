@@ -74,7 +74,7 @@ class Gameboard {
 			return false;
 		}
 	}
-
+	//assegna navi con location casuali
 	placeRandom() {
 		this.ships = [];
 		//array con le lenght delle barche da piazzare

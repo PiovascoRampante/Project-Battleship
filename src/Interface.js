@@ -783,6 +783,8 @@ function showShipsPlaced() {
 		if (ship.sunk) {
 			image.style.filter = "brightness(10%)";
 		}
+		//image non draggable
+		image.draggable = false
 	});
 }
 
