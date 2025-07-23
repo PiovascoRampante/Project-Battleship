@@ -1094,12 +1094,321 @@ function dragDrop() {
 						);
 					}
 				}
-			} else if (evenOdd === "odd" && shipDirection === "vertical") {
+			}
+			else if (evenOdd === "odd" && shipDirection === "vertical") {
 				const nOnTop = (() => {
 					return Math.trunc((n - 1) / 2);
 				})();
 				const nOnBottom = (() => {
 					return Math.trunc((n - 1) / 2);
+				})();
+				//almeno 1 lato non ha lunghezza attesa (fuori table)
+				if (
+					coordsOnTop(nOnTop).length !== nOnTop ||
+					coordsOnBottom(nOnBottom).length !== nOnBottom
+				) {
+					//sq overata + laterali colorate di rosso
+					const overedSqNode = e.currentTarget;
+					const topSqNodes = (() => {
+						//contiene elementi sq
+						let nodeList = [];
+						//contiene coordinate
+						const aCoords = coordsOnTop(nOnTop);
+						//contiene stringhe
+						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+						//pusha nodo in nodelist
+						aStrings.forEach((string) => {
+							const node = document.querySelector(
+								`div[data-coord="${string}"]`
+							);
+							nodeList.push(node);
+						});
+						return nodeList;
+					})();
+					const bottomSqNodes = (() => {
+						//contiene elementi sq
+						let nodeList = [];
+						//contiene coordinate
+						const aCoords = coordsOnBottom(nOnBottom);
+						//contiene stringhe
+						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+						//pusha nodo in nodelist
+						aStrings.forEach((string) => {
+							const node = document.querySelector(
+								`div[data-coord="${string}"]`
+							);
+							nodeList.push(node);
+						});
+						return nodeList;
+					})();
+					overedSqNode.style.background = "rgba(255, 0, 0, 0.5)";
+					topSqNodes.forEach(
+						(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+					);
+					bottomSqNodes.forEach(
+						(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+					);
+				}
+				//entrambi lenght attesa
+				else if (
+					coordsOnTop(nOnTop).length === nOnTop &&
+					coordsOnBottom(nOnBottom).length === nOnBottom
+				) {
+					//crea un array con tutte coord
+					let allCoords = [];
+					coordsOnTop(nOnTop).forEach((coord) => allCoords.push(coord));
+					coordsOnBottom(nOnBottom).forEach((coord) => allCoords.push(coord));
+					allCoords.push(fromStringToCoord(e.currentTarget.dataset.coord));
+					//tutte coord libere
+					if (!occupiedCoords(allCoords)) {
+						//sq overata + laterali colorate di rosso
+						const overedSqNode = e.currentTarget;
+						const topSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnTop(nOnTop);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						const bottomSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnBottom(nOnBottom);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						overedSqNode.style.background = "rgba(9, 255, 0, 0.5)";
+						topSqNodes.forEach(
+							(node) => (node.style.background = "rgba(9, 255, 0, 0.5)")
+						);
+						bottomSqNodes.forEach(
+							(node) => (node.style.background = "rgba(9, 255, 0, 0.5)")
+						);
+					}
+					//1o+ occupata
+					else if (occupiedCoords(allCoords)) {
+						//sq overata + laterali colorate di rosso
+						const overedSqNode = e.currentTarget;
+						const topSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnTop(nOnTop);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						const bottomSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnBottom(nOnBottom);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						overedSqNode.style.background = "rgba(255, 0, 0, 0.5)";
+						topSqNodes.forEach(
+							(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+						);
+						bottomSqNodes.forEach(
+							(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+						);
+					}
+				}
+			}
+			else if (evenOdd === "even" && shipDirection === "horizontal") {
+				const nOnLeft = (() => {
+					return Math.round((n - 1) / 3 * 1);
+				})();
+				const nOnRight = (() => {
+					return Math.round((n - 1) / 3 * 2);
+				})();
+				//almeno 1 lato non ha lunghezza attesa (fuori table)
+				if (
+					coordsOnLeft(nOnLeft).length !== nOnLeft ||
+					coordsOnRight(nOnRight).length !== nOnRight
+				) {
+					//sq overata + laterali colorate di rosso
+					const overedSqNode = e.currentTarget;
+					const leftSqNodes = (() => {
+						//contiene elementi sq
+						let nodeList = [];
+						//contiene coordinate
+						const aCoords = coordsOnLeft(nOnLeft);
+						//contiene stringhe
+						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+						//pusha nodo in nodelist
+						aStrings.forEach((string) => {
+							const node = document.querySelector(
+								`div[data-coord="${string}"]`
+							);
+							nodeList.push(node);
+						});
+						return nodeList;
+					})();
+					const rightSqNodes = (() => {
+						//contiene elementi sq
+						let nodeList = [];
+						//contiene coordinate
+						const aCoords = coordsOnRight(nOnRight);
+						//contiene stringhe
+						const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+						//pusha nodo in nodelist
+						aStrings.forEach((string) => {
+							const node = document.querySelector(
+								`div[data-coord="${string}"]`
+							);
+							nodeList.push(node);
+						});
+						return nodeList;
+					})();
+					overedSqNode.style.background = "rgba(255, 0, 0, 0.5)";
+					leftSqNodes.forEach(
+						(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+					);
+					rightSqNodes.forEach(
+						(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+					);
+				}
+				//entrambi lengt attesa
+				else if (
+					coordsOnLeft(nOnLeft).length === nOnLeft ||
+					coordsOnRight(nOnRight) === nOnRight
+				) {
+					//crea un array con tutte coord
+					let allCoords = [];
+					coordsOnLeft(nOnLeft).forEach((coord) => allCoords.push(coord));
+					coordsOnRight(nOnRight).forEach((coord) => allCoords.push(coord));
+					allCoords.push(fromStringToCoord(e.currentTarget.dataset.coord));
+					//tutte coord libere
+					if (!occupiedCoords(allCoords)) {
+						//sq overata + laterali colorate di rosso
+						const overedSqNode = e.currentTarget;
+						const leftSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnLeft(nOnLeft);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						const rightSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnRight(nOnRight);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						overedSqNode.style.background = "rgba(9, 255, 0, 0.5)";
+						leftSqNodes.forEach(
+							(node) => (node.style.background = "rgba(9, 255, 0, 0.5)")
+						);
+						rightSqNodes.forEach(
+							(node) => (node.style.background = "rgba(9, 255, 0, 0.5)")
+						);
+					}
+					//1o+ occupata
+					else if (occupiedCoords(allCoords)) {
+						//sq overata + laterali colorate di rosso
+						const overedSqNode = e.currentTarget;
+						const leftSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnLeft(nOnLeft);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						const rightSqNodes = (() => {
+							//contiene elementi sq
+							let nodeList = [];
+							//contiene coordinate
+							const aCoords = coordsOnRight(nOnRight);
+							//contiene stringhe
+							const aStrings = aCoords.map((coord) => fromCoordToString(coord));
+							//pusha nodo in nodelist
+							aStrings.forEach((string) => {
+								const node = document.querySelector(
+									`div[data-coord="${string}"]`
+								);
+								nodeList.push(node);
+							});
+							return nodeList;
+						})();
+						overedSqNode.style.background = "rgba(255, 0, 0, 0.5)";
+						leftSqNodes.forEach(
+							(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+						);
+						rightSqNodes.forEach(
+							(node) => (node.style.background = "rgba(255, 0, 0, 0.5)")
+						);
+					}
+				}
+			}
+			else if (evenOdd === "even" && shipDirection === "vertical") {
+				const nOnTop = (() => {
+					return Math.round((n - 1) / 3 * 1);
+				})();
+				const nOnBottom = (() => {
+					return Math.round((n - 1) / 3 * 2);
 				})();
 				//almeno 1 lato non ha lunghezza attesa (fuori table)
 				if (
