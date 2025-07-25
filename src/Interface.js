@@ -522,6 +522,8 @@ function gameConPlacement() {
 	//btscontainer iconscontainer
 	const btsContainer = document.createElement("div");
 	btsContainer.id = "btsContainer";
+	btsContainer.style.display = "flex"
+	btsContainer.style.flexDirection = "column"
 	const iconsContainer = document.createElement("div");
 	iconsContainer.id = "iconsContainer";
 	iconsContainer.style.display = "flex";
@@ -529,7 +531,7 @@ function gameConPlacement() {
 		gameContainer.dataset.direction === "horizontal" ? "column" : "row";
 	iconsContainer.style.justifyContent = "start";
 	iconsContainer.style.alignContent = "start";
-
+	//appesi
 	rtSide.appendChild(btsContainer);
 	rtSide.appendChild(iconsContainer);
 	//2 buttons
