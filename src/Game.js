@@ -10,10 +10,14 @@ class Game {
 			if (players === 1) { return new Enemy() }
 			else if (players === 2) { return new Player() }
 		})()
-		this.turn = (() => {
-			return Math.random() < 0.5 ? "player1" : "player2";
-		})();
+		this.turn = "player1"
 	}
+
+	radomTurn() {
+		this.turn = Math.random() < 0.5 ? "player1" : "player2";
+
+	}
+
 	changeTurn() {
 		// if (game.player.gameboard.fleetDestroyed()) {
 
