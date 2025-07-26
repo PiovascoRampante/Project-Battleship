@@ -1,7 +1,7 @@
 export { appendTables, displayTables, cleanGameContainer, gameConPlacement };
-import { launchDialogPlayer } from "./tools.js";
+import { launchDialogNewGame } from "./tools.js";
 import { Enemy, Player } from "./Player.js";
-import { game } from "./main.js";
+import { game } from "./tools.js";
 
 import hit from "./icon/hit.gif";
 import miss from "./icon/miss.png";
@@ -25,7 +25,7 @@ function btStartNwG() {
 	document.body.insertBefore(btStartNwG, document.body.children[1]);
 	//elistener
 	btStartNwG.addEventListener("click", () => {
-		launchDialogPlayer();
+		launchDialogNewGame();
 	});
 
 }

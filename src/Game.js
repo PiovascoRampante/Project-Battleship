@@ -1,5 +1,4 @@
 import { Enemy, Player } from "./Player.js";
-import { game } from "./main.js";
 import { launchModal } from "./tools.js";
 export { Game };
 

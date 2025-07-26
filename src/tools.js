@@ -1,7 +1,7 @@
-import { game } from "./main.js";
 import { Enemy, Player } from "./Player.js";
 import { displayTables, cleanGameContainer, gameConPlacement } from "./Interface.js"
-export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchModal, launchDialogPlayer };
+import { Game } from "./Game.js";
+export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchModal, launchDialogNewGame, game};
 
 function cFormCheck(coord) {
     if (
@@ -295,7 +295,7 @@ function launchModal(winner) {
     modal.showModal()
 }
 
-function launchDialogPlayer() {
+function launchDialogNewGame() {
     const modal = document.createElement("dialog")
     document.body.appendChild(modal)
     const playerMsg = document.createElement("p")
@@ -310,20 +310,20 @@ function launchDialogPlayer() {
     bP1.textContent = "1 P"
     bP2.textContent = "2 P"
     bP1.addEventListener("click", () => {
-        //COSE  
+        game = new Game(1)
         modal.close()
         gameConPlacement()
     })
     bP2.addEventListener("click", () => {
-        //COSE
+        game = new Game(2)
         modal.close()
-        cleanGameContainer()
+        //pass
     })
 
     modal.showModal()
 }
 
-
+let game
 
 
 

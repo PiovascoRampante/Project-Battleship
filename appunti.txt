@@ -5,7 +5,6 @@ dialog modale
   2 player  assegna a game new Game 2
   chiusa dialog chiama cleanGameContainer
 
-*game creato con turn random
 
 tasto ready
   se p2===enemy

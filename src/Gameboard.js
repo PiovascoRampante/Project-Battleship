@@ -1,4 +1,4 @@
-import { game } from "./main.js";
+import { game } from "./tools.js";
 import { Ship } from "./Ship.js";
 import { allCoords, nextAround, nextLtNextRt, nextTpNextBt } from "./tools.js";
 export { Gameboard };
