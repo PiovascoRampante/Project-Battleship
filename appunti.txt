@@ -1,75 +1,62 @@
-tasto start al centro schermo avvia modale
+tasto start new game avvia dialogmodale
 
 dialog modale
-  1 player
-  2 player
-  chiusa dialog modale deve svuotare gamecontainer
+  1 player  assegna a game new Game 1
+  2 player  assegna a game new Game 2
+  chiusa dialog chiama cleanGameContainer
 
-funzione clearContainer
+*game creato con turn random
 
-
-
-
-
-
-
-funzione crea container x assegnazione navi
-    left side-> table
-    right side-> tasto assegna random, assegna casualmente le restanti navi
-                tasto ruota, cambia direzione ship
-                icone navi ordine descrescente
-                icone trascinate dag and drop
-
+tasto ready
+  se p2===enemy
+    chiama cleanGameContainer 
+      piazza a caso navy enemy
+      monta interfaccia gioco
+      turno random
+      se turn enemy fa attackPlayer<
+  se p2===player && turn p1
+      chiede pass p1
+      chiama cleanGameContainer
+      cambia turno 
+      interfaccia per piazzare navi
+  se p2===player && turn p2
+      chiede pass p2
+      chiama cleanGameContainer
+      turno random
+      monta interfaccia gioco
 
 
   -1player
-      a sinistra board player1,
-      a destra  tasto assegna random, assegna casualmente le restanti navi
-                tasto ruota, cambia direzione ship
-                icone navi ordine descrescente
-                icone trascinate dag and drop
-      navi enemy random          
-      quando navi player messe,mostra board enemy
-
-
-
+      monta interfaccia per piazzare navi
+        piazzate tutte navi appare/effetto tasto ready
+               
   -2player
-      sceglire pass p1 e pass p2 
-      chiede pass p1
+      -sceglire pass p1 e pass p2 
+      -chiede pass p1
         corretta
-                a sinistra board player1,
-                a destra  tasto assegna random, assegna casualmente le restanti navi
-                tasto ruota, cambia direzione ship
-                icone navi ordine descrescente
-                icone trascinate dag and drop
-        quando navi player1 messe
-      chiede pass p2
+        interfaccia piazza nazi
+        tasto ready
+      -chiede pass p2
         corretta
-                a sinistra board player2
-                a destra  tasto assegna random, assegna casualmente le restanti navi
-                tasto ruota, cambia direzione ship
-                icone navi ordine descrescente
-                icone trascinate dag and drop
-        quando navi p2 messe
-      game ha un turno random
+        interfaccia piazza nazi
+        tasto ready
+
       quando turno p1 chiede pass,mostra board p1,p1 attacca,timer 2 secondi poi cambia turno
       quando turno p2 chiede pass,mostra board p2,p2 attacca,timer 2 secondi poi cambia turno
      
 
+gameConPlacement ha tasto autoplace,e funzioni event,basate su turn...
+  quando game turn===p2,è enemy è un problema
+  *game turn inizializzato a p1 per settare.
+  poi chiamata per assegnare random
+
+
   voglio 3 tipi di gamecontainer
-    
-    gamecontainer contiene sempre ltSide rtSide  
-    
-    gamecontainer per disporre navi
+        
+    gamecontainer per disporre navi utile per salvare coordiate occupate da navi stop
 
-    gamecontainer table p1 a sinistra e hit miss sunk p2 a destra
-    gamecontainer table p2 a sinistra e hit miss sunk p1 a destra
+    gamecontainer gioco
 
-    gamecontainer table p1 a sinistra e hit miss sunk enemy a destra
-
-    container per disposizione navi utile per salvare coordiate occupate da nai stop
-
-    poi avute tutte le posizioni
     se p1 p2
       in base al turno cè visualizzazione
       di left con navi possessore  turno
@@ -77,46 +64,14 @@ funzione crea container x assegnazione navi
 
     se p1 enemy
       sempre 
-      left con navi possessore  turno
-      left con hit miss sunk fatti
-
-
-
-
-
-
-
-
-
-
+      left con navi possessore  turno + hit miss sunk fatti da enemy
+      right con hit miss sunk fatti
 
   start new game
-
-
-tasto random completa posizione
-tasto cambia direzione navi da mettere
-
-quando posiziona nave a mano 
-  scompare enemy board
-  al posto di enemy board ci sono icone navi da posizionare quando posizionate scompaiono
-  navi cambiano di orientamento in base al tasto
-  appaiono in ordine decrescente
-  si trascinano
-
-quando finite navi da posizonare si vede enemy table
-
-
-
-
 
 1 player crea game con 1 player e 1 enemy
 
 2 player crea game con 2 player
-
-
-quando crea gam si determina il turno 
-  in base al turno fara posizionare prima il p1 o il p2 
-
 
 
 cambio direzione porta a cambio flex direction nel contenitore icone ed anche 
@@ -179,12 +134,7 @@ DRAG AND DROP
     -se  non disponibile
             appende immagine "rossa" dalla prima cella sinistra cursore 50% trasparente
 
-n pari
 
-nleft = n-1 /3 *1,approssimato   
-nright = n-1/3  *2,approssimato
 
-n2  nl 0 nr 1
-n4  nl 1 nr 2
 
-n3 nl 2
+
