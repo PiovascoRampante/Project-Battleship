@@ -16,15 +16,20 @@ import ship4v from "./icon/ship4v.png";
 import ship5o from "./icon/ship5o.png";
 import ship5v from "./icon/ship5v.png";
 
-//se c'è bt start da elistener
-(() => {
-	if (document.querySelector("#btStart")) {
-		const btStart = document.querySelector("#btStart");
-		btStart.addEventListener("click", () => {
-			launchDialogPlayer();
-		});
-	}
-})();
+//bt start new game
+function btStartNwG() {
+	const btStartNwG = document.createElement("button")
+	btStartNwG.textContent = "Start new game"
+	btStartNwG.id = "btStartNwG"
+	//appende comw 2°child nel body
+	document.body.insertBefore(btStartNwG, document.body.children[1]);
+	//elistener
+	btStartNwG.addEventListener("click", () => {
+		launchDialogPlayer();
+	});
+
+}
+btStartNwG()
 
 function showShips(player) {
 	if (player instanceof Player) {
