@@ -1,4 +1,4 @@
-export { appendTables, displayTables, cleanGameContainer, gameConPlacement, gameConGame };
+export { appendTables, refreshTables, cleanGameContainer, gameConPlacement, gameConGame };
 import { launchDialogNewGame, readyF } from "./tools.js";
 import { Enemy, Player } from "./Player.js";
 import { game } from "./tools.js";
@@ -478,19 +478,20 @@ function enemyTableInteraction() {
 					//chiama attacco enemy
 					game.player2.gameboard.attackPlayer();
 					//chiamata  aggiornamento display
-					displayTables();
+					console.log(game.turn)
+					gameConGame();
+					console.log(game.turn)
 				});
 			}
 		});
 	}
 }
 
-function displayTables() {
-	//appendTables();
+function refreshTables() {
+	gameConGame();
 	showMiss()
 	showShips()
 	showHit()
-
 	enemyTableInteraction();
 }
 //svuota gamec

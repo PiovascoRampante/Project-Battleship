@@ -2,7 +2,7 @@ import { Game } from "./Game.js";
 import { Gameboard } from "./Gameboard.js";
 import { Ship } from "./Ship.js";
 import { Player, Enemy } from "./Player.js";
-import { createTable, displayTables, appendTables } from "./Interface.js";
+import { createTable, refreshTables, appendTables } from "./Interface.js";
 
 
 import "./css/modal.css"

@@ -1,5 +1,5 @@
 import { Enemy, Player } from "./Player.js";
-import { launchModal } from "./tools.js";
+import { game, launchWinnerDialog } from "./tools.js";
 export { Game };
 
 class Game {
@@ -16,17 +16,17 @@ class Game {
 		this.turn = Math.random() < 0.5 ? "player1" : "player2";
 
 	}
-
+	//cambia turno,check winner,winner dialog
 	changeTurn() {
-		// if (game.player.gameboard.fleetDestroyed()) {
-
-		// 	launchModal("Enemy")
-		// }
-		// else if (game.enemy.gameboard.fleetDestroyed()) {
-		// 	launchModal("Player")
-		// }
-		// else {
-		this.turn = this.turn === "player" ? "player1" : "player2"
-		//}
+		if (game.player1.gameboard.fleetDestroyed()) {
+			let p2 = game.player2 instanceof Enemy ? "Enemy" : "player2"
+			launchWinnerDialog(`${p2}`)
+		}
+		else if (game.player2.gameboard.fleetDestroyed()) {
+			launchWinnerDialog("Player1")
+		}
+		else {
+			this.turn = this.turn === "player2" ? "player1" : "player2"
+		}
 	}
 }

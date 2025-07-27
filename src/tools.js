@@ -1,7 +1,7 @@
 import { Enemy, Player } from "./Player.js";
-import { displayTables, cleanGameContainer, gameConPlacement, gameConGame } from "./Interface.js"
+import { refreshTables, cleanGameContainer, gameConPlacement, gameConGame } from "./Interface.js"
 import { Game } from "./Game.js";
-export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchModal, launchDialogNewGame, game, readyF };
+export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchWinnerDialog, launchDialogNewGame, game, readyF };
 
 function cFormCheck(coord) {
     if (
@@ -261,8 +261,12 @@ function nextAround(coord) {
     }
 }
 
-function launchModal(winner) {
+function launchWinnerDialog(winner) {
     const modal = document.createElement("dialog")
+    modal.addEventListener("close", () => {
+        modal.remove()
+    })
+
     document.body.appendChild(modal)
     const winMsg = document.createElement("p")
     modal.appendChild(winMsg)
@@ -278,18 +282,12 @@ function launchModal(winner) {
     btContainer.appendChild(bNo)
     bYes.textContent = "yes"
     bNo.textContent = "no"
-    bNo.addEventListener("click", () => { modal.close() })
-    bYes.addEventListener("click", () => {
-        game.player = new Player()
-        game.enemy = new Enemy()
-        game.player.gameboard.randomandomShips();
-        game.enemy.gameboard.randomandomShips();
-        if (game.turn === "enemy") {
-            game.enemy.gameboard.attackPlayer()
-        }
-        displayTables(game.player, game.enemy);
+    bNo.addEventListener("click", () => {
         modal.close()
-
+    })
+    bYes.addEventListener("click", () => {
+        launchDialogNewGame()
+        modal.close()
     })
 
     modal.showModal()
@@ -340,7 +338,7 @@ function readyF() {
         //cambia turno 
         //chiama gameconplacement
         //dialog chiede pass p2
-        
+
     }
     else if (game.player2 instanceof Player && game.turn === "player2") {
         //se navi p2 piazzate
