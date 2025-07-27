@@ -1,7 +1,7 @@
 import { Enemy, Player } from "./Player.js";
-import { displayTables, cleanGameContainer, gameConPlacement } from "./Interface.js"
+import { displayTables, cleanGameContainer, gameConPlacement, gameConGame } from "./Interface.js"
 import { Game } from "./Game.js";
-export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchModal, launchDialogNewGame, game};
+export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchModal, launchDialogNewGame, game, readyF };
 
 function cFormCheck(coord) {
     if (
@@ -321,6 +321,32 @@ function launchDialogNewGame() {
     })
 
     modal.showModal()
+}
+
+function readyF() {
+    if (game.player2 instanceof Enemy) {
+        cleanGameContainer()
+        //piazza a caso navy enemy
+        game.player2.gameboard.placeRandom()
+        //monta interfaccia gioco
+        gameConGame()
+        //turno random
+        game.randomTurn()
+        //se turn enemy fa attackPlayer
+        if (game.turn === "player2") { game.player2.attackPlayer() }
+    }
+    else if (game.player2 instanceof Player && game.turn === "player1") {
+        //se navi p1 piazzate
+        //cambia turno 
+        //chiama gameconplacement
+        //dialog chiede pass p2
+        
+    }
+    else if (game.player2 instanceof Player && game.turn === "player2") {
+        //se navi p2 piazzate
+        //turno random
+        //chiama gamecongame
+    }
 }
 
 let game

@@ -1,5 +1,5 @@
-export { appendTables, displayTables, cleanGameContainer, gameConPlacement };
-import { launchDialogNewGame } from "./tools.js";
+export { appendTables, displayTables, cleanGameContainer, gameConPlacement, gameConGame };
+import { launchDialogNewGame, readyF } from "./tools.js";
 import { Enemy, Player } from "./Player.js";
 import { game } from "./tools.js";
 
@@ -499,14 +499,14 @@ function displayTables(player, enemy) {
 
 	enemyBoardInteraction();
 }
-
+//svuota gamec
 function cleanGameContainer() {
 	const gameContainer = document.querySelector(".gameContainer");
 	while (gameContainer.firstChild) {
 		gameContainer.removeChild(gameContainer.firstChild);
 	}
 }
-
+//appende ui per piazzare ship
 function gameConPlacement() {
 	//CONTIENE TUTTE REGOLE CSS DEL COMPONENTE
 	//svuota gamecontainer
@@ -2135,4 +2135,36 @@ function fromStringToCoord(string) {
 //prende una coord e restituisce la strina
 function fromCoordToString(coord) {
 	return coord[0] + coord[1];
+}
+
+//button ready
+function btReady() {
+	const btReady = document.createElement("button")
+	btReady.id = "btReady"
+	btReady.textContent = "Ready!"
+	btReady.addEventListener("click", readyF)
+	document.body.appendChild(btReady)
+}
+btReady()
+//appende ui di gioco
+function gameConGame() {
+	//CONTIENE TUTTE REGOLE CSS DEL COMPONENTE
+	//svuota gamecontainer
+	cleanGameContainer();
+	//ltside rtside
+	const ltSide = document.createElement("div");
+	ltSide.id = "ltSide";
+	const rtSide = document.createElement("div");
+	rtSide.id = "rtSide";
+	const gameContainer = document.querySelector(".gameContainer");
+	gameContainer.appendChild(ltSide);
+	gameContainer.appendChild(rtSide);
+	//table player
+	const ptable = createTable();
+	ptable.id = "playerTable"
+	ltSide.appendChild(ptable);
+	//table enemy
+	const etable = createTable();
+	etable.id = "enemyTable"
+	rtSide.appendChild(etable);
 }
