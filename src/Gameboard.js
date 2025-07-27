@@ -444,9 +444,5 @@ class Gameboard {
 			purifiedCoords[Math.floor(Math.random() * purifiedCoords.length)];
 		//chiama received attack con coordinata estratta
 		game.player.gameboard.receiveAttack(drawnCoord);
-		//console log
-		console.log("possibleCs", possibleCs);
-		console.log("purifiedCoords", purifiedCoords);
-		console.log("drawnCoord", drawnCoord);
 	}
 }

@@ -12,7 +12,7 @@ class Game {
 		this.turn = "player1"
 	}
 
-	radomTurn() {
+	randomTurn() {
 		this.turn = Math.random() < 0.5 ? "player1" : "player2";
 
 	}
