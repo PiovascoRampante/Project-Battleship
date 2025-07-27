@@ -31,11 +31,130 @@ function btStartNwG() {
 }
 btStartNwG()
 
-function showShips(player) {
-	if (player instanceof Player) {
-		player.gameboard.ships.forEach((ship) => {
+function showShips() {
+	//mostra navi
+	game.player1.gameboard.ships.forEach((ship) => {
+		const image = document.createElement("img");
+		const table = document.querySelector("#playerTable");
+		table.appendChild(image);
+		//restituisce direzione ship
+		function checkDirection(ship) {
+			if (ship.location[0][0] === ship.location[1][0]) {
+				return "vertical";
+			} else if (ship.location[0][1] === ship.location[1][1]) {
+				return "horizontal";
+			}
+		}
+		//in base a length e direzione carica src immagine
+		function chooseImage() {
+			const shipDirection = checkDirection(ship);
+			switch (ship.length) {
+				case 2:
+					if (shipDirection === "vertical") {
+						image.src = ship2v;
+					} else if (shipDirection === "horizontal") {
+						image.src = ship2o;
+					}
+
+					break;
+				case 3:
+					if (shipDirection === "vertical") {
+						image.src = ship3v;
+					} else if (shipDirection === "horizontal") {
+						image.src = ship3o;
+					}
+					break;
+				case 4:
+					if (shipDirection === "vertical") {
+						image.src = ship4v;
+					} else if (shipDirection === "horizontal") {
+						image.src = ship4o;
+					}
+					break;
+				case 5:
+					if (shipDirection === "vertical") {
+						image.src = ship5v;
+					} else if (shipDirection === "horizontal") {
+						image.src = ship5o;
+					}
+					break;
+			}
+		}
+
+		//restituisce numeri gridline dell'area da assegnare alla nave
+		function calculateArea(ship) {
+			const startCoord = ship.location[0];
+			const endCoord = ship.location[ship.location.length - 1];
+
+			//restituisce gridlines di una coordinata
+			function fromCoordToLines(coord) {
+				const letters = {
+					a: ["2", "3"],
+					b: ["3", "4"],
+					c: ["4", "5"],
+					d: ["5", "6"],
+					e: ["6", "7"],
+					f: ["7", "8"],
+					g: ["8", "9"],
+					h: ["9", "10"],
+					i: ["10", "11"],
+					j: ["11", "12"],
+				};
+				const numbers = {
+					1: ["2", "3"],
+					2: ["3", "4"],
+					3: ["4", "5"],
+					4: ["5", "6"],
+					5: ["6", "7"],
+					6: ["7", "8"],
+					7: ["8", "9"],
+					8: ["9", "10"],
+					9: ["10", "11"],
+					10: ["11", "12"],
+				};
+				let lines = [];
+				lines.push(numbers[coord[1]][0]); //row start
+				lines.push(letters[coord[0]][0]); //column-start
+				lines.push(numbers[coord[1]][1]); //row-end
+				lines.push(letters[coord[0]][1]); //column-end
+				return lines;
+			}
+			//grid-area: row-start / column-start / row-end / column-end;
+
+			//restituisce gridlines di che occuperà la nave
+			function fromLinesToMacroL() {
+				let startLines = fromCoordToLines(startCoord);
+				let endLines = fromCoordToLines(endCoord);
+
+				let macroL = [
+					Math.min(startLines[0], endLines[0]), // Min row-start
+					Math.min(startLines[1], endLines[1]), // Min col-start
+					Math.max(startLines[2], endLines[2]), // Max row-end
+					Math.max(startLines[3], endLines[3]), // Max col-end
+				];
+				return macroL;
+			}
+
+			return fromLinesToMacroL();
+		}
+
+		chooseImage();
+		//assegna grid area e trasforma da array con numeri a stringa corretta
+		image.style.gridArea = calculateArea(ship)
+			.toString()
+			.replaceAll(",", "/");
+		image.style.width = "100%";
+		image.style.height = "100%";
+		//offusca se affondata
+		if (ship.sunk) {
+			image.style.filter = "brightness(10%)";
+		}
+	});
+	//mostra solo navi affondate
+	game.player2.gameboard.ships.forEach((ship) => {
+		if (ship.sunk) {
 			const image = document.createElement("img");
-			const table = document.querySelector("#playerBoard .table");
+			const table = document.querySelector("#enemyTable");
 			table.appendChild(image);
 			//restituisce direzione ship
 			function checkDirection(ship) {
@@ -149,128 +268,9 @@ function showShips(player) {
 			if (ship.sunk) {
 				image.style.filter = "brightness(10%)";
 			}
-		});
-	} else if (player instanceof Enemy) {
-		player.gameboard.ships.forEach((ship) => {
-			if (ship.sunk) {
-				const image = document.createElement("img");
-				const table = document.querySelector("#enemyBoard .table");
-				table.appendChild(image);
-				//restituisce direzione ship
-				function checkDirection(ship) {
-					if (ship.location[0][0] === ship.location[1][0]) {
-						return "vertical";
-					} else if (ship.location[0][1] === ship.location[1][1]) {
-						return "horizontal";
-					}
-				}
-				//in base a length e direzione carica src immagine
-				function chooseImage() {
-					const shipDirection = checkDirection(ship);
-					switch (ship.length) {
-						case 2:
-							if (shipDirection === "vertical") {
-								image.src = ship2v;
-							} else if (shipDirection === "horizontal") {
-								image.src = ship2o;
-							}
+		}
+	});
 
-							break;
-						case 3:
-							if (shipDirection === "vertical") {
-								image.src = ship3v;
-							} else if (shipDirection === "horizontal") {
-								image.src = ship3o;
-							}
-							break;
-						case 4:
-							if (shipDirection === "vertical") {
-								image.src = ship4v;
-							} else if (shipDirection === "horizontal") {
-								image.src = ship4o;
-							}
-							break;
-						case 5:
-							if (shipDirection === "vertical") {
-								image.src = ship5v;
-							} else if (shipDirection === "horizontal") {
-								image.src = ship5o;
-							}
-							break;
-					}
-				}
-
-				//restituisce numeri gridline dell'area da assegnare alla nave
-				function calculateArea(ship) {
-					const startCoord = ship.location[0];
-					const endCoord = ship.location[ship.location.length - 1];
-
-					//restituisce gridlines di una coordinata
-					function fromCoordToLines(coord) {
-						const letters = {
-							a: ["2", "3"],
-							b: ["3", "4"],
-							c: ["4", "5"],
-							d: ["5", "6"],
-							e: ["6", "7"],
-							f: ["7", "8"],
-							g: ["8", "9"],
-							h: ["9", "10"],
-							i: ["10", "11"],
-							j: ["11", "12"],
-						};
-						const numbers = {
-							1: ["2", "3"],
-							2: ["3", "4"],
-							3: ["4", "5"],
-							4: ["5", "6"],
-							5: ["6", "7"],
-							6: ["7", "8"],
-							7: ["8", "9"],
-							8: ["9", "10"],
-							9: ["10", "11"],
-							10: ["11", "12"],
-						};
-						let lines = [];
-						lines.push(numbers[coord[1]][0]); //row start
-						lines.push(letters[coord[0]][0]); //column-start
-						lines.push(numbers[coord[1]][1]); //row-end
-						lines.push(letters[coord[0]][1]); //column-end
-						return lines;
-					}
-					//grid-area: row-start / column-start / row-end / column-end;
-
-					//restituisce gridlines di che occuperà la nave
-					function fromLinesToMacroL() {
-						let startLines = fromCoordToLines(startCoord);
-						let endLines = fromCoordToLines(endCoord);
-
-						let macroL = [
-							Math.min(startLines[0], endLines[0]), // Min row-start
-							Math.min(startLines[1], endLines[1]), // Min col-start
-							Math.max(startLines[2], endLines[2]), // Max row-end
-							Math.max(startLines[3], endLines[3]), // Max col-end
-						];
-						return macroL;
-					}
-
-					return fromLinesToMacroL();
-				}
-
-				chooseImage();
-				//assegna grid area e trasforma da array con numeri a stringa corretta
-				image.style.gridArea = calculateArea(ship)
-					.toString()
-					.replaceAll(",", "/");
-				image.style.width = "100%";
-				image.style.height = "100%";
-				//offusca se affondata
-				if (ship.sunk) {
-					image.style.filter = "brightness(10%)";
-				}
-			}
-		});
-	}
 }
 
 function createTable() {
@@ -334,119 +334,116 @@ function appendTables() {
 	}
 }
 
-function showMiss(player) {
-	if (player instanceof Player) {
-		player.gameboard.miss.forEach((coord) => {
-			//select square
-			const sqDataCoord = coord.toString().replace(",", "");
-			const sq = document.querySelector(
-				`#playerBoard [data-coord="${sqDataCoord}"]`
-			);
-			//crea image
-			const image = document.createElement("img");
-			//append image
-			sq.appendChild(image);
-			//square rule
-			sq.style.position = "relative";
-			//image rules
-			image.src = miss;
-			image.style.width = "90%";
-			image.style.height = "90%";
-			image.style.position = "absolute";
-			image.style.top = "50%";
-			image.style.left = "50%";
-			image.style.transform = "translate(-50%, -50%)";
-		});
-	} else if (player instanceof Enemy) {
-		player.gameboard.miss.forEach((coord) => {
-			//select square
-			const sqDataCoord = coord.toString().replace(",", "");
-			const sq = document.querySelector(
-				`#enemyBoard [data-coord="${sqDataCoord}"]`
-			);
-			//crea image
-			const image = document.createElement("img");
-			//append image
-			sq.appendChild(image);
-			//square rule
-			sq.style.position = "relative";
-			//image rules
-			image.src = miss;
-			image.style.width = "90%";
-			image.style.height = "90%";
-			image.style.position = "absolute";
-			image.style.top = "50%";
-			image.style.left = "50%";
-			image.style.transform = "translate(-50%, -50%)";
-		});
-	}
+function showMiss() {
+	//
+	game.player1.gameboard.miss.forEach((coord) => {
+		//select square
+		const sqDataCoord = coord.toString().replace(",", "");
+		const sq = document.querySelector(
+			`#playerTable [data-coord="${sqDataCoord}"]`
+		);
+		//crea image
+		const image = document.createElement("img");
+		//append image
+		sq.appendChild(image);
+		//square rule
+		sq.style.position = "relative";
+		//image rules
+		image.src = miss;
+		image.style.width = "90%";
+		image.style.height = "90%";
+		image.style.position = "absolute";
+		image.style.top = "50%";
+		image.style.left = "50%";
+		image.style.transform = "translate(-50%, -50%)";
+	});
+	//
+	game.player2.gameboard.miss.forEach((coord) => {
+		//select square
+		const sqDataCoord = coord.toString().replace(",", "");
+		const sq = document.querySelector(
+			`#enemyTable [data-coord="${sqDataCoord}"]`
+		);
+		//crea image
+		const image = document.createElement("img");
+		//append image
+		sq.appendChild(image);
+		//square rule
+		sq.style.position = "relative";
+		//image rules
+		image.src = miss;
+		image.style.width = "90%";
+		image.style.height = "90%";
+		image.style.position = "absolute";
+		image.style.top = "50%";
+		image.style.left = "50%";
+		image.style.transform = "translate(-50%, -50%)";
+	});
+
 }
 
-function showHit(player) {
-	if (player instanceof Player) {
-		player.gameboard.ships.forEach((ship) => {
-			if (ship.hitsTaken.length > 0 && !ship.sunk) {
-				ship.hitsTaken.forEach((coord) => {
-					//select square
-					const sqDataCoord = coord.toString().replace(",", "");
-					const sq = document.querySelector(
-						`#playerBoard [data-coord="${sqDataCoord}"]`
-					);
-					//crea image
-					const image = document.createElement("img");
-					//append image
-					sq.appendChild(image);
-					//square rule
-					sq.style.position = "relative";
-					//image rules
-					image.src = hit;
-					image.style.width = "100%";
-					image.style.height = "100%";
-					image.style.position = "absolute";
-					image.style.top = "45%";
-					image.style.left = "50%";
-					image.style.transform = "translate(-50%, -50%)";
-				});
-			}
-		});
-	} else if (player instanceof Enemy) {
-		//itera su tutte le navi
-		player.gameboard.ships.forEach((ship) => {
-			//se a nave ha preso almeno un colpo e non è sunk
-			if (ship.hitsTaken.length > 0 && !ship.sunk) {
-				//itera su ogni coordinata di colpo preso
-				ship.hitsTaken.forEach((coord) => {
-					//select square
-					const sqDataCoord = coord.toString().replace(",", "");
-					const sq = document.querySelector(
-						`#enemyBoard [data-coord="${sqDataCoord}"]`
-					);
-					//crea image
-					const image = document.createElement("img");
-					//append image
-					sq.appendChild(image);
-					//square rule
-					sq.style.position = "relative";
-					//image rules
-					image.src = hit;
-					image.style.width = "100%";
-					image.style.height = "100%";
-					image.style.position = "absolute";
-					image.style.top = "45%";
-					image.style.left = "50%";
-					image.style.transform = "translate(-50%, -50%)";
-				});
-			}
-		});
-	}
+function showHit() {
+	game.player1.gameboard.ships.forEach((ship) => {
+		if (ship.hitsTaken.length > 0 && !ship.sunk) {
+			ship.hitsTaken.forEach((coord) => {
+				//select square
+				const sqDataCoord = coord.toString().replace(",", "");
+				const sq = document.querySelector(
+					`#playerTable [data-coord="${sqDataCoord}"]`
+				);
+				//crea image
+				const image = document.createElement("img");
+				//append image
+				sq.appendChild(image);
+				//square rule
+				sq.style.position = "relative";
+				//image rules
+				image.src = hit;
+				image.style.width = "100%";
+				image.style.height = "100%";
+				image.style.position = "absolute";
+				image.style.top = "45%";
+				image.style.left = "50%";
+				image.style.transform = "translate(-50%, -50%)";
+			});
+		}
+	});
+	//itera su tutte le navi
+	game.player2.gameboard.ships.forEach((ship) => {
+		//se a nave ha preso almeno un colpo e non è sunk
+		if (ship.hitsTaken.length > 0 && !ship.sunk) {
+			//itera su ogni coordinata di colpo preso
+			ship.hitsTaken.forEach((coord) => {
+				//select square
+				const sqDataCoord = coord.toString().replace(",", "");
+				const sq = document.querySelector(
+					`#enemyTable [data-coord="${sqDataCoord}"]`
+				);
+				//crea image
+				const image = document.createElement("img");
+				//append image
+				sq.appendChild(image);
+				//square rule
+				sq.style.position = "relative";
+				//image rules
+				image.src = hit;
+				image.style.width = "100%";
+				image.style.height = "100%";
+				image.style.position = "absolute";
+				image.style.top = "45%";
+				image.style.left = "50%";
+				image.style.transform = "translate(-50%, -50%)";
+			});
+		}
+	});
 }
 
 //funzione da attivare dopo show miss hit ship..
 //fa chiamare receive attack cliccando
 //solo se turn è di player
-function enemyBoardInteraction() {
-	if (game.turn === "player") {
-		const squares = document.querySelectorAll("#enemyBoard .square");
+function enemyTableInteraction() {
+	if (game.turn === "player1") {
+		const squares = document.querySelectorAll("#enemyTable .square");
 		squares.forEach((sq) => {
 			//imposta mirino solo se div non ha child (miss,hit,sunked ship)
 			if (!sq.hasChildNodes()) {
@@ -477,27 +474,24 @@ function enemyBoardInteraction() {
 					//ricava da square data le coordinate nel formato esatto
 					let coordToAttack = fromStringToCoord(sq.dataset.coord);
 					//chiamata  receiveattack con coord
-					game.enemy.gameboard.receiveAttack(coordToAttack);
+					game.player2.gameboard.receiveAttack(coordToAttack);
 					//chiama attacco enemy
-					game.enemy.gameboard.attackPlayer();
+					game.player2.gameboard.attackPlayer();
 					//chiamata  aggiornamento display
-					displayTables(game.player, game.enemy);
+					displayTables();
 				});
 			}
 		});
 	}
 }
 
-function displayTables(player, enemy) {
-	appendTables();
-	showMiss(player);
-	showMiss(enemy);
-	showShips(player);
-	showShips(enemy);
-	showHit(player);
-	showHit(enemy);
+function displayTables() {
+	//appendTables();
+	showMiss()
+	showShips()
+	showHit()
 
-	enemyBoardInteraction();
+	enemyTableInteraction();
 }
 //svuota gamec
 function cleanGameContainer() {
@@ -2167,4 +2161,9 @@ function gameConGame() {
 	const etable = createTable();
 	etable.id = "enemyTable"
 	rtSide.appendChild(etable);
+	showShips()
+	showHit()
+	showMiss()
+	enemyTableInteraction()
+
 }

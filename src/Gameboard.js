@@ -182,11 +182,11 @@ class Gameboard {
 		const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
 
 		//coordinate miss
-		let missCoords = game.player.gameboard.miss;
+		let missCoords = game.player1.gameboard.miss;
 		//coordinate sunked ship
 		const sunkedCoords = (() => {
 			let sunkedCoords = [];
-			game.player.gameboard.ships.forEach((ship) => {
+			game.player1.gameboard.ships.forEach((ship) => {
 				if (ship.sunk) {
 					ship.location.forEach((coord) => sunkedCoords.push(coord));
 				}
@@ -196,7 +196,7 @@ class Gameboard {
 		//contiene coordinate hit escludendo quelli di navi affondate
 		const hitsOnBrd = (() => {
 			let hitsOnBrd = [];
-			game.player.gameboard.ships.forEach((ship) => {
+			game.player1.gameboard.ships.forEach((ship) => {
 				if (!ship.sunk && ship.hitsTaken.length > 0) {
 					ship.hitsTaken.forEach((coord) => hitsOnBrd.push(coord));
 				}
@@ -443,6 +443,6 @@ class Gameboard {
 		const drawnCoord =
 			purifiedCoords[Math.floor(Math.random() * purifiedCoords.length)];
 		//chiama received attack con coordinata estratta
-		game.player.gameboard.receiveAttack(drawnCoord);
+		game.player1.gameboard.receiveAttack(drawnCoord);
 	}
 }

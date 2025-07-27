@@ -333,7 +333,7 @@ function readyF() {
         //turno random
         game.randomTurn()
         //se turn enemy fa attackPlayer
-        if (game.turn === "player2") { game.player2.attackPlayer() }
+        if (game.turn === "player2") { game.player2.gameboard.attackPlayer() }
     }
     else if (game.player2 instanceof Player && game.turn === "player1") {
         //se navi p1 piazzate
