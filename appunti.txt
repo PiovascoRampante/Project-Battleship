@@ -42,10 +42,3 @@ tasto ready
 
       quando turno p1 chiede pass,mostra board p1,p1 attacca,timer 2 secondi poi cambia turno
       quando turno p2 chiede pass,mostra board p2,p2 attacca,timer 2 secondi poi cambia turno
-     
-
-
-
-
-
-BUG: DIALOG WINNINER SE CLICCO YES APRE NUOVO DIALOG MA NON CHIUDE PRECEDENTE

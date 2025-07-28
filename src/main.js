@@ -7,7 +7,4 @@ import { createTable, refreshTables, appendTables } from "./Interface.js";
 
 import "./css/modal.css"
 import "./css/style.css";
-
-
-
-//displayTables(game.player, game.enemy);
+import { game, launchWinnerDialog } from "./tools.js";

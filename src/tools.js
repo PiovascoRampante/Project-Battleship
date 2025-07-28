@@ -263,10 +263,7 @@ function nextAround(coord) {
 
 function launchWinnerDialog(winner) {
     const modal = document.createElement("dialog")
-    modal.addEventListener("close", () => {
-        modal.remove()
-    })
-
+    modal.id="winnerDialog"
     document.body.appendChild(modal)
     const winMsg = document.createElement("p")
     modal.appendChild(winMsg)
@@ -290,10 +287,14 @@ function launchWinnerDialog(winner) {
         modal.close()
     })
 
+
     modal.showModal()
 }
 
 function launchDialogNewGame() {
+    //chiude dialog precedente se cè
+    const winnerDialog = document.querySelector("#winnerDialog")
+    if(winnerDialog){winnerDialog.close()}
     const modal = document.createElement("dialog")
     document.body.appendChild(modal)
     const playerMsg = document.createElement("p")
