@@ -263,7 +263,7 @@ function nextAround(coord) {
 
 function launchWinnerDialog(winner) {
     const modal = document.createElement("dialog")
-    modal.id="winnerDialog"
+    modal.id = "winnerDialog"
     document.body.appendChild(modal)
     const winMsg = document.createElement("p")
     modal.appendChild(winMsg)
@@ -292,9 +292,9 @@ function launchWinnerDialog(winner) {
 }
 
 function launchDialogNewGame() {
-    //chiude dialog precedente se cè
+    //chiude winnerDialog se cè
     const winnerDialog = document.querySelector("#winnerDialog")
-    if(winnerDialog){winnerDialog.close()}
+    if (winnerDialog) { winnerDialog.close() }
     const modal = document.createElement("dialog")
     document.body.appendChild(modal)
     const playerMsg = document.createElement("p")
@@ -316,10 +316,117 @@ function launchDialogNewGame() {
     bP2.addEventListener("click", () => {
         game = new Game(2)
         modal.close()
-        //pass
+        choosePassDialog()
     })
 
     modal.showModal()
+}
+
+// dialog choose pass
+function choosePassDialog() {
+    // Crea il dialog
+    const dialog = document.createElement('dialog');
+    // msg
+    const msg = document.createElement('p');
+    msg.textContent = "PLAYER1's password";
+    dialog.appendChild(msg);
+    // Input password
+    const input = document.createElement('input');
+    input.style.marginBottom = "1em"
+    input.type = 'password';
+    input.name = 'password';
+    input.placeholder = 'insert password';
+    input.required = true;
+    dialog.appendChild(input);
+    // Contenitore bottoni
+    const buttonContainer = document.createElement('div');
+    buttonContainer.style.display = 'flex';
+    buttonContainer.style.justifyContent = 'center';
+    buttonContainer.style.justifyContent = 'space-evenly';
+    // Bottone Annulla
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = 'submit';
+    cancelBtn.value = 'cancel';
+    cancelBtn.textContent = 'Cancel';
+    cancelBtn.addEventListener("click", () => {
+        dialog.close()
+        dialog.remove()
+    })
+    buttonContainer.appendChild(cancelBtn);
+    // Bottone Conferma chiama dialog x p2
+    const confirmBtn = document.createElement('button');
+    confirmBtn.type = 'submit';
+    confirmBtn.value = 'ok';
+    confirmBtn.textContent = 'Confirm';
+    buttonContainer.appendChild(confirmBtn);
+    confirmBtn.addEventListener('click', () => {
+        if (input.value) {
+            const password = input.value;
+            window.sessionStorage.setItem("p1Pass", `${password}`)
+            //dialog p2
+            function dialogp2pass() {
+                // Crea il dialog
+                const dialog = document.createElement('dialog');
+                // msg
+                const msg = document.createElement('p');
+                msg.textContent = "PLAYER2's password";
+                dialog.appendChild(msg);
+                // Input password
+                const input = document.createElement('input');
+                input.style.marginBottom = "1em"
+                input.type = 'password';
+                input.name = 'password';
+                input.placeholder = 'insert password';
+                input.required = true;
+                dialog.appendChild(input);
+                // Contenitore bottoni
+                const buttonContainer = document.createElement('div');
+                buttonContainer.style.display = 'flex';
+                buttonContainer.style.justifyContent = 'space-evenly';
+                // Bottone Annulla
+                const cancelBtn = document.createElement('button');
+                cancelBtn.type = 'submit';
+                cancelBtn.value = 'cancel';
+                cancelBtn.textContent = 'Cancel';
+                cancelBtn.addEventListener("click", () => {
+                    dialog.close()
+                    dialog.remove()
+                })
+                buttonContainer.appendChild(cancelBtn);
+
+                // Bottone Conferma
+                const confirmBtn = document.createElement('button');
+                confirmBtn.type = 'submit';
+                confirmBtn.value = 'ok';
+                confirmBtn.textContent = 'Confirm';
+                buttonContainer.appendChild(confirmBtn);
+                confirmBtn.addEventListener('click', () => {
+                    if (input.value) {
+                        const password = input.value;
+                        window.sessionStorage.setItem("p2Pass", `${password}`)
+                    }
+
+                    dialog.close()
+                    dialog.remove(); // Rimuove il dialog dal DOM
+                });
+                dialog.appendChild(buttonContainer);
+                document.body.appendChild(dialog);
+
+                // Mostra il dialog
+                dialog.showModal();
+
+            }
+            dialogp2pass()
+        }
+        dialog.close()
+        dialog.remove(); // Rimuove il dialog dal DOM
+    });
+    dialog.appendChild(buttonContainer);
+    document.body.appendChild(dialog);
+
+    // Mostra il dialog
+    dialog.showModal();
+
 }
 
 function readyF() {
@@ -346,6 +453,56 @@ function readyF() {
         //turno random
         //chiama gamecongame
     }
+}
+//dialog chiede pass del player in turno,se corretta esegue argomento
+function checkPassDialog(funToExecute) {
+    // Crea il dialog
+    const dialog = document.createElement('dialog');
+    // msg
+    const msg = document.createElement('p');
+    const actualPlayer = game.turn
+    msg.textContent = "insert " + `${actualPlayer}'s ` + "password";
+    dialog.appendChild(msg);
+    // Input password
+    const input = document.createElement('input');
+    input.id = "inputPass"
+    input.style.marginBottom = "1em"
+    input.type = 'password';
+    input.name = 'password';
+    input.placeholder = 'insert password';
+    input.required = true;
+    dialog.appendChild(input);
+    // Contenitore bottoni
+    const buttonContainer = document.createElement('div');
+    buttonContainer.style.display = 'flex';
+    buttonContainer.style.justifyContent = 'center';
+    buttonContainer.style.justifyContent = 'space-evenly';
+    // Bottone Conferma
+    const confirmBtn = document.createElement('button');
+    confirmBtn.type = 'submit';
+    confirmBtn.value = 'ok';
+    confirmBtn.textContent = 'Confirm';
+    buttonContainer.appendChild(confirmBtn);
+    confirmBtn.addEventListener("click", () => {
+        //se turno p1 e pass corretta
+        if (checkPass()) {
+            funToExecute()
+        }
+
+    })
+
+}
+//
+function checkPass() {
+    const input = document.querySelector("#inputPass")
+    const actualPlayer = game.turn
+    if (actualPlayer === "player1" && window.sessionStorage.p1Pass === input.value) {
+        return true
+    }
+    else if (actualPlayer === "player2" && window.sessionStorage.p2Pass === input.value) {
+        return true
+    }
+    else { return false }
 }
 
 let game

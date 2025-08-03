@@ -30,15 +30,17 @@ tasto ready
         piazzate tutte navi appare/effetto tasto ready
                
   -2player
-      -sceglire pass p1 e pass p2 
-      -chiede pass p1
-        corretta
-        interfaccia piazza nazi
-        tasto ready
-      -chiede pass p2
-        corretta
-        interfaccia piazza nazi
-        tasto ready
+      -dialog scelta pass p1 e pass p2 
+        conferma pass p2->lancia checkpassdialog,sara turno p1
+          se pass true appende -interfaccia piazza nazi
+          tasto ready
+            chiama cleanGameContainer
+            cambia turno
+            lancia checkpassdialog,sara turno p2
+            se pass true appende -interfaccia piazza nazi
+              tasto ready
+                chiama cleanGameContainer
+                turno random
 
       quando turno p1 chiede pass,mostra board p1,p1 attacca,timer 2 secondi poi cambia turno
       quando turno p2 chiede pass,mostra board p2,p2 attacca,timer 2 secondi poi cambia turno
