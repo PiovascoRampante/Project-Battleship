@@ -17,7 +17,7 @@ tasto ready
   se p2===player
     se turn p1
       chiama cleanGameContainer
-      turno random
+      cambia turno
       lancia checkpassdialog
       
     se turn p2
@@ -46,7 +46,7 @@ tasto ready
                 tasto ready ( chiama cleanGameContainer,turno random,lancia checkpassdialog)
               se pieno appende gameConGame
 
-
+  gamecongame da far funzionare diversamente in base p2 instance
   
   !!!!quando un player attacca dopo 3sec 
           cleanGameContainer

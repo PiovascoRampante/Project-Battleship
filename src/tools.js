@@ -23,7 +23,6 @@ function cFormCheck(coord) {
 }
 
 function nextLtNextRt(array) {
-    console.log("array ltrt", array)
     if (array.every(subArr => Array.isArray(subArr) && subArr.length === 2) &&
         array.every(subArr => subArr[1] === array[0][1])
     ) {
@@ -107,7 +106,6 @@ function nextLtNextRt(array) {
 }
 
 function nextTpNextBt(array) {
-    console.log("arraytpbt", array)
     if (array.every(subArr => Array.isArray(subArr) && subArr.length === 2) &&
         array.every(subArr => subArr[0] === array[0][0])
     ) {
@@ -311,11 +309,13 @@ function launchDialogNewGame() {
     bP1.addEventListener("click", () => {
         game = new Game(1)
         modal.close()
+        modal.remove()
         gameConPlacement()
     })
     bP2.addEventListener("click", () => {
         game = new Game(2)
         modal.close()
+        modal.remove()
         choosePassDialog()
     })
 
@@ -404,6 +404,7 @@ function choosePassDialog() {
                     if (input.value) {
                         const password = input.value;
                         window.sessionStorage.setItem("p2Pass", `${password}`)
+                        checkPassDialog()
                     }
 
                     dialog.close()
@@ -442,22 +443,22 @@ function readyF() {
         if (game.turn === "player2") { game.player2.gameboard.attackPlayer() }
     }
     else if (game.player2 instanceof Player && game.turn === "player1") {
-        //se navi p1 piazzate
-        //cambia turno 
-        //chiama gameconplacement
-        //dialog chiede pass p2
-
+        cleanGameContainer()
+        game.changeTurn()
+        checkPassDialog()
     }
     else if (game.player2 instanceof Player && game.turn === "player2") {
-        //se navi p2 piazzate
-        //turno random
-        //chiama gamecongame
+        cleanGameContainer()
+        game.randomTurn()
+        checkPassDialog()
     }
 }
 //dialog chiede pass del player in turno,se corretta esegue argomento
-function checkPassDialog(funToExecute) {
+function checkPassDialog() {
     // Crea il dialog
     const dialog = document.createElement('dialog');
+    document.body.appendChild(dialog)
+    dialog.showModal()
     // msg
     const msg = document.createElement('p');
     const actualPlayer = game.turn
@@ -474,6 +475,7 @@ function checkPassDialog(funToExecute) {
     dialog.appendChild(input);
     // Contenitore bottoni
     const buttonContainer = document.createElement('div');
+    dialog.appendChild(buttonContainer)
     buttonContainer.style.display = 'flex';
     buttonContainer.style.justifyContent = 'center';
     buttonContainer.style.justifyContent = 'space-evenly';
@@ -484,13 +486,19 @@ function checkPassDialog(funToExecute) {
     confirmBtn.textContent = 'Confirm';
     buttonContainer.appendChild(confirmBtn);
     confirmBtn.addEventListener("click", () => {
-        //se turno p1 e pass corretta
-        if (checkPass()) {
-            funToExecute()
+        //se pass corretta e 0 navi,interfaccia piazza navi
+        if (checkPass() && game[actualPlayer].gameboard.ships.length === 0) {
+            dialog.close()
+            dialog.remove()
+            gameConPlacement()
         }
-
+        //se pass corretta e ci sono navi,interfaccia game
+        else if (checkPass() && game[actualPlayer].gameboard.ships.length > 0) {
+            dialog.close()
+            dialog.remove()
+            gameConGame()
+        }
     })
-
 }
 //
 function checkPass() {

@@ -18,15 +18,15 @@ class Game {
 	}
 	//cambia turno,check winner,winner dialog
 	changeTurn() {
-		if (game.player1.gameboard.fleetDestroyed()) {
-			let p2 = game.player2 instanceof Enemy ? "Enemy" : "player2"
-			launchWinnerDialog(`${p2}`)
-		}
-		else if (game.player2.gameboard.fleetDestroyed()) {
-			launchWinnerDialog("Player1")
-		}
-		else {
+		// if (game.player1.gameboard.fleetDestroyed()) {
+		// 	let p2 = game.player2 instanceof Enemy ? "Enemy" : "player2"
+		// 	launchWinnerDialog(`${p2}`)
+		// }
+		// else if (game.player2.gameboard.fleetDestroyed()) {
+		// 	launchWinnerDialog("Player1")
+		// }
+		// else {
 			this.turn = this.turn === "player2" ? "player1" : "player2"
-		}
+		// }
 	}
 }
