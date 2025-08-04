@@ -13,16 +13,17 @@ tasto ready
       monta interfaccia gioco
       turno random
       se turn enemy fa attackPlayer<
-  se p2===player && turn p1
-      chiede pass p1
-      chiama cleanGameContainer
-      cambia turno 
-      interfaccia per piazzare navi
-  se p2===player && turn p2
-      chiede pass p2
+  
+  se p2===player
+    se turn p1
       chiama cleanGameContainer
       turno random
-      monta interfaccia gioco
+      lancia checkpassdialog
+      
+    se turn p2
+      chiama cleanGameContainer
+      turno random
+      lancia checkpassdialog
 
 
   -1player
@@ -31,16 +32,22 @@ tasto ready
                
   -2player
       -dialog scelta pass p1 e pass p2 
-        conferma pass p2->lancia checkpassdialog,sara turno p1
-          se pass true appende -interfaccia piazza nazi
-          tasto ready
-            chiama cleanGameContainer
-            cambia turno
-            lancia checkpassdialog,sara turno p2
-            se pass true appende -interfaccia piazza nazi
-              tasto ready
-                chiama cleanGameContainer
-                turno random
+        conferma pass p2->lancia checkpassdialog
+      -lancia checkpassdialog,sara turno p1,chiede pass p1
+          se pass true
+            se p1 ships vuoto -appende interfaccia piazza navi
+            se pieno appende gameConGame
+          se pass false
+            deve essere corretta
+          tasto ready (     cambia turno,chiama cleanGameContainer,lancia checkpassdialog[sara turno p2])
+        ->lancia checkpassdialog[sara turno p2]
+            se pass true
+              se p2 ships vuoto -appende interfaccia piazza navi
+                tasto ready ( chiama cleanGameContainer,turno random,lancia checkpassdialog)
+              se pieno appende gameConGame
 
-      quando turno p1 chiede pass,mostra board p1,p1 attacca,timer 2 secondi poi cambia turno
-      quando turno p2 chiede pass,mostra board p2,p2 attacca,timer 2 secondi poi cambia turno
+
+  
+  !!!!quando un player attacca dopo 3sec 
+          cleanGameContainer
+          chiama checkPassDialog
