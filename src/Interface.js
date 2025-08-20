@@ -32,8 +32,25 @@ function btStartNwG() {
 btStartNwG()
 
 function showShips() {
-	//mostra navi
-	game.player1.gameboard.ships.forEach((ship) => {
+	let currentP;
+	let opponent;
+
+	if (game.player2 instanceof Enemy) {
+		currentP = "player1";
+		opponent = "player2";
+	} else if (game.player2 instanceof Player) {
+		if (game.turn === "player1") {
+			currentP = "player1";
+			opponent = "player2";
+		}
+		else if (game.turn === "player2") {
+			currentP = "player2";
+			opponent = "player1";
+		}
+	}
+
+	//mostra navi	LEFTSIDE
+	game[currentP].gameboard.ships.forEach((ship) => {
 		const image = document.createElement("img");
 		const table = document.querySelector("#playerTable");
 		table.appendChild(image);
@@ -45,7 +62,7 @@ function showShips() {
 				return "horizontal";
 			}
 		}
-		//in base a length e direzione carica src immagine
+		//in base a length e direzione seleziona src per immagine
 		function chooseImage() {
 			const shipDirection = checkDirection(ship);
 			switch (ship.length) {
@@ -150,8 +167,8 @@ function showShips() {
 			image.style.filter = "brightness(10%)";
 		}
 	});
-	//mostra solo navi affondate
-	game.player2.gameboard.ships.forEach((ship) => {
+	//mostra solo navi affondate	RIGHTSIDE
+	game[opponent].gameboard.ships.forEach((ship) => {
 		if (ship.sunk) {
 			const image = document.createElement("img");
 			const table = document.querySelector("#enemyTable");
@@ -335,8 +352,26 @@ function appendTables() {
 }
 
 function showMiss() {
+
+	let currentP;
+	let opponent;
+
+	if (game.player2 instanceof Enemy) {
+		currentP = "player1";
+		opponent = "player2";
+	} else if (game.player2 instanceof Player) {
+		if (game.turn === "player1") {
+			currentP = "player1";
+			opponent = "player2";
+		}
+		else if (game.turn === "player2") {
+			currentP = "player2";
+			opponent = "player1";
+		}
+	}
+
 	//
-	game.player1.gameboard.miss.forEach((coord) => {
+	game[currentP].gameboard.miss.forEach((coord) => {
 		//select square
 		const sqDataCoord = coord.toString().replace(",", "");
 		const sq = document.querySelector(
@@ -358,7 +393,7 @@ function showMiss() {
 		image.style.transform = "translate(-50%, -50%)";
 	});
 	//
-	game.player2.gameboard.miss.forEach((coord) => {
+	game[opponent].gameboard.miss.forEach((coord) => {
 		//select square
 		const sqDataCoord = coord.toString().replace(",", "");
 		const sq = document.querySelector(
@@ -383,7 +418,24 @@ function showMiss() {
 }
 
 function showHit() {
-	game.player1.gameboard.ships.forEach((ship) => {
+
+	let currentP;
+	let opponent;
+
+	if (game.player2 instanceof Enemy) {
+		currentP = "player1";
+		opponent = "player2";
+	} else if (game.player2 instanceof Player) {
+		if (game.turn === "player1") {
+			currentP = "player1";
+			opponent = "player2";
+		}
+		else if (game.turn === "player2") {
+			currentP = "player2";
+			opponent = "player1";
+		}
+	}
+	game[currentP].gameboard.ships.forEach((ship) => {
 		if (ship.hitsTaken.length > 0 && !ship.sunk) {
 			ship.hitsTaken.forEach((coord) => {
 				//select square
@@ -409,7 +461,7 @@ function showHit() {
 		}
 	});
 	//itera su tutte le navi
-	game.player2.gameboard.ships.forEach((ship) => {
+	game[opponent].gameboard.ships.forEach((ship) => {
 		//se a nave ha preso almeno un colpo e non è sunk
 		if (ship.hitsTaken.length > 0 && !ship.sunk) {
 			//itera su ogni coordinata di colpo preso
@@ -442,49 +494,64 @@ function showHit() {
 //fa chiamare receive attack cliccando
 //solo se turn è di player
 function enemyTableInteraction() {
-	if (game.turn === "player1") {
-		const squares = document.querySelectorAll("#enemyTable .square");
-		squares.forEach((sq) => {
-			//imposta mirino solo se div non ha child (miss,hit,sunked ship)
-			if (!sq.hasChildNodes()) {
-				//toglie sempre il cursore
-				sq.style.cursor = "none";
-				//crea immagine
-				const image = document.createElement("img");
-				//rule div
-				sq.style.position = "relative";
-				//rule image
-				image.src = sight;
-				image.style.width = "140%";
-				image.style.height = "140%";
-				image.style.position = "absolute";
-				image.style.top = "50%";
-				image.style.left = "50%";
-				image.style.transform = "translate(-50%, -50%)";
-				//event mirino
-				sq.addEventListener("mouseover", () => {
-					sq.appendChild(image);
-				});
-				sq.addEventListener("mouseleave", () => {
-					sq.removeChild(image);
-				});
 
-				//event chiama hit
-				sq.addEventListener("click", () => {
-					//ricava da square data le coordinate nel formato esatto
-					let coordToAttack = fromStringToCoord(sq.dataset.coord);
-					//chiamata  receiveattack con coord
-					game.player2.gameboard.receiveAttack(coordToAttack);
-					//chiama attacco enemy
-					game.player2.gameboard.attackPlayer();
-					//chiamata  aggiornamento display
-					console.log(game.turn)
-					gameConGame();
-					console.log(game.turn)
-				});
-			}
-		});
-	}
+	const squares = document.querySelectorAll("#enemyTable .square");
+	squares.forEach((sq) => {
+		//imposta mirino solo se div non ha child (miss,hit,sunked ship)
+		if (!sq.hasChildNodes()) {
+			//toglie sempre il cursore
+			sq.style.cursor = "none";
+			//crea immagine
+			const image = document.createElement("img");
+			//rule div
+			sq.style.position = "relative";
+			//rule image
+			image.src = sight;
+			image.style.width = "140%";
+			image.style.height = "140%";
+			image.style.position = "absolute";
+			image.style.top = "50%";
+			image.style.left = "50%";
+			image.style.transform = "translate(-50%, -50%)";
+			//event mirino
+			sq.addEventListener("mouseover", () => {
+				sq.appendChild(image);
+			});
+			sq.addEventListener("mouseleave", () => {
+				sq.removeChild(image);
+			});
+
+			//event chiama hit
+			sq.addEventListener("click", () => {
+				let currentP;
+				let opponent;
+
+				if (game.player2 instanceof Enemy) {
+					currentP = "player1";
+					opponent = "player2";
+				} else if (game.player2 instanceof Player) {
+					if (game.turn === "player1") {
+						currentP = "player1";
+						opponent = "player2";
+					}
+					else if (game.turn === "player2") {
+						currentP = "player2";
+						opponent = "player1";
+					}
+				}
+				//ricava da square data le coordinate nel formato esatto
+				let coordToAttack = fromStringToCoord(sq.dataset.coord);
+				//chiamata  receiveattack con coord
+				game[opponent].gameboard.receiveAttack(coordToAttack);
+				//chiama attacco enemy
+				if (game.player2 instanceof Enemy) { game.player2.gameboard.attackPlayer(); }
+
+				//chiamata  aggiornamento display
+				gameConGame();
+			});
+		}
+	});
+
 }
 
 function refreshTables() {
@@ -2146,6 +2213,7 @@ function gameConGame() {
 	//CONTIENE TUTTE REGOLE CSS DEL COMPONENTE
 	//svuota gamecontainer
 	cleanGameContainer();
+
 	//ltside rtside
 	const ltSide = document.createElement("div");
 	ltSide.id = "ltSide";
@@ -2166,5 +2234,7 @@ function gameConGame() {
 	showHit()
 	showMiss()
 	enemyTableInteraction()
+
+
 
 }
