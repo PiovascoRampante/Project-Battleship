@@ -1,5 +1,5 @@
 export { appendTables, refreshTables, cleanGameContainer, gameConPlacement, gameConGame };
-import { launchDialogNewGame, readyF } from "./tools.js";
+import { checkPassDialog, launchDialogNewGame, readyF } from "./tools.js";
 import { Enemy, Player } from "./Player.js";
 import { game } from "./tools.js";
 
@@ -543,11 +543,24 @@ function enemyTableInteraction() {
 				let coordToAttack = fromStringToCoord(sq.dataset.coord);
 				//chiamata  receiveattack con coord
 				game[opponent].gameboard.receiveAttack(coordToAttack);
-				//chiama attacco enemy
-				if (game.player2 instanceof Enemy) { game.player2.gameboard.attackPlayer(); }
-
-				//chiamata  aggiornamento display
-				gameConGame();
+				//single p chiama attacco enemy cambia turno
+				if (game.player2 instanceof Enemy) {
+					game.player2.gameboard.attackPlayer();
+					//cambia turno
+					game.changeTurn();
+					gameConGame()
+				}
+				//multi p
+				if (game.player2 instanceof Player) {
+					//visualizza effetto attacco con tsble non interagibile
+					gameConGame("no interaction")
+					setTimeout(() => {
+						//cambia turno
+						game.changeTurn();
+						cleanGameContainer()
+						checkPassDialog()
+					}, 2000);
+				}
 			});
 		}
 	});
@@ -2209,7 +2222,7 @@ function btReady() {
 }
 btReady()
 //appende ui di gioco
-function gameConGame() {
+function gameConGame(noInteraction) {
 	//CONTIENE TUTTE REGOLE CSS DEL COMPONENTE
 	//svuota gamecontainer
 	cleanGameContainer();
@@ -2233,7 +2246,8 @@ function gameConGame() {
 	showShips()
 	showHit()
 	showMiss()
-	enemyTableInteraction()
+	if (!noInteraction) { enemyTableInteraction() }
+
 
 
 

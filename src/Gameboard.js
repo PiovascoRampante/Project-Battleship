@@ -63,7 +63,6 @@ class Gameboard {
 		if (!hit) {
 			this.miss.push(attackCoord);
 		}
-		game.changeTurn();
 	}
 	//se tutte ship sunk true restituisce true
 	fleetDestroyed() {

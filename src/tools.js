@@ -1,7 +1,7 @@
 import { Enemy, Player } from "./Player.js";
 import { refreshTables, cleanGameContainer, gameConPlacement, gameConGame } from "./Interface.js"
 import { Game } from "./Game.js";
-export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchWinnerDialog, launchDialogNewGame, game, readyF };
+export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchWinnerDialog, launchDialogNewGame, game, readyF, checkPassDialog};
 
 function cFormCheck(coord) {
     if (
