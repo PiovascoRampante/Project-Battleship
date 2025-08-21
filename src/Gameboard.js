@@ -1,6 +1,7 @@
 import { game } from "./tools.js";
 import { Ship } from "./Ship.js";
-import { allCoords, nextAround, nextLtNextRt, nextTpNextBt } from "./tools.js";
+import { allCoords, nextAround, nextLtNextRt, nextTpNextBt, launchWinnerDialog } from "./tools.js";
+import { Enemy } from "./Player.js";
 export { Gameboard };
 
 class Gameboard {
@@ -62,6 +63,8 @@ class Gameboard {
 		}
 		if (!hit) {
 			this.miss.push(attackCoord);
+		} else if (hit) {
+			this.checkWin()
 		}
 	}
 	//se tutte ship sunk true restituisce true
@@ -443,5 +446,15 @@ class Gameboard {
 			purifiedCoords[Math.floor(Math.random() * purifiedCoords.length)];
 		//chiama received attack con coordinata estratta
 		game.player1.gameboard.receiveAttack(drawnCoord);
+	}
+
+	checkWin() {
+		if (game.player1.gameboard.fleetDestroyed()) {
+			let p2 = game.player2 instanceof Enemy ? "Enemy" : "player2"
+			launchWinnerDialog(`${p2}`)
+		}
+		else if (game.player2.gameboard.fleetDestroyed()) {
+			launchWinnerDialog("Player1")
+		}
 	}
 }

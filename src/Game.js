@@ -16,17 +16,8 @@ class Game {
 		this.turn = Math.random() < 0.5 ? "player1" : "player2";
 
 	}
-	//cambia turno,check winner,winner dialog
+	//cambia turno
 	changeTurn() {
-		// if (game.player1.gameboard.fleetDestroyed()) {
-		// 	let p2 = game.player2 instanceof Enemy ? "Enemy" : "player2"
-		// 	launchWinnerDialog(`${p2}`)
-		// }
-		// else if (game.player2.gameboard.fleetDestroyed()) {
-		// 	launchWinnerDialog("Player1")
-		// }
-		// else {
-			this.turn = this.turn === "player2" ? "player1" : "player2"
-		// }
+		this.turn = this.turn === "player2" ? "player1" : "player2"
 	}
 }
