@@ -554,12 +554,15 @@ function enemyTableInteraction() {
 				if (game.player2 instanceof Player) {
 					//visualizza effetto attacco con tsble non interagibile
 					gameConGame("no interaction")
-					setTimeout(() => {
-						//cambia turno
-						game.changeTurn();
-						cleanGameContainer()
-						checkPassDialog()
-					}, 2000);
+					//solo se opponent ha ancora navi,si continua
+					if (!game[opponent].gameboard.fleetDestroyed()) {
+						setTimeout(() => {
+							//cambia turno
+							game.changeTurn();
+							cleanGameContainer()
+							checkPassDialog()
+						}, 2000);
+					}
 				}
 			});
 		}

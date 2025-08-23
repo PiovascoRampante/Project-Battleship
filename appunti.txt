@@ -47,7 +47,17 @@ tasto ready
               se pieno appende gameConGame
 
   gamecongame da far funzionare diversamente in base p2 instance
-  
+    quando 2 player
+      left table è del current player
+      right table è dell altro player
+
+    forse solo le varie show function e enemyTableInteraction funzionano diversamente in base al 1/2p
+
+
+
   !!!!quando un player attacca dopo 3sec 
           cleanGameContainer
           chiama checkPassDialog
+
+
+ultimo bug forse in qualche caso dialog per rigiocare non chiude un modale fare test 

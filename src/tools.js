@@ -1,7 +1,7 @@
 import { Enemy, Player } from "./Player.js";
 import { refreshTables, cleanGameContainer, gameConPlacement, gameConGame } from "./Interface.js"
 import { Game } from "./Game.js";
-export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchWinnerDialog, launchDialogNewGame, game, readyF, checkPassDialog};
+export { cFormCheck, nextLtNextRt, nextTpNextBt, allCoords, nextAround, launchWinnerDialog, launchDialogNewGame, game, readyF, checkPassDialog };
 
 function cFormCheck(coord) {
     if (
@@ -413,6 +413,14 @@ function choosePassDialog() {
                 dialog.appendChild(buttonContainer);
                 document.body.appendChild(dialog);
 
+                // Gestione dell'evento "Invio" per attivare il bottone di conferma
+                input.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter") {
+                        event.preventDefault(); // Impedisce il comportamento predefinito (es. submit del form)
+                        confirmBtn.click(); // Simula il click sul bottone di conferma
+                    }
+                });
+
                 // Mostra il dialog
                 dialog.showModal();
 
@@ -424,6 +432,13 @@ function choosePassDialog() {
     });
     dialog.appendChild(buttonContainer);
     document.body.appendChild(dialog);
+    // Gestione dell'evento "Invio" per attivare il bottone di conferma
+    input.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault(); // Impedisce il comportamento predefinito (es. submit del form)
+            confirmBtn.click(); // Simula il click sul bottone di conferma
+        }
+    });
 
     // Mostra il dialog
     dialog.showModal();
@@ -453,7 +468,7 @@ function readyF() {
         checkPassDialog()
     }
 }
-//dialog chiede pass del player in turno,se corretta esegue argomento
+//dialog chiede pass del player in turno
 function checkPassDialog() {
     // Crea il dialog
     const dialog = document.createElement('dialog');
@@ -473,6 +488,8 @@ function checkPassDialog() {
     input.placeholder = 'insert password';
     input.required = true;
     dialog.appendChild(input);
+    // Imposta il focus sull'input automaticamente
+    input.focus();
     // Contenitore bottoni
     const buttonContainer = document.createElement('div');
     dialog.appendChild(buttonContainer)
@@ -499,6 +516,14 @@ function checkPassDialog() {
             gameConGame()
         }
     })
+    // Gestione dell'evento "Invio" per attivare il bottone di conferma
+    input.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault(); // Impedisce il comportamento predefinito (es. submit del form)
+            confirmBtn.click(); // Simula il click sul bottone di conferma
+        }
+    });
+
 }
 //
 function checkPass() {
