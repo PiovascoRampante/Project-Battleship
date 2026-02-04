@@ -2,7 +2,7 @@
 	"name": "project-battleship",
 	"version": "1.0.0",
 	"description": "",
-	"homepage": "https://github.com/PiovascoRampante/Project-Battleship#readme",
+	"homepage": "https://PiovascoRampante.github.io/project-battleship",
 	"bugs": {
 		"url": "https://github.com/PiovascoRampante/Project-Battleship/issues"
 	},
@@ -11,19 +11,21 @@
 		"url": "git+https://github.com/PiovascoRampante/Project-Battleship.git"
 	},
 	"license": "ISC",
-	"author": "",
+	"author": "PiovascoRampante",
 	"type": "module",
 	"main": "index.js",
 	"scripts": {
 		"test": "jest",
 		"dev": "webpack serve --config webpack.dev.js",
-		"build": "webpack --config webpack.prod.js"
+		"build": "webpack --config webpack.prod.js",
+		"deploy": "gh-pages -d dist"
 	},
 	"devDependencies": {
 		"@babel/core": "^7.26.10",
 		"@babel/preset-env": "^7.26.9",
 		"babel-jest": "^30.0.4",
 		"css-loader": "^7.1.2",
+		"gh-pages": "^6.3.0",
 		"html-webpack-plugin": "^5.6.3",
 		"jest": "^30.0.4",
 		"style-loader": "^4.0.0",
